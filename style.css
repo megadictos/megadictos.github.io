@@ -371,12 +371,6 @@
     letter-spacing: 0.03em;
   }
 
-  .category-label--separated {
-    border-block-end: 1px solid var(--border-hairline);
-    padding-block-end: 0.65rem;
-    margin-block-end: 1rem;
-  }
-
   .mascot-card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
@@ -622,6 +616,18 @@
   .footer-docs__icon {
     flex: none;
     color: var(--accent);
+  }
+
+  @media (max-width: 520px) {
+    .site-nav {
+      inline-size: 100%;
+    }
+
+    .site-nav ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
   }
 
   @media (pointer: coarse) {
