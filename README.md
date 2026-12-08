@@ -2,13 +2,13 @@
 
 # Megadictos (2007-2027)
 
-[![GitHub Pages Deployment](https://img.shields.io/github/deployments/megadictos/megadictos.github.io/github-pages?label=GitHub%20Pages&logo=github&color=C2CCAF&labelColor=000000)](https://megadictos.github.io/)
-![XHTML 1.0](https://img.shields.io/badge/XHTML-1.0-1F1A17?logo=html5&logoColor=C2CCAF&labelColor=000000)
-![CSS](https://img.shields.io/badge/CSS-2.1%20%2F%20Modern-1F1A17?logo=css3&logoColor=C2CCAF&labelColor=000000)
-![JavaScript](https://img.shields.io/badge/JavaScript-2007%20Archive-1F1A17?logo=javascript&logoColor=C2CCAF&labelColor=000000)
-[![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%202.5%20AR%20%2B%20MIT-C2CCAF?labelColor=000000)](LICENSE)
+[![GitHub Pages Deployment](https://github.com/megadictos/megadictos.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)](https://megadictos.github.io/)
+![XHTML 1.0](assets/badges/xhtml.svg)
+![CSS](assets/badges/css.svg)
+![JavaScript](assets/badges/js.svg)
+[![License](assets/badges/license.svg)](LICENSE)
 
-Archive of issues 001 to 009 celebrating the **20th anniversary** of **Megadictos**, an independent Cuban tech magazine (e-zine) founded in November 2007 by computer science, informatics, and graphic design students across Cuban universities.
+Archive of issues 001 to 009 of **Megadictos**, an independent Cuban tech magazine (e-zine) founded in November 2007 by computer science, informatics, and graphic design students across Cuban universities.
 
 ## Historical Context
 
