@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Depósitos</title>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("repository_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo programa" class="request">Enviar un programa</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Debe anexarse su código fuente para que pueda ser analizado y/o modificado. Todo código debe ser revisado y optimizado para evitar problemas de ejecución. El empleo de algoritmos eficientes y buenas prácticas de programación será valorado.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo programa" class="request">Enviar un programa</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 003</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 19dic/2007</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="repository_index_left_container">
+				<!-- 1st program -->
+				<p class="category">Redes / Internet</p>
+				<h2>FantasM@il <img src="../_imgs/_logowin.png" title="Soportado en Microsoft Windows"></h2>
+				<p class="repository_index_author"><strong>charlie_mtp</strong> [<a href="mailto:neyquesada@infomed.sld.cu?Subject=para charlie_mtp">neyquesada@infomed.sld.cu</a>]</p>
+				<div class="img_left" style="width:30%;">
+					<img src="../_imgs/fantasm@il.png" title="FantasM@il" />
+					<p>[<a href="../_imgs/fantasm@il.png" target="_blank">FantasM@il</a>]</p>
+		  		</div>
+				<p>Versión mejorada con <a href="../_xtras/FantasM@il_updates.txt" target="_blank" title="Nuevas funcionalidades del FantasM@il...">nuevas funcionalidades</a> de un peculiar cliente de correo electrónico que permite alterar el encabezado <abbr title="Simple Mail Transfer Protocol">SMTP</abbr> de los mensajes a enviar. Muy útil para quienes necesiten enviar textos anónimos y los que deseen analizar a fondo una de las principales herramientas que emplean los <em>spammers</em> para sus actividades.</p>
+				<p class="repository_index_link"><strong>Descargar</strong>: <a href="../_xtras/FantasM@il.rar"><strong><abbr title="RAR password: &quot;megadictos&quot;">binario</abbr></strong></a> | <a href="../_xtras/sources/FantasM@il_source.tar.bz2"><strong>código fuente</strong></a></p>
+				<br /><br />
+				
+				<!-- 2nd program -->
+				<p class="category">Búsqueda y Almacenamiento</p>
+				<h2>DirectoryImage <img src="../_imgs/_logowin.png" title="Soportado en Microsoft Windows"></h2>
+				<p class="repository_index_author"><strong>Krlo</strong> [<a href="mailto:krlostoledo@gmail.com?Subject=para Krlo">krlostoledo@gmail.com</a>]</p>
+				<div class="img_left" style="width:30%;">
+					<img src="../_imgs/directoryimage.png" title="DirectoryImage" />
+					<p>[<a href="../_imgs/directoryimage.png" target="_blank">DirectoryImage</a>]</p>
+		  		</div>
+				<p>Para los que quieran indexar archivos de CDs, carpetas o unidades enteras y compartir dicha información con sus amigos. Desarrollado en C# bajo Microsoft Framework 2.0, puedes <a href="mailto:krlostoledo@gmail.com?Subject=para Krlo">contactar con el autor</a> para ampliar sus funcionalidades y extenderlo hacia otras plataformas.</p>
+				<p class="repository_index_link"><strong>Descargar</strong>: <a href="../_xtras/sources/DirectoryImage_info.txt" target="_blank"><strong>info</strong></a></p>
+				
+			</div>
+			
+			<div id="repository_index_right_container">
+				<div class="request" id="repository_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo programa" class="request">Enviar un programa</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- Use it!!! -->
+				<h3>Use, analice, modifique y distribuya...</h3>				
+				<p>El código fuente completo de cada programa podrá descargarse próximamente desde un servidor de Internet. También lo distribuimos en la carpeta <a href="../_xtras" target="_blank">_xtras</a> de nuestra distribución. Usted puede usarlo, modificarlo y distribuirlo libremente, siempre y cuando reconozca al autor y mantenga la licencia <a href="http://creativecommons.org/licenses/by-nc-sa/2.5/ar/" target="_blank">Creative Commons BY-NC-SA</a>. Agradecemos a los que envíen de vuelta sus versiones para poder publicarlas.</p>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

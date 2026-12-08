@@ -1,0 +1,169 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos » Ordenación n*log(n)</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 007</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 13mar/2008</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Software</p>
+				<h2 class="articles_title">Ordenación n*log(n)</h2>
+				<p class="articles_author">charlie_mtp [<a href="mailto:charlie.mtp@gmail.com">charlie.mtp@gmail.com</a>]</p>				
+				<div id="articles_container">
+					<p>Esto es una continuación al compromiso de continuar con los <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenación">algoritmos de ordenación</a>. Para darle seguimiento a esta saga, debemos mencionar que los <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">algoritmos</a> que ordenan elementos por comparaciones, según un <a href="http://es.wikipedia.org/wiki/Teorema" target="_blank" title="Wikipedia &raquo; Teorema">teorema</a>, su costo mínimo es n*log(n). Pero estoy seguro que los devoradores de código y de nuevas informaciones estarán deseosos de empezar a ver estos <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">algoritmos</a>, así que empecemos.</p>
+					<p>Visto ya 2 <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenación">algoritmos de ordenación</a> n^2, veamos otros 2 que mejoren este tiempo.</p>
+					<h3>MERGESORT (Ordenación por mezclas)</h3>
+					<p>Para darle paso a este <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">algoritmo</a> recomiendo para una mejor comprensión, el dominio de métodos recursivos, debido a que es lo que utilizaré aquí.</p>
+					<p>Este <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">algoritmo</a> está basado en la técnica: "<a href="http://es.wikipedia.org/wiki/Divide_y_vencerás" target="_blank" title="Wikipedia &raquo; Divide y vencerás">divide y vencerás</a>" y utiliza memoria auxiliar. Es el que menor cantidad de operaciones realiza entre los <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenación">algoritmos de ordenación</a> de orden n*log(n). La idea es dividir el <a href="http://es.wikipedia.org/wiki/Vector_(programación)" target="_blank" title="Wikipedia &raquo; Vector (programación)">arreglo</a> inicial de longitud n en 2 subarreglos de longitud n/2, y así recursivamente con cada subarreglo. La implementación la he hecho con 3 métodos. Veamos el código para poder comprenderlo mejor.</p>
+					<blockcode>
+					<l>//--&gt; Este método lo utilizaremos como un portal para llamar al recursivo</l>
+					<l>void MERGE_SORT(int [] A)</l>
+					<l>{</l>
+					<l>&nbsp;&nbsp;MERGE_SORT (A, 0, A.Length - 1, new int[A.Length]); </l>
+					<l>}</l>
+					</blockcode>
+					<p></p>
+					<blockcode>
+					<l>void MERGE_SORT(int[] A, int i, int j, int[] B) </l>
+					<l>{</l>
+					<l>&nbsp;&nbsp;if (i < j)</l>
+					<l>&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;int m = (i + j) / 2;</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;//--&gt; Este es el llamado recursivo de la primera mitad</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;MERGE_SORT(A, i, m, B); </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;//--&gt; Este es el llamado recursivo de la segunda mitad</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;MERGE_SORT(A, m + 1, j, B);</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;//--&gt; Aquí llamamos al método Merge,</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;// que es el encargado de organizarlos</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;// y volcar los valores sobre el arreglo</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;MERGE(A, i, j, B);</l>
+					<l>&nbsp;&nbsp;}</l>
+					<l>}</l>
+					</blockcode>
+					<p></p>
+					<blockcode>
+					<l>void MERGE(int[] A, int i, int j, int[] B) </l>
+					<l>{</l>
+					<l>&nbsp;&nbsp;int m = (i + j) / 2;</l>
+					<l>&nbsp;&nbsp;int k = i; </l>
+					<l>&nbsp;&nbsp;int p = i; </l>
+					<l>&nbsp;&nbsp;int q = m + 1;</l>
+					<l>&nbsp;&nbsp;while (p <= m && q <= j) </l>
+					<l>&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;if (A[p] < A[q]) </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B[k++] = A[p++]; </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;else</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B[k++] = A[q++];</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;while (p <= m) </l>
+					<l>&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;B[k++] = A[p++];</l>
+					<l>&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;while (q <= j)</l>
+					<l>&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;B[k++] = A[q++];</l>
+					<l>&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;for (k = i; k <= j; k++) </l>
+					<l>&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;A[k] = B[k];</l>
+					<l>&nbsp;&nbsp;}</l>
+					<l>}</l>
+					</blockcode>
+					<p></p>
+					<h3>QUICKSORT</h3>
+					<div class="img_right" style="width:24%;">
+					<img src="../_imgs/0xQuicksort.gif" width="180" height="114" title="Gráfica que simula los pasos del QuickSort" style="border:none;" />
+					<p>[<a href="../_imgs/0xQuicksort.gif" target="_blank" title="Simulación del QuickSort">Simulación del QuickSort</a>]</p>
+			  		</div>
+					<p>Por último veamos el <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenación">algoritmo de ordenación</a> que como su nombre lo indica es el más rápido de todos. Claro está que la idea de este <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">algoritmo</a> es para aplicarlo a grandes listas, y no cuando tenemos unos pocos cientos de elementos a ordenar. Aunque su caso peor es n^2 (como los vistos en la edición anterior), la probabilidad de que ocurra este caso es muy baja si tomamos las debidas providencias. Su <a href="http://es.wikipedia.org/wiki/Casos_peor%2C_mejor%2C_y_promedio" target="_blank" title="Wikipedia &raquo; Caso Promedio">caso promedio</a> es n*log(n) y es lo que determina fuertemente su eficiencia.</p>
+					<p>La idea de este <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">algoritmo</a> es dividir el <a href="http://es.wikipedia.org/wiki/Vector_(programación)" target="_blank" title="Wikipedia &raquo; Vector (programación)">arreglo</a> (como el MERGESORT) en dos partes (no necesariamente de igual tamaño) donde cualquier elemento de la primera es menor que cualquier otro de la segunda. Esta división se realiza usando un valor que llamaremos elemento pivote. Una vez realizada esta operación, se le aplica el <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">algoritmo</a> recursivamente a cada una de las dos partes obtenidas. Como en el caso anterior, es fuertemente recomendable que se domine la <a href="http://es.wikipedia.org/wiki/Recursividad" target="_blank" title="Wikipedia &raquo; Recursividad">recursividad</a> para la comprensión del siguiente código. En esta implementación he usado un "portal" para llamar al <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">algoritmo</a> recursivo.</p>
+					<p></p>
+					<blockcode>
+					<l>//--&gt; Este método lo utilizaremos como un portal para llamar al recursivo</l>
+					<l>void QUICKSORT(int[] A)</l>
+					<l>{</l>
+					<l>&nbsp;&nbsp;QUICKSORT(A, 0, A.Length - 1); </l>
+					<l>}</l>
+					</blockcode>
+					<p></p>
+					<blockcode>
+					<l>void QUICKSORT(int[] A, int p, int r)</l>
+					<l>{</l>
+					<l>&nbsp;&nbsp;if (p < r) </l>
+					<l>&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;//--&gt; Este es el llamado que me retorna</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;// la posición donde terminan los menores</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;// o iguales que el elemento pivote</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;int q = PARTITION(A, p, r);</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;//--&gt; Llamo recursivamente con los primeros q elementos</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;QUICKSORT(A, p, q); </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;//--&gt; Llamo recursivamente con los segundos n - q elementos</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;QUICKSORT(A, q + 1, r);</l>
+					<l>&nbsp;&nbsp;}</l>
+					<l>}</l>
+					</blockcode>
+					<p></p>
+					<p></p>
+					<blockcode>
+					<l>int PARTITION(int[] A, int p, int r) </l>
+					<l>{</l>
+					<l>&nbsp;&nbsp;//--&gt; elemento pivote del arreglo</l>
+					<l>&nbsp;&nbsp;int x = A[p]; </l>
+					<l>&nbsp;&nbsp;int i = p - 1;  </l>
+					<l>&nbsp;&nbsp;int j = r + 1;</l>
+					<l>&nbsp;&nbsp;while (true) </l>
+					<l>&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;do j--; while (x < A[j]);</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;do i++; while (A[i] < x); </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;if (i < j) </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Swap(A, i, j); </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;else </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return j; </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;}</l>
+					<l>}</l>
+					</blockcode>
+					<p></p>
+					<p>Espero que todos los programadores que hayan leído este artículo les sirva de ayuda para ampliar sus conocimientos. Existen otros métodos de ordenación, pero considero que estos eran los de más fácil comprensión, ya que para algunos como el <a href="http://es.wikipedia.org/wiki/Heapsort" target="_blank" title="Wikipedia &raquo; HeapSort">HeapSort</a>, se necesita de conocer que es un <a href="http://es.wikipedia.org/wiki/Heap" target="_blank" title="Wikipedia &raquo; Heap">Heap</a> y como funciona.</p>				
+				
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenamiento" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenamiento">Algoritmo de ordenamiento</a></li>
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Ordenamiento_por_mezcla" target="_blank" title="Wikipedia &raquo; Ordenamiento por mezcla">Ordenamiento por mezcla</a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>charlie_mtp</strong></em>: sin espacio para instalar el repositorio de Ubuntu, busca chica que no use Internet Explorer. Estudia Cibernética y ama el <em>software</em> libre.</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

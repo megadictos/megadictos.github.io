@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Consejos antes de Formatear</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 008</p>
+				<p class="header_text" id="launch_date">23°N 83°W &middot; 01abr/2008</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Software</p>
+				<h2 class="articles_title">Consejos antes de Formatear</h2>
+				<p class="articles_author">Krlo [<a href="mailto:krlostoledo@gmail.com">krlostoledo@gmail.com</a>]</p>
+					<div class="img_left" style="width: 64px; height: 78px;">
+						<img src="../_imgs/0xavatar_krlo.png" title="Avatar de Krlo" />
+						<p>[<a href="../_imgs/0xavatar_krlo.png" target="_blank">Avatar de Krlo</a>]</p>
+			  		</div>
+				<p>Reinstalar Windows en una computadora, con su correspondiente formateo de la partición C:, es una tarea muy común para cualquier usuario, sea avanzado o principiante. Las causas por las que nos vemos obligados a hacer esta costosa operación (horas nalgas instalando, configurando y personalizando) pueden ser virus, imperfectos, errores irreparables en el sistema operativo o los deseos de empezar todo de nuevo como si fuera una nueva relación. En cualquiera de los casos, la tarea es sumamente delicada ya que ponemos en juego drivers, archivos, correos y demás componentes. En este artículo les presento una herramienta poco conocida que viene por defecto en Windows y permite hacer copias de nuestros principales archivos así como de las configuraciones más importantes y pacotilleras.</p>
+				<p>Primero que todo, unos pequeños consejos a la hora de “formatear” que es cómo conocemos todo el proceso de reinstalar Windows:</p>
+				<ol>
+					<li>Contar con los drivers de la máquina. Por ejemplo: los de un módem o tarjeta de sonido, y demás dispositivos internos.</li>
+					<li>Acostumbrarnos a mover la ubicación de la carpeta  “My Documents” a una partición que no sea la del sistema. Cuando tenemos el nuevo Windows solo tenemos que mover nuevamente esta ubicación a la posición vieja y seguimos contando con los mismos archivos. Las coordenadas para realizar esto son <kbd>My Documents</kbd> &raquo; <kbd>Propierties</kbd> &raquo; <kbd>Move…</kbd></li>
+					<li>Mantener la buena práctica de no guardar archivos en C:, y destinar esta partición sólo para uso del sistema y de sus aplicaciones.</li>
+				</ol>
+				<p>Bueno ahora el pollo del arroz con pollo. La herramienta “Files and Settings Transfer Wizard” (FAST) nos ayuda a mover archivos y configuraciones personales de una computadora a otra, o en esa misma pero con instancias de Windows diferentes. En concreto nos permite guardar las propiedades del display, opciones de carpetas y el taskbar, las conexiones de módem,  así como información de Internet Explorer y Outlook Express para poderlos usar en cualquier otra computadora. También nos permite hacer una copia completa o personalizada de las carpetas My Documents, My Pictures y Favorites. Las contraseñas por otra parte no pueden ser tomadas por claras cuestiones de seguridad.</p>
+				<p>Para ver de lo que estamos hablando,  vayan a <kbd>Start</kbd> &raquo; <kbd>Programs</kbd> &raquo; <kbd>Accesories</kbd> &raquo; <kbd>System Tools</kbd> y luego Files and Settings Transfer Wizard.</p>
+				<p>¿Cuándo ejecutamos FAST que sucede?:</p>
+				<ol>
+					<div class="img_right" style="width:45%;">
+						<img src="../_imgs/0xFilesSettings.png" title="¿Qué queremos transferir?" />
+						<p>[<a href="../_imgs/0xFilesSettings.png" target="_blank">¿Qué queremos transferir?</a>]</p>
+			  		</div>
+					<li>Después de una breve explicación nos dan la única Yes or Not question: ¿Estamos en la computadora vieja o nueva? En dependencia de la respuesta estaremos guardando o cargando los archivos  y las configuraciones.</li>
+					<li>Ahora nos preguntan cómo hacer la transferencia: por un cable de red, por una red de oficina, un disco floppy u otro dispositivo removible o por otro método (guardarlo en el propio disco duro por ejemplo).</li>
+					<li>Entonces nos toca especificar que queremos guardar: archivos, configuraciones o ambos. También podemos modificar la lista de archivos o configuraciones que serán guardados accediendo a un paso opcional.</li>
+					<ol>					
+						<li>En este útil paso opcional debemos agregar a la lista  elementos que queremos y no se han incluido, o quitar lo que no nos interesan. Cómo podemos apreciar en la imagen tenemos la opción de guardar otras carpetas y archivos que no sean los que crea el Sistema Operativo. Este es el momento de decantar todo lo que no sea importante para disminuir el tamaño final de archivo.</li>						
+					</ol>
+				</ol>
+				<p>Cuando terminamos toda esta operación nos queda una carpeta de nombre USMT2.UNC (en el lugar especificado) y que usaremos en la computadora destino variando la respuesta del paso 1. En mi caso la susodicha carpeta se quedó en unos 58Mb, cifra más que despreciable comparado con la utilidad que tiene al poder llevar nuestra configuración a cualquier lugar que vayamos. 
+Estoy seguro que existen muchas herramientas en Windows extremadamente útiles cómo esta que son poco conocidas. Si sabe de alguna con esas características no dude en escribirnos una explicación de la misma para compartirla con toda la comunidad de Megadictos.</p>			
+				<h2>Casi concluyendo...</h2>
+				<blockquote class="right" style="width:29%;">
+					      
+      <p>Para los ratones de computadoras FAST se encuentra en C:\Windows\system32\usmt\, 
+        y el archivo se llama migwiz.exe, seleccionen Propierties para ver que 
+        versión tienen. La última es la 5.1.2600.2665.</p>
+				</blockquote>				
+				<p>Esta herramienta apareció en Windows XP, pero la podemos utilizar para copiar archivos y configuraciones de computadoras con los viejos sistemas Windows 95, 98, 98 SE, Me, NT 4.0 y Windows 2000. Para ello podemos usar el disco de instalación del XP y ejecutar <kbd>Setup.exe</kbd> &raquo; <kbd>escoger Perform Additional Tasks</kbd> &raquo; <kbd>Transfer Files and Settings</kbd>. Si quieren leer más sobre el tema, la muela oficial está en  <a href="http://support.microsoft.com/default.aspx?scid=kb;en-us;307869" target="_blank" title="Microsoft Knowledge Base">Microsoft Knowledge Base</a>. También pueden descargarse una actualización de la herramienta, que personalmente no he usado, en <a href="http://www.microsoft.com/downloads/details.aspx?FamilyId=6C2F2318-CBDB-47C0-B7C2-77C4CC37A450&displaylang=en" target="_blank" title="Windows Update Web site">Windows Update Web site</a>.</p>
+				<p>De más está decirles que podemos usar FAST para llevarnos nuestra configuración a cualquier parte donde trabajemos, y tengamos en todo momento nuestro desktop, vínculos, correos, direcciones, letras y colores preferidos, cursores... No teman en probarlo y no duden en escribir por cualquier inquietud o curiosidad. </p>
+				
+				
+				
+				
+				<!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Microsoft.com &raquo; <a href="http://www.microsoft.com/windowsxp/using/setup/expert/crawford_november12.mspx" target="_blank" title="Buen Artículo">Buen Artículo</a></li>
+							<li>helpwithwindows.com &raquo; <a href="http://www.helpwithwindows.com/WindowsXP/howto-01.html" target="_blank" title="Otro bueno">Otro bueno</a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>Krlo</strong></em>: estudiante de Ciencias de la Computación. Trabaja en .NET y SQL Server, disfruta mucho C# y está tratando de dominar Phyton. Quiere lograr sentirse cómodo en Ubuntu 7.10, aunque sin migrar por completo...</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

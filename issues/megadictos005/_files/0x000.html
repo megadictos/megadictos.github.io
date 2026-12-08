@@ -1,0 +1,169 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Portada</title>
+		
+		<!-- Menu Effects -->
+		<script type="text/JavaScript">
+			function MM_swapImgRestore(_iszero) {
+				var i,x,a=document.MM_sr;
+				for(i=0; a&&i<a.length&&(x=a[i])&&x.oSrc; i++) {
+					x.src=x.oSrc;
+				}
+			}
+		
+			function MM_preloadImages() {
+				var d=document;
+				if(d.images) {
+					if(!d.MM_p) {
+						d.MM_p=new Array();
+					}
+					var i,j=d.MM_p.length,a=MM_preloadImages.arguments;
+					for(i=0; i<a.length; i++) {
+						if (a[i].indexOf("#")!=0) {
+							d.MM_p[j]=new Image;
+							d.MM_p[j++].src=a[i];
+						}
+					}
+				}
+			}
+		
+			function MM_findObj(n, d) {
+				var p,i,x;
+				if(!d) {
+					d=document;
+				}
+				if((p=n.indexOf("?"))>0&&parent.frames.length) {
+					d=parent.frames[n.substring(p+1)].document;
+					n=n.substring(0,p);
+				}
+				if(!(x=d[n])&&d.all) {
+					x=d.all[n];
+				}
+				for (i=0;!x&&i<d.forms.length;i++) {
+					x=d.forms[i][n];
+				}
+				for(i=0;!x&&d.layers&&i<d.layers.length;i++) {
+					x=MM_findObj(n,d.layers[i].document);
+				}
+				if(!x && d.getElementById) {
+					x=d.getElementById(n);
+				}
+				return x;
+			}
+		
+			function MM_swapImage() {
+				var i,j=0,x,a=MM_swapImage.arguments;
+				document.MM_sr=new Array;
+				for(i=0;i<(a.length-2);i+=3) {
+					if ((x=MM_findObj(a[i]))!=null) {
+						document.MM_sr[j++]=x;
+					}
+					if(!x.oSrc) {
+						x.oSrc=x.src;
+					}
+					var found_substring = x.src.search('active');
+					if(found_substring == -1){
+						x.src=a[i+2];
+					}
+				}
+			}
+	
+			function MM_activeMenu(thisMenu) {
+				var total = 6;
+				if(thisMenu){var this_index = thisMenu.charAt(4);}
+				for (var index = 6; index < total; index++) {
+					document.getElementById('menu' + index).src = "../_imgs/_button" + index + ".png";
+				}
+				if(thisMenu){document.getElementById(thisMenu).src = "../_imgs/_button" + this_index + "_active.png";}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_container">
+
+			<div id="header_topline">
+				<p class="header_text" id="edition_number">edición 005</p>
+				<p class="header_text" id="launch_date">23°N 83°W &middot; 18ene/2008</p>
+			</div>
+			
+			<div id="header">
+				<h1 id="hidden_title">Megadictos</h1>
+				<img id="logo" src="../_imgs/_logo.png"  height="60" width="460" alt="Megadictos" />
+			</div>
+			
+			<div id="header_bottomline">
+				<!-- bottom line content -->
+			</div>
+		</div>
+		
+		<div class="content_container">
+			<div id="main_left_container">
+				<div id="main_left_container_subleft">
+					<!-- Editorial -->
+					<div id="main_editorial">
+						<h2>Inicializando...</h2>
+						<p>Frío y estudio han caracterizado a este inicio de año. Hemos estado menos tiempo en el ciberespacio y más en los libros. Igual les traemos un número digno de los anteriores con comentarios sobre navegadores, nuevas del próximo Windows, consejos de seguridad y mucho más. Los colaboradores de Megadictos han empezado a crecer; no duden que para la próxima edición tengamos a alguien nuevo en el <a href="Ex000.html" title="Megadictos &raquo; Inicio">equipo</a>. Nos vemos dentro de 336 horas...</p>
+					</div>
+					<!-- Tendencies -->
+					<div id="main_tendencies">
+						<h2>Tendencias binarias:</h2>
+						<ul>
+							<li>Se espera en el 2008 una guerra de enciclopedias entre <a href="http://es.wikipedia.org/wiki/Wikipedia" target="_blank" title="Wikipedia &raquo; Wikipedia">Wikipedia</a> y la <a href="http://es.wikipedia.org/wiki/Knol" target="_blank" title="Wikipedia &raquo; Knol">Knol</a> de <a href="http://es.wikipedia.org/wiki/Google" target="_blank" title="Wikipedia &raquo; Google">Google</a>.</li>
+							<li>¿Cuál será el éxito de <a href="http://es.wikipedia.org/wiki/Apple_Inc." target="_blank" title="Wikipedia &raquo; Apple Inc.">Apple</a> este año? Se rumorea que el <a href="http://es.wikipedia.org/wiki/MacBook" target="_blank" title="Wikipedia &raquo; MacBook">MacBook</a>; pero quizás <a href="http://es.wikipedia.org/wiki/Steve_Jobs" target="_blank" title="Wikipedia &raquo; Steve Jobs">Steve Jobs</a> tenga un conejo bajo el sombrero...</li>
+							<li>Las descargas <abbr title="Peer-to-peer">P2P</abbr> ya molestan a "los grandes". <a href="http://es.wikipedia.org/wiki/AT%26T" target="_blank" title="Wikipedia &raquo; AT&T">AT&T</a>, <a href="http://es.wikipedia.org/wiki/Microsoft" target="_blank" title="Wikipedia &raquo; Microsoft">Microsoft</a> y la <a href="http://es.wikipedia.org/wiki/National_Broadcasting_Company" target="_blank" title="Wikipedia &raquo; National Broadcasting Company">NBC</a> quieren filtrar el tráfico de estas redes.</li>
+						</ul>
+					</div>
+				</div>
+				<div id="main_left_container_subright">
+					<!-- Index -->
+					<div id="main_index">
+						<h2>Para leer:</h2>
+						<ul>
+							<li><a href="Ax001.html" title="Artículo &raquo; La Guerra de los Navegadores">La Guerra de los Navegadores</a></li>
+							<li><a href="Ax003.html" title="Artículo &raquo; Apuntes para una mejor Seguridad">Apuntes para una mejor Seguridad</a></li>
+							<li><a href="Ax004.html" title="Artículo &raquo; Próximo Windows: Vienna o 7">Próximo Windows: Vienna o 7</a></li>
+							<li><a href="Ax002.html" title="Artículo &raquo; Manifestaciones del Hacking">Manifestaciones del Hacking</a></li>
+						</ul>
+						<!-- The Master of Puppets --> 
+						<div id="main_puppet">
+							<img src="../_imgs/0x KDE 4.0.jpg"   title="KDE 4.0 - Nueva Versión." width="300"/>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="main_right_container">
+				<!-- Suscribe -->
+				<div id="main_suscribe">
+					<a href="mailto:megadictos@gmail.com?subject=deseo suscribirme" title="Solicitud a megadictos@gmail.com"><img id="menu6" src="../_imgs/_button6.png" alt="Suscríbete" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('menu6','','../_imgs/_button6_hover.png',1)" onclick="MM_activeMenu('menu6')" /></a>
+				</div>
+				
+				<!-- Quote -->
+				<div id="main_quote">
+					<q>El hombre todavía puede apagar el ordenador, sin embargo, tendremos que esforzarnos mucho para conservar este privilegio.</q>
+					<p id="main_quote_of_edition_author"><acronym title="Sociólogo norteamericano experto en ordenadores. Publicó en 1966 el programa Eliza que presume superar la prueba de Turing sin ser inteligente.">Joseph Weizembaum</acronym></p>
+				</div>
+				<!-- Recommendation -->
+				<div id="main_recommendation">
+					<h2>Sugerimos:</h2>
+					<ul>
+						<li>Probar KDE 4.0, la <a href="http://www.kde.org/announcements/4.0/" target="_blank" title="KDE.org &raquo; Version 4.0">nueva versión</a> del popular ambiente de Linux.</li>
+						<li>Visitar <a href="http://www.radiocaribe.co.cu/Secundaria/Informatica/Informatica.htm" target="_blank" title="Radio Caribe &raquo; Noticias Informática">esta página </a>de RadioCaribe con noticias.</li>
+						<li>Hacerse un blog en Infomed cómo el de <a href="http://blogs.sld.cu/josh" target="_blank" title="Web sin Ataduras &raquo; Inicio">Josh</a>.</li>
+					</ul>
+				</div>
+				<!-- Colaborating -->
+				<div id="main_proposal">
+					<h2>Propuesta:</h2>
+						<p>Estén al tanto de un evento de Software Libre que se efectuará en la <abbr title="Universidad de las Ciencias Informáticas">UCI</abbr> el 31 de enero, en el 3er piso del Docente 3.</p>
+				</div>
+			</div>
+			<img id="triangleC" src="../_imgs/_triangleC.png" />
+		</div>
+	</body>
+</html>
+

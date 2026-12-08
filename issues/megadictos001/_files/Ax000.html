@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Artículos</title>
+		
+		<!-- Insert tips & tricks -->
+		<script type="text/JavaScript">
+			function writeTip(_new_content){			
+				div_tips_tricks = document.getElementById("articles_index_tips_tricks");
+				div_tips_tricks.innerHTML = _new_content;
+			}
+		</script>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("article_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Los contenidos deben ser objetivos,  verídicos y relacionados con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición = 001</p>
+			<p class="header_text" id="launch_date">23°N 83°W | 16nov/2007</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="articles_index_left_container">
+				<!-- 1st article -->
+				<div><p class="category">Seguridad Informática</p>
+				<h2><a href="Ax001.html">Passwords y Passphrases</a></h2>
+				<div class="img_right" style="width:60%;">
+					<img src="../_imgs/passwords_passphrases.jpg" title="¿Dejarías que un intruso accediera a tu sistema?" />
+					<p>[<a href="Ax001.html">¿Dejarías que un intruso accediera a tu sistema?</a>]</p>
+			  	</div>
+				<p>La mayoría de los usuarios no se preocupan por la seguridad de sus datos. A pesar de que las contraseñas constituyen uno de los métodos más utilizados para proteger nuestra información, son pocos los que emplean mecanismos dirigidos a incrementar su robustez y confidencialidad.</p></div>
+				<!-- 2nd article -->
+				<div><p class="category">Multimedios</p>
+				<h2 class="title"><a href="Ax002.html">Compresión de audio</a></h2>
+				<p>¿Se han preguntado cómo digitalizar una señal de audio, por qué el formato MP3 se lleva menos que el WAV o la razón por la cual una canción tiene más ruido que otra? Esas son algunas de las interrogantes que este artículo pretende responder.</p></div>
+				
+				<div id="articles_index_left_container_subleft">
+					<!-- 3rd article -->
+					<p class="category">Seguridad Informática</p>
+					<h3><a href="Ax003.html">hxExeBinder</a></h3>
+					<p>Algunos virus y troyanos se enmascaran dentro de otros ejecutables mediante técnicas similares a ésta.</p>
+				</div>
+				
+				<div id="articles_index_left_container_subright">
+					<!-- 4th article -->
+					<p class="category">Videojuegos</p>
+					<h3><a href="Ax004.html">StarCraft en WCG 2007</a></h3>
+					<p>Algunos detalles sobre la reciente celebración de uno de los torneos internacionales más esperados de todo el año.</p>
+				</div>
+			</div>
+			
+			<div id="articles_index_right_container">
+				<div class="request" id="article_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- Hyperlink -->
+				<p class="category">Hipervínculos</p>
+				<h3><a href="Ax005.html">www.MAHALO.com</a></h3> <!-- 74.205.60.75 -->
+				<p>Los buscadores <em>human-powered</em> prometen mejores resultados que aquellos basados sólo en algoritmos matemáticos.</p>
+				
+				<!-- Digital Dossier -->
+				<p class="category">Perfil Digital</p>
+				<h3><a href="Ax006.html">Tim Berners-Lee</a></h3>
+				<p>Sin su gran aporte, hubiese sido muy difícil acercar al resto de las personas al mundo de las redes.</p>
+				
+				<!-- Interview -->
+				<p class="category">Entrevista a...</p>
+				<h3><a href="Ax007.html">Boundless</a></h3>
+				<p>¿StarCraft en Cuba? He aquí algunas respuestas que nos brinda uno de sus mejores jugadores...</p>
+				<!-- Jack Sparrow -->
+				<p class="category">Confesiones de un pirata</p>
+				<h3><a href="Ax008.html">Subiendo a bordo</a></h3>
+				<p>Una renovadora serie de artículos, donde cabría preguntarse: <a href="Ax008.html#why">¿por qué Confesiones de un pirata?</a></p>
+				
+				<!-- Tips & tricks -->
+				<div id="articles_index_tips_tricks_container">
+					<p class="category">Atajos</p>
+					<p>
+						<a href="#" onclick="writeTip('Una presentación no debe tener más de 10 diapositivas, durar más de 20 minutos y tener textos con un puntaje menor de 30.')">1</a> | 
+						<a href="#" onclick="writeTip('En Ubuntu, cuando arrastramos un archivo o carpeta con el botón central del ratón, podemos seleccionar entre copiar, mover y vincular dicho elemento hacia la zona indicada.')">2</a> | 
+						<a href="#" onclick="writeTip('La combinación <kbd>Shift + F10</kbd> permite visualizar el menú contextual de un elemento seleccionado. Muy útil para quienes no tengan esta opción por defecto en el teclado.')">3</a> | 
+						<a href="#" onclick="writeTip('Con el comando <code>df -hT</code> podemos ver el espacio libre, el sistema de archivos y el punto de montaje de nuestras unidades en GNU/Linux.')">4</a> | 
+						<a href="#" onclick="writeTip('Desactivar el arranque automático de disquetes y <abbr title=&quot;Compact Disc&quot;>CD</abbr>s desde el <em>setup</em> del <abbr title=&quot;Basic Input-Output System&quot;>BIOS</abbr> -y proteger dicha configuración con una contraseña- es una buena práctica de seguridad.')">5</a>			
+					</p>
+					<p id="articles_index_tips_tricks">Una presentación no debe tener más de 10 diapositivas, durar más de 20 minutos y tener textos con un puntaje menor de 30.</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

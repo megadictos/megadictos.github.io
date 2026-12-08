@@ -1,0 +1,232 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; HTML 5: hacia la Web semántica</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 003</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 19dic/2007</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Hipervínculos</p>
+				<h2 class="articles_title">HTML 5: hacia la Web semántica</h2>
+				<p class="articles_author">ZorphDark [<a href="mailto:zorphdark@gmail.com">zorphdark@gmail.com</a>]</p>
+				<div id="articles_right_container">
+					<p>En este artículo se describe lo más básico de los nuevos elementos HTML, sin profundizar en ellos ni hacer referencia a los que continúan vigentes, ni a los que han quedado obsoletos. Para más información, <a href="http://www.w3.org/html/wg/html5/" target="_blank" title="W3C &raquo; HTML 5">consulte el borrador actual</a> de la especificación del HTML 5.</p>
+				</div>
+				<p>¿Diferencias entre la <a href="http://es.wikipedia.org/wiki/World_Wide_Web" target="_blank" title="Wikipedia &raquo; World Wide Web">Web</a> de 1999 y la de nuestros días? Muchas -como es de esperar-, pero no las suficientes. En un ciberespacio donde la presentación de contenidos multimedia a través de recursos web juega un papel primordial, han evolucionado técnicas tan importantes como la aplicación del paradigma de la programación orientada a objetos en los lenguajes que dan vida a la <abbr title="World Wide Web">WWW</abbr>. La parte conceptual, sin embargo, aún deja mucho que desear.</p>
+				<p>Actualmente se habla hasta de Web 4.0: esa W cargada de inteligencia, interacción y dinamismo, en la cual los factores semánticos superan lo hoy en día conocido para acercar nuestras consultas dentro del mundo de los <em>scripts</em> y las bases de datos a un estado mucho más confortable y efectivo. Pero en la distancia que hay entre esos apuntes y lo que flota hoy en lo virtual, queda un abismo de ideas y conceptos que aún tienen que atravesar un largo tramo para llegar a madurar.</p>
+				<p>Regresando a nuestros días de Web 2.0, tenemos en la mayor parte de los sitios web esos gestores de contenidos que arrastran en su código decenas de funcionalidades que nunca llegaremos a emplear, un &quot;no tan&quot; refinado sistema de interconexiones a bases de datos y el caudal de elementos visuales que lucha  por atraer la mayor cantidad de visitantes posibles. Y no podemos dejar de citar un viejo conocido: la especificación <a href="http://www.w3.org/TR/1999/REC-html401-19991224/" target="_blank" title="W3C &raquo; HTML 4.01">HTML 4.01</a>, que data de aquellos tiempos donde se comenzaban a integrar los sistemas operativos con los contenidos web -citemos el popular caso de Microsoft Windows 98 y aquellos no tan conocidos (provenientes del mundo Apple y GNU/Linux), que otorgaron magníficas propuestas.</p>
+				<h3>Ocho años de HTML 4.01</h3>
+				<blockquote class="right" style="width:34%;">
+					<p>la mayor parte del volumen de información publicada en Internet continúa envuelta en los viejos <em>tags</em> de un lenguaje que data de 1999</p>
+				</blockquote>
+				<p>Pues sí, la mayor parte del volumen de información publicada en Internet continúa envuelta en los viejos <em>tags</em> de un lenguaje cuya última especificación data del 24 de diciembre de 1999 -sin contar un par de aspectos que fueron corregidos a mediados del año 2001.</p>
+				<p>Es interesante formular la pregunta de cómo ha podido sobrevivir tanto tiempo esta versión del <abbr title="HyperText Mark-up Language">HTML</abbr> dentro de uno de los campos más dinámicos de la ciencia. Como bien afirmó una vez <a href="http://es.wikipedia.org/wiki/Jakob_Nielsen" target="_blank" title="Wikipedia &raquo; Jakob Nielsen">Jakob Nielsen</a>, <q>la única constante de la Web es el cambio</q>. El mundo de las &quot;punto com&quot; se encuentra en una eterna efervescencia, donde se destaca la lucha por la supremacía de los servicios web (correo electrónico, mensajería instantánea, transferencia de archivos), la <a href="http://es.wikipedia.org/wiki/Guerra_de_navegadores" target="_blank" title="Wikipedia &raquo; Guerra de navegadores">batalla entre los navegadores</a> (Opera, Mozilla Firefox, Safari, Microsoft Internet Explorer) y el apasionante flujo de tecnologías (<abbr title="Extensible Hypertext Markup Language">XHTML</abbr>, <abbr title="Asynchronous JavaScript &amp; XML">AJAX</abbr>) y nuevas propuestas (<em>wikis</em>, <em>blogs</em>, motores de búsqueda) orientadas a la World Wide Web.</p>
+			  <p>Pero más interesante aún es observar cómo los <em>webmasters</em> sobrepasan las dimensiones bajo las cuales fue concebido el HTML &quot;Cougar&quot; (nombre clave durante el desarrollo de su versión 4.0) y llegan a ofrecer alternativas muy eficientes a través de una inteligente mezcla con <abbr title="Cascading Style Sheets">CSS</abbr>, JavaScript y objetos vinculados (como las animaciones <abbr title="Shockwave Flash">SWF</abbr> y videos <abbr title="Flash Video">FLV</abbr>), aprovechando las bondades del <abbr title="PHP Hypertext Preprocesor">PHP</abbr>, <abbr title="Active Server Page">ASP</abbr>.NET, <abbr title="Common Gateway Interface">CGI</abbr> y otros lenguajes que explotan las capacidades del modelo cliente-servidor.</p>
+				<h3>La evolución necesaria</h3>
+				<p>Cualquier desarrollador web que haya tenido la necesidad de programar las funcionalidades de su sitio -o modificar las que le brinda algún <abbr title="Content Management System">CMS</abbr>-, debe haberse sentido frustrado en más de una ocasión al trazar sus esquemas. Dicho estado se llega a intensificar seriamente cuando optamos por separar la estructuración de las interfaces para asegurar la versatilidad del sistema y la escalabilidad de sus contenidos. Las etiquetas <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;big&gt;</code>, <code>&lt;small&gt;</code> llegan a ocasionar tantos dolores de cabeza como las <code>&lt;table&gt;</code>, mientras que aquellas otras que se encuentran enfocadas a la estructura son insuficientes como para plantear con simpleza la concepción de un portal de los que hoy inundan la Web. El resultado es obvio: la carga de un sitio es compartida por un pequeño porcentaje de <em>tags</em>, entre los que sobresalen los elementos de agrupación <code>&lt;div&gt;</code> y <code>&lt;span&gt;</code>.</p>
+				<p>La batalla de los navegadores -de la cual somos partícipes, aunque la mayoría de las personas ni siquiera la tiene en cuenta- deja a los desarrolladores web bastante atareados a la hora de decidir por cuál bando guiar sus obras. Los <em>browsers</em> que cumplen al pie de la letra con los estándares son más estables y atractivos, mientras que el popular Internet Explorer emplea las &quot;normas&quot; que Microsoft Corporation considera oportunas, restando importancia a factores tan decisivos como la seguridad, la optimización y el rendimiento.</p>
+				<p>En medio de esa confrontación de productos -y sus respectivas versiones-, aparecen otros agentes con los cuales se debe lidiar: la disponibilidad de codificadores multimedia en los sistemas de los clientes para reproducir los elementos que ofrece nuestra web.</p>
+				<p>Mientras tanto, el HTML ha permanecido inmutable... hasta fines del pasado mes.</p>
+				<h3>HTML 5</h3>
+				<blockquote class="right" style="width:34%;">
+					<p>desde el 2004 se ha venido trabajando en una nueva versión del lenguaje de la World Wide Web</p>
+				</blockquote>
+				<p>Resulta ser que desde el año 2004, el <a href="http://www.w3.org/html/wg/" target="_blank" title="W3C &raquo; HTML Working Group">W3C HTML WG</a> y el <a href="http://www.whatwg.org/" target="_blank" title="Web Hypertext Application Technology Working Group">WHATWG</a> han venido trabajando en una nueva versión del lenguaje de la World Wide Web. Junto a representantes de Apple, Opera, Mozilla y Microsoft (quienes dominan el mercado de los navegadores) y una larga lista de organizaciones, empresas e individuos selectos, estos grupos de trabajo han desarrollado las bases de una nueva propuesta de HTML, con el objetivo de ofrecer mayor flexibilidad e interfuncionalidad a quienes desarrollan sitios y aplicaciones para Internet.</p>
+				<p>En la web oficial de la <a href="http://es.wikipedia.org/wiki/World_Wide_Web_Consortium" target="_blank" title="Wikipedia &raquo; World Wide Web Consortium">W3C</a> ya se encuentra disponible un borrador de la futura especificación; por cierto, sometida a un número considerable de cambios hasta que se decida iniciar el proceso de estandarización -tal vez antes de que concluya el 2008.</p>
+				<p>Teniendo en cuenta las nuevas tendencias de estructuración de los sitios web -que difieren mucho de las viejas páginas casi-estáticas de finales de los años '90-, los especialistas de cada uno de los grupos de desarrollo del HTML 5 han propuesto definir esta nueva versión en términos del <a href="http://es.wikipedia.org/wiki/Document_Object_Model" target="_blank" title="Wikipedia &raquo; Document Object Model">Document Object Model</a>. Con ello se pretende lograr una mayor compatibilidad entre las sintaxis que se emplearán en las nuevas páginas HTML y XHTML.</p>
+				<p>Pero esa no es la solución a todos los problemas. Los <em>frames</em>, la navegación sin pestañas y los portales &quot;simples&quot; son cosas del pasado. Desde hace mucho, el HTML 4.01 se ha ido reajustando a las nuevas exigencias, pero al precio del rendimiento y la complejidad. La buena noticia es que esta nueva versión incorpora elementos estructurales muy acordes a las necesidades de la Web actual.</p>
+				<h4>Elementos de agrupación:</h4>
+				<p>Las etiquetas <code>&lt;div&gt;</code> ocupan el protagonismo en la mayor parte de los sitios que visitamos hoy en día. No obstante, se quedan a medias por no brindar nada más que la información que contienen. Tanto los navegadores de sistemas operativos de escritorio como aquellos presentes en dispositivos móviles necesitan conocer qué es lo que están mostrando, en aras de fortalecer la semántica del documento HTML e incrementar la accesibilidad. Los atributos <code>class</code> no son suficientes para marcar la diferencia entre esos elementos portadores de información, ni para categorizar su relevancia. Por ello, las siguientes etiquetas han sido incorporadas al <abbr title="Document Object Model">DOM</abbr>:</p>
+				<ul>
+					<li><code>&lt;section&gt;</code>: equivalente a un capítulo de un libro, se encarga de agrupar todo el contenido que pueda ser incluido dentro de una sección.</li>
+					<li><code>&lt;article&gt;</code>: puede almacenar una entrada de un <em>blog</em>, un artículo de una <em>wiki</em>, un comentario o el contenido de un módulo informativo.</li>
+					<li><code>&lt;header&gt;</code>: contiene el encabezado de una página (no debe confundirse con el elemento <code>&lt;head&gt;</code>, donde se incluyen datos sobre el documento HTML en cuestión).</li>
+					<li><code>&lt;footer&gt;</code>: registra las notas al pie de una página, como la licencia de los contenidos publicados y la información sobre el creador del sitio.</li>
+					<li><code>&lt;nav&gt;</code>: almacena una lista de enlaces hacia otras secciones u otros sitios.</li>
+				</ul>
+				<p>Podemos comprender mejor estas nuevas definiciones mediante un ejemplo, donde se expone de un modo muy simple este artículo conformado en HTML 5:</p>
+				<blockcode>
+				<l>&lt;html&gt;</l>
+				<l>&nbsp;&nbsp;&lt;head&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Megadictos  &amp;raquo; HTML 5&lt;/title&gt;</l>
+				<l>&nbsp;&nbsp;&lt;/head&gt;</l>
+				<l>&nbsp;&nbsp;&lt;body&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;header&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Megadictos&lt;/h1&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/header&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;section&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;article&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;HTML 5&lt;/h2&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;En el sitio oficial de la W3C ya se encuentra disponible un borrador de la futura especificación del HTML 5.0&lt;/p&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/article&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;nav&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href=”anterior.html”&gt;Artículo anterior&lt;/a&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href=”siguiente.html”&gt;Artículo siguiente&lt;/a&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/nav&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/section&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;nav&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href=”inicio.html”&gt;Inicio&lt;/a&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href=”artículos.html”&gt;Artículos&lt;/a&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href=”recientes.html”&gt;Recientes&lt;/a&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href=”depósitos.html”&gt;Depósitos&lt;/a&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href=”recortes.html”&gt;Recortes&lt;/a&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href=”equipo.html”&gt;Equipo&lt;/a&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/nav&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;footer&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Copyleft 2007 - Megadictos&lt;/p&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/footer&gt;</l>
+				<l>&nbsp;&nbsp;&lt;/body&gt;</l>
+				<l>&lt;/html&gt;</l>
+				</blockcode>
+				<p>Nótese que las etiquetas de encabezado <code>&lt;h[n]&gt;</code> han seguido un modelo en cascada a través del resto de los elementos. Ahora el HTML 5 permite establecer niveles de encabezados independientes por cada uno de ellos -manteniendo también el esquema anterior por cuestiones de compatibilidad.</p>
+				<h4>Elementos semánticos:</h4>
+				<p>No sólo en la estructura general del documento podemos brindar la descripción del contenido, su significado e interrelación con otros datos. Dicha semántica puede ser establecida, además, a través de elementos <em>block</em> e <em>inline</em> (que ocupen un bloque estructural o puedan estar embebidos en una línea de texto, respectivamente) para incrementar la calidad de nuestro sitio.</p>
+				<p>Para quienes deseaban incorporar información anexa al contenido principal -como es el caso de las notas, citas y sugerencias- ya pueden emplear el elemento <code>&lt;aside&gt;</code> para señalar aspectos fuera del flujo central del documento.</p>
+				<p>La nueva etiqueta <code>&lt;figure&gt;</code> resuelve el problema a la hora de expresar al usuario -y al browser- el vínculo existente entre una imagen y su subtítulo correspondiente:</p>
+				<blockcode>
+				<l>&lt;figure id=&quot;figura1&quot;&gt;</l>
+				<l>&nbsp;&nbsp;&lt;legend&gt;Figura 1: nuevos elementos&lt;/legend&gt;</l>
+				<l>&nbsp;&nbsp;&lt;img src=&quot;elementos_html5.jpg&quot; alt=&quot;Nuevos elementos HTML 5&quot; /&gt;</l>
+				<l>&lt;/figure&gt;</l>
+				</blockcode>
+				<p>Las entrevistas que se publican en Megadictos -por poner un ejemplo- son irrelevantes para cualquier navegador actual; es decir, no hay diferencias entre los textos que forman parte de un diálogo y aquellos que simplemente brindan una descripción. El elemento <code>&lt;dialog&gt;</code> constituye un paso de avance en la interpretación de las formas elocutivas mediante las cuales nos expresamos.</p>
+				<blockcode>
+				<l>&lt;dialog&gt;</l>
+				<l>&nbsp;&nbsp;&lt;dt&gt;ZorphDark&lt;/dt&gt;</l>
+				<l>&nbsp;&nbsp;&lt;dd&gt;¿A qué se debe la inclusión de la etiqueta &lt;dialog&gt;?&lt;/dd&gt;</l>
+				<l>&nbsp;&nbsp;&lt;dt&gt;W3C&lt;/dt&gt;</l>
+				<l>&nbsp;&nbsp;&lt;dd&gt;Dicho elemento representa una conversación entre varias personas; muy útil para la eficacia de los motores de voz presentes en algunos navegadores.&lt;/dd&gt;</l>
+				<l>&lt;/dialog&gt;</l>
+			 	</blockcode>
+				<p>El paradigma de la separación de la estructura de un documento respecto a la forma en que luego se puede visualizar, relegó las etiquetas <code>&lt;b&gt;</code> e <code>&lt;i&gt;</code> a un lugar menos que secundario, por no ofrecer ningún tipo de información semántica. En su lugar, los elementos de énfasis <code>&lt;em&gt;</code> y <code>&lt;strong&gt;</code> tomaron una posición ventajosa. Aún así, no llegan a ofrecer todo lo que un documento HTML necesita. Por ello, el nuevo elemento <code>&lt;m&gt;</code> pretende categorizar aquellos textos que merecen ser &quot;marcados&quot;, sin ocupar una relevancia similar a la de los anteriores. Esto es muy útil, por ejemplo, a la hora de señalar los resultados de una búsqueda efectuada dentro de un mismo sitio.</p>
+				<h4>Elementos cuantitativos:</h4>
+				<p>Si llegara a existir esta categoría, personalmente incluiría a los elementos <code>&lt;time&gt;</code>, <code>&lt;meter&gt;</code> y <code>&lt;progress&gt;</code> dentro de ella. Los siguientes ejemplos bastarían para comprender su interesante funcionalidad, que se ha hecho muy necesaria desde hace un buen tiempo.</p>
+				<blockcode>
+				<l>&lt;p&gt;Cierre de la edición: &lt;time datetime=&quot;2007-12-19T00:30:00-5:00&quot;&gt;12:30 A.M. del 19 de diciembre/2007&lt;/time&gt;&lt;/p&gt;</l>
+				<l>&nbsp;</l>
+				<l>&lt;p&gt;El total de suscriptores es de &lt;meter value=&quot;628&quot; min=&quot;0&quot; max=&quot;10000&quot; low=&quot;150&quot; high=&quot;1000&quot; optimum=&quot;700&quot;&gt;&lt;/meter&gt;.&lt;/p&gt;</l>
+				<l>&nbsp;</l>
+				<l>&lt;p&gt;Se ha descargado un &lt;progress value=&quot;250368.44&quot; max=&quot;255478&quot;&gt;98%&lt;/progress&gt; del contenido de la revista.&lt;/p&gt;</l>
+				</blockcode>
+				<p>Nótese la importancia de cada uno de los atributos (que pueden ser omitidos o no, según las reglas establecidas en la especificación oficial) y la potencia que puede resultar del buen uso de JavaScript, PHP u otro lenguaje que pueda interactuar directamente con el HTML 5.</p>
+				<h4>Elementos multimedia:</h4>
+				<p>Los navegadores pueden visualizar la mayor parte de los formatos gráficos orientados a la Web. Lamentablemente, no ocurre así con los archivos de audio y video, ya que por una u otra razón sobrepasan ya el centenar de codificadores -más sus versiones correspondientes- que deben ser decodificados en la computadora del usuario. Son pocas las personas que están al día en el mundo de  los <em>codecs, </em>y muchas menos las que tienen instalados dichos <em>plugins</em> en su navegador. Por tal razón, se ha decidido dejar en manos del HTML la selección de los formatos compatibles con el <em>software</em> del cliente. Si antes debíamos recurrir a otros lenguajes para que, de un modo transparente, el visitante pudiese ver los contenidos multimedia, a partir de ahora todo se nos hace más fácil a los desarrolladores.</p>
+				<blockcode>
+				<l>&lt;audio&gt;</l>
+	  			<l>&nbsp;&nbsp;&lt;source src=&quot;música.oga&quot; type=&quot;audio/ogg&quot;&gt;</l>
+	  			<l>&nbsp;&nbsp;&lt;source src=&quot;música.mp3&quot; type=&quot;audio/mpeg&quot;&gt;</l>
+	  			<l>&lt;/audio&gt;</l>
+				</blockcode>
+				<blockcode>
+				<l>&lt;video poster=&quot;carátula.jpg&quot; id=”video1” controls=”yes”&gt;</l>
+  				<l>&nbsp;&nbsp;&lt;source src=&quot;clip.3gp&quot; type=&quot;video/3gpp&quot; media=&quot;handheld&quot;&gt;</l>
+  				<l>&nbsp;&nbsp;&lt;source src=&quot;clip .ogv&quot; type=&quot;video/ogg” codecs=&quot;theora, vorbis&quot;&gt;</l>
+  				<l>&nbsp;&nbsp;&lt;source src=&quot;clip .mp4&quot; type=&quot;video/mp4&quot;&gt;</l>
+  				<l>&lt;/video&gt;</l>
+  				<l>&lt;script&gt;</l>
+				<l>&nbsp;&nbsp;var video1 = document.getElementById(&quot;video1&quot;);</l>
+  				<l>&lt;/script&gt;</l>
+  				<l>&lt;aside&gt;</l>
+  				<l>&nbsp;&nbsp;&lt;button type=&quot;button&quot; onclick=&quot;video.play();&quot;&gt;Play&lt;/button&gt;</l>
+  				<l>&nbsp;&nbsp;&lt;button type=&quot;button&quot; onclick=&quot;video.pause();&quot;&gt;Pause&lt;/button&gt;</l>
+  				<l>&nbsp;&nbsp;&lt;button type=&quot;button&quot; onclick=&quot;video.currentTime=0;&quot;&gt;Rewind&lt;/button&gt;</l>
+				<l>&lt;/aside&gt;</l>
+				</blockcode>
+				<p>En este último caso se puede observar un simple ejemplo de lo que nos trae el nuevo DOM. Ya no tenemos que recurrir a JavaScript obligatoriamente para acceder a funcionalidades básicas que podríamos manejar desde el propio HTML. Una ventaja -sin duda- para los que se inician en el mundo de la Web y, ¿por qué no?, hasta para los desarrolladores más experimentados.</p>
+				<blockquote class="right" style="width:34%;">
+					<p>los formatos Ogg Vorbis y Ogg Theora son recomendados por el W3C</p>
+				</blockquote>
+				<p>Vale mencionar que los formatos <a href="http://es.wikipedia.org/wiki/Vorbis" target="_blank" title="Wikipedia &raquo; Vorbis">Ogg Vorbis</a> (audio) y <a href="http://es.wikipedia.org/wiki/Theora" target="_blank" title="Wikipedia &raquo; Theora">Ogg Theora</a> (video) son altamente recomendados por la nueva especificación, debido a sus enormes prestaciones y su libertad de uso. Dichos formatos son también los preferidos en Wikipedia y los que tendrán decodificación nativa en las próximas versiones de Opera y Firefox.</p>
+				<h4>Elementos interactivos:</h4>
+				<p>El HTML 5 también se enfoca hacia la interacción del sitio web con el usuario final. Las novedades del DOM nos llevan directamente al trabajo basado en Web Applications 1.0, del cual emana el nuevo elemento <code>&lt;datagrid&gt;</code> que ofrece funcionalidades específicas para el trabajo con bases de datos. Esto no significa que los <code>&lt;table&gt;</code> caigan en desuso, sólo que los <code>&lt;datagrid&gt;</code> estarán mucho más dirigidos a la creación de árboles, listas y tablas dinámicas.</p>
+				<p>La interfaz <code>HTMLDataGridElement</code>, declarada en el boceto de especificación oficial del pasado 12 de diciembre, puede ayudarnos a comprender más las dimensiones de este interesante elemento:</p>
+				<blockcode>
+				<l>interface HTMLDataGridElement : HTMLElement {</l>
+				<l>&nbsp;&nbsp;attribute DataGridDataProvider data;</l>
+				<l>&nbsp;&nbsp;readonly attribute DataGridSelection selection;</l>
+				<l>&nbsp;&nbsp;attribute boolean multiple;</l>
+				<l>&nbsp;&nbsp;attribute boolean disabled;</l>
+				<l>&nbsp;&nbsp;void updateEverything();</l>
+				<l>&nbsp;&nbsp;void updateRowsChanged(in RowSpecification row, in unsigned long count);</l>
+				<l>&nbsp;&nbsp;void updateRowsInserted(in RowSpecification row, in unsigned long count);</l>
+				<l>&nbsp;&nbsp;void updateRowsRemoved(in RowSpecification row, in unsigned long count);</l>
+				<l>&nbsp;&nbsp;void updateRowChanged(in RowSpecification row);</l>
+				<l>&nbsp;&nbsp;void updateColumnChanged(in unsigned long column);</l>
+				<l>&nbsp;&nbsp;void updateCellChanged(in RowSpecification row, in unsigned long column);</l>
+				<l>};</l>
+				</blockcode>
+				<p>Luego, por citar un ejemplo, un objeto de tipo <code>DataGridDataProvider</code> -que está declarado a continuación-, inyecta los datos en nuestro <code>&lt;datagrid&gt;</code> a través de <code>XmlHttpRequest</code> y JavaScript:</p>
+				<blockcode>
+				<l><span class="comment">// To be implemented by Web authors as a JS object</span></l>
+				<l>interface DataGridDataProvider {</l>
+				<l>&nbsp;&nbsp;void initialize(in HTMLDataGridElement datagrid);</l>
+				<l>&nbsp;&nbsp;unsigned long getRowCount(in RowSpecification row);</l>
+				<l>&nbsp;&nbsp;unsigned long getChildAtPosition(in RowSpecification parentRow, in unsigned long position);</l>
+				<l>&nbsp;&nbsp;unsigned long getColumnCount();</l>
+				<l>&nbsp;&nbsp;DOMString getCaptionText(in unsigned long column);</l>
+				<l>&nbsp;&nbsp;void getCaptionClasses(in unsigned long column, in DOMTokenList classes);</l>
+				<l>&nbsp;&nbsp;DOMString getRowImage(in RowSpecification row);</l>
+				<l>&nbsp;&nbsp;HTMLMenuElement getRowMenu(in RowSpecification row);</l>
+				<l>&nbsp;&nbsp;void getRowClasses(in RowSpecification row, in DOMTokenList classes);</l>
+				<l>&nbsp;&nbsp;DOMString getCellData(in RowSpecification row, in unsigned long column);</l>
+				<l>&nbsp;&nbsp;void getCellClasses(in RowSpecification row, in unsigned long column, in DOMTokenList classes);</l>
+				<l>&nbsp;&nbsp;void toggleColumnSortState(in unsigned long column);</l>
+				<l>&nbsp;&nbsp;void setCellCheckedState(in RowSpecification row, in unsigned long column, in long state);</l>
+				<l>&nbsp;&nbsp;void cycleCell(in RowSpecification row, in unsigned long column);</l>
+				<l>&nbsp;&nbsp;void editCell(in RowSpecification row, in unsigned long column, in DOMString data);</l>
+				<l>};</l>
+				</blockcode>
+				<p>Por otra parte, el elemento <code>&lt;menu&gt;</code> -declarado obsoleto desde el HTML 2- ha sido rescatado con un renovador empleo que quizás goce de la atención de muchos:</p>
+				<blockcode>
+				<l>&lt;menu&gt;</l>
+  				<l>&nbsp;&nbsp;&lt;command onclick=&quot;ejecutar('command1')&quot;  label=&quot;1ra opción&quot;/&gt;</l>
+  				<l>&nbsp;&nbsp;&lt;command onclick=&quot;ejecutar('command2')&quot; label=&quot;2da opción&quot;/&gt;</l>
+ 				<l>&nbsp;&nbsp;&lt;command onclick=&quot;ejecutar('command3')&quot;  label=&quot;3ra opción&quot;/&gt;</l>
+  				<l>&lt;/menu&gt;</l>
+  				</blockcode>
+			  <p>Por si esto fuese poco, el HTML 5 nos enlaza a una <abbr title="Application Program Interface">API</abbr> que permite, entre otras cosas, editar contenidos y trazar gráficos 2D en tiempo real. Con soporte <em>off-line</em>, <em>drag &amp; drop</em>, almacenamiento, <abbr title="Multi-purpose Internet Mail Extension">MIME</abbr>, mensajería y otros servicios de red, esta nueva versión del lenguaje nos invita a acercarnos directamente a las interfaces del DOM.</p>
+				<h3>Hacia la Web del futuro...</h3>
+				<p>Bajo el concepto de <q>Evolution, not Revolution</q>, se ha definido un gran porcentaje de la futura especificación. Cuando una gran cantidad de desarrolladores nos habíamos acostumbrado al trabajo con XHTML (la línea orientada hacia el trabajo con <abbr title="Extensible Markup Language">XML</abbr> y tecnologías derivadas), el W3C llega con el &quot;muerto viviente&quot; basado en la sintaxis <abbr title="Standard Generalized Markup Language">SGML</abbr>. Pues el HTML 5, aunque no deja de ser algo serio y renovador, nos deja a muchos de los que aspirábamos a una fusión definitiva con los brazos entreabiertos, ya que el XHTML 5 también viene en camino.</p>
+				<p>De todos modos, es bueno que existan alternativas en la Web y que cada una de ellas sea explotada correctamente. La clara ventaja de una nueva versión del HTML viene de la mano del interés de los cientos de miles de personas que estaban familiarizadas con este lenguaje y que necesitaban una reestructuración desde la base, no mediante la incorporación de más y más scripts y tecnologías anexas. La aceptación y el consecuente manejo de errores en los atributos y etiquetas son otros de los puntos que defienden aquellos que no desean complicarse con sintaxis estrictas, como la del XHTML.</p>
+				<blockquote class="left" style="width:34%;">
+					<p>esperemos que aquellas empresas que se han obstinado en no cumplir con los estándares internacionales analicen su comportamiento y respeten a quienes se alzan con el sello de la compatibilidad.</p>
+				</blockquote>
+				<p>A propósito de las ventajas, una de las más bienvenidas es la compatibilidad con los navegadores actuales -y con los &quot;viejos&quot; que puedan quedar en algún <abbr title="Personal Computer">PC</abbr>. Aún así, esperemos que aquellas empresas que se han obstinado en no cumplir con los estándares internacionales (en beneficio absoluto de ellas mismas) analicen su comportamiento dentro del mercado de los navegadores y respeten a esas otras que se alzan con el sello de la compatibilidad.</p>
+			  	<p>Una mirada hacia el <em>draft</em> de la nueva especificación tal vez nos lleve a tratar con recelo las versiones de los documentos HTML que hoy invaden nuestros sitios. Quienes hayan soñado con una nueva versión de este lenguaje, seguramente tienen mucho más de lo que llegaron a idear. A otros, que imaginan día a día el poder de lo semántico, lo gráfico y lo funcional, quizás se les desprenda una sonrisa y lleguen a alzar la vista un poco más lejos... a donde el HTML 5 aún no puede ser capaz de llegar.</p>
+				
+				<!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>W3C &raquo; <a href="http://www.w3.org/html/wg/html5/" target="_blank" title="W3C &raquo; HTML 5">Futura especificación HTML 5</a></li>
+							<li>WHATWG &raquo; <a href="http://www.whatwg.org/specs/web-apps/current-work/" target="_blank" title="WHATWG &raquo; HTML 5">Borrador actual del HTML 5</a></li>
+							<li>Wikipedia &raquo; <a href="http://en.wikipedia.org/wiki/HTML_5" target="_blank" title="Wikipedia &raquo; HTML 5">HTML 5</a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>ZorphDark</strong></em>: estudiante de Ingeniería Informática. Sólo tiene fe en la Web porque no se fabrican ataúdes en el ciberespacio..</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

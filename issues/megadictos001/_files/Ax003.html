@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; hxExeBinder</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición = 001</p>
+			<p class="header_text" id="launch_date">23°N 83°W | 16nov/2007</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Seguridad Informática</p>
+				<h2 class="articles_title">hxExeBinder</h2>
+				<p class="articles_author">h0aX [<a href="mailto:hoax_ws@yahoo.es">hoax_ws@yahoo.es</a>]</p>
+				<div class="article_quotation_right" style="width:34%;">
+					<p class="article_quotation">un ExeBinder se encarga de unir dos o más programas en un solo binario, para luego ser ejecutados simultáneamente</p>
+				</div>
+				<p>Un ExeBinder -o ExeJoiner- es un <em>software</em> portable que se encarga de unir dos o más programas en un solo binario, de modo que éste, al ser ejecutado, los cargue en memoria simultáneamente. La utilidad evidente de estos programas consiste en la posibilidad de enmascarar códigos maliciosos dentro de otros completamente inofensivos. Por ejemplo, si con un ExeBinder unimos los ejecutables de un juego Flash y un troyano, al ser ejecutado, el programa resultante cargará el juego normalmente mientras el Caballo de Troya se ejecuta silenciosamente en segundo plano. Esto evitará cualquier sospecha por parte de la víctima, siendo mucho más eficiente que el clásico mensaje de error falso. En los <a href="Dx000.html">Depósitos</a> se encuentra el código fuente de este programa. Seguidamente veremos los detalles técnicos de su funcionamiento y una explicación de cómo utilizarlo.</p>
+				<h3>¿Cómo funciona hXExeBinder?</h3>
+				<p>hXExeBinder almacena para su funcionamiento el código de los programas que lleva cargados justo al final del suyo propio. Al final de éstos almacena 3 valores numéricos con espacio de 4 bytes para cada uno, que representan el tamaño original de cada ejecutable, incluyendo el propio ExeBinder. Por último, hXExeBinder sabrá si está portando otros ejecutables a partir del valor de su tercer byte. Si este es <code>L</code> es porque se encuentra cargado con otros binarios. De este modo, al unir dos programas, lo que obtendremos en el binario resultante será lo siguiente:</p>
+				<blockcode>
+					<l>+-----------------------+</l>
+					<l>|     hXExeBinder &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |</l>
+					<l>+-----------------------+</l>
+					<l>|     Programa 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |</l>
+					<l>+-----------------------+</l>
+					<l>|     Programa 2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |</l>
+					<l>+-----------------------+</l>
+					<l>| Tamaño de hXExeBinder |</l>
+					<l>+-----------------------+</l>
+					<l>| Tamaño de Programa 2&nbsp; |</l>
+					<l>+-----------------------+</l>
+					<l>| Tamaño de Programa 1&nbsp; |</l>
+					<l>+-----------------------+</l>
+				</blockcode>
+
+				<p>Cuando este programa es ejecutado, hXExeBinder toma el control y comienza por leer su tercer byte. Si devuelve <code>L</code> sabrá que hay más binarios tras el suyo, en espera de ser ejecutados, así que comienza por leer el tamaño de cada uno de estos binarios. Una vez que dichos valores han sido leídos desde el final del archivo, se hace una sencilla comprobación matemática para verificar que todo se esté haciendo correctamente. Se suma el tamaño de hXExeBinder con el tamaño de <code>Programa2</code> y el tamaño de <code>Programa1</code> si el resultado es exactamente igual al tamaño de todo el archivo binario. Entonces podremos continuar.</p>
+				<p>Sabiendo el tamaño original de cada cosa, es fácil identificar el comienzo y fin de <code>Programa1</code> y <code>Programa2</code>, así que podremos proceder a aislarlos y guardarlos en la carpeta de temporales, desde donde serán ejecutados.</p>
+				<h3>¿Cómo uso hXExeBinder?</h3>
+				<p>hXExeBinder, al ser ejecutado desde el explorador, muestra un mensaje con información que orienta al usuario para su correcto uso. No obstante, aquí hemos hecho un pequeño apartado para explicar cada uno de los pasos. Para unir dos ejecutables con hXExeBinder tendremos que pasarle la información necesaria al programa desde la línea de comandos. Para ello, desde la consola del sistema deberemos situarnos en el directorio de la aplicación y desde allí podremos proceder de la siguiente forma:</p>
+				<blockcode>
+					<l>&gt; hXExeBinder Program1.exe Program2.exe Result.exe</l>
+					<l>&nbsp;</l>
+				</blockcode>
+				<p>ó</p>
+				<blockcode>
+					<l>&gt; hXExeBinder Program1.exe Program2.exe Result.exe icon01.ico</l>
+					<l>&nbsp;</l>
+				</blockcode>
+
+				<p>Si empleamos la primera instrucción, simplemente le estaremos pasando como parámetros los nombres de los ejecutables a unir y el nombre con que queremos que guarde el archivo resultante, de modo que en el ejemplo se unirán los ejecutables <kbd>Program1.exe</kbd> y <kbd>Program2.exe</kbd> para luego ser guardado el resultado como <kbd>Result.exe</kbd>. La segunda forma es muy similar y el proceso es el mismo. Sólo cambia el hecho de que le hemos agregado un nuevo parámetro que hace referencia a un icono (.ico) que será el asignado al archivo resultante de la unión.</p>
+				<p>Al ser ejecutado <kbd>Result.exe</kbd> recreará el binario original de <kbd>Program1.exe</kbd> y <kbd>Program2.exe</kbd> en la carpeta de temporales y los ejecutará simultáneamente.</p>				
+				
+				<!-- More Info -->
+				<h2 class="more_info">Para saber más...</h2>
+				<ul class="more_info">
+					<li>Depósitos &raquo; <a href="Dx000.html">hxExeBinder</a></li>
+				</ul>
+				
+				<!-- Author Info -->
+				<h2 class="author_info">Sobre el autor...</h2>
+				<p class="author_info"><em><strong>h0aX</strong></em>: amante de la programación a bajo nivel, su interés va desde el ensamblador para máquinas 8086, C\C++ y la programación de <em>drivers</em> para Windows NT, hasta la programación de gráficos avanzados con DirectX y OpenGL sobre la plataforma Windows. Gusta de todo lo relacionado con la Inteligencia Artificial y detesta la programación web.</p>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

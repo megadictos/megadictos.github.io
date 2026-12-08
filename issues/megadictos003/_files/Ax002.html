@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Si el tamaño (de un EXE) importa...</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 003</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 19dic/2007</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Software</p>
+				<h2 class="articles_title">Si el tamaño (de un EXE) importa...</h2>
+				<p class="articles_author">Mandx [<a href="mailto:mandx@rbol.org">mandx@rbol.org</a>]</p>
+				<p>Para algunos programadores, el peso final de un ejecutable puede convertirse en un tema de preocupación. Podemos inundar nuestra interfaz de gráficos, ventanas y textos muy explicativos para que el usuario final se sienta atraído (el viejo precepto de &quot;Vista hace fe&quot;). Pero nuestra aplicación termina rondando los 3 Mb y más. Podemos utilizar gráficos ya comprimidos como <abbr title="Joint Photographics Expert Group">JPEG</abbr> y <abbr title="Portable Network Graphics">PNG</abbr>, pero... ¿y si no utilizamos gráficos?</p>
+				<p>Actualmente se utilizan dos técnicas para resolver esto, cada una con sus respectivos pros y contras, pero si se usan inteligentemente, llegan a reducir efectivamente el tamaño final de nuestro producto.</p>
+				<h3><em><abbr title="Executable">EXE</abbr> packers</em></h3>
+				<blockquote class="right" style="width:34%;">
+					<p>Un <em>EXE packer</em> es un programa que crea una versión compactada de un ejecutable</p>
+				</blockquote>
+				<p>Un <em>EXE packer</em> es, básicamente, un programa que crea una versión compactada de nuestro ejecutable. En realidad, la versión compactada de nuestro programa contiene un <em>stub</em>, seguido del código comprimido de nuestro programa.</p>
+				<p>Un <em>stub</em> es un programa de tamaño muy reducido que sirve de lanzadera para lo que viene a continuación. En el caso de los <em>EXE packers</em>, la función del <em>stub</em> es descomprimir el código de nuestra aplicación directamente a la memoria <abbr title="Random Access Memory">RAM</abbr> y pasarle el control. Esto no ocurre así en todos los sistemas operativos; a veces es necesario descomprimir el programa original al disco (por ejemplo a <kbd>/tmp/</kbd>) para luego ejecutarlos desde ahí con los mismos argumentos, como ocurre con muchos <em>shell scripts</em> para Linux.</p>
+				<p>La ventaja principal de los <em>EXE Packers</em> es la excelente tasa de compresión: se obtienen mejores resultados que comprimir nuestros ejecutables con herramientas de compresión convencionales -por ejemplo, <abbr title="Ultimate Packer for eXecutables">UPX</abbr> comprime hasta un 30%-40% del tamaño original. Esto no es porque tengan un algoritmo de compresión mejor, sino porque saben qué es lo que se está comprimiendo y el formato correspondiente. Además, nuestro programa comprimido está listo para ser ejecutado sin ninguna diferencia para el usuario final. Por esto son muy convenientes para programas invocados a través de la red, o cuando sólo disponemos de un <em>floppy</em> para ejecutarlo.</p>
+				<p>Sin embargo, los <em>EXE Packers</em> tienen varias desventajas. Ejecutar un programa comprimido significa ganar espacio en un medio de almacenamiento permanente (un <em>floppy</em>, una memoria <em>flash</em>, etc.) pero nos cuesta más espacio en memoria temporal (RAM, <kbd>/temp</kbd>, linux_swap) más algunos ciclos del <abbr title="Central Processing Unit">CPU</abbr> para descomprimir nuestro programa en cada invocación.</p>
+				<p>Otra desventaja importante es que varias instancias de los programas comprimidos no comparten los mismos segmentos de código. Me explico: normalmente los programas están divididos en segmentos, por ejemplo, el segmento de pila, el de datos y el de código. Los segmentos de pila y de datos normalmente no se comparten entre instancias, puesto que no tienen por qué guardar los mismos datos. Pero como el segmento de código no cambia, el sistema operativo, para ahorrar memoria, sólo creará un segmento único de código para cada programa y será compartido por todas las instancias. Pero en los programas comprimidos esto no es así. El sistema operativo sólo &quot;ve&quot; el segmento de código del <em>stub</em> y eso es lo único que será compartido. Por lo tanto, cada vez que invoquemos un programa comprimido, tendremos una copia en memoria completamente nueva de nuestro programa original, ocupando espacio por gusto. Por ejemplo, si tenemos un programa de 1 Mb antes de comprimir y el usuario lanza 5 instancias del programa, se estará perdiendo aproximadamente 4 Mb. Esto hace impracticable la compresión de programas de los cuales sabemos que podemos tener muchas instancias, como por ejemplo, <em>make</em>. También no vale la pena comprimir programas pequeños; la ganancia no es mucha (incluso puede no ganarse... recuerde que se debe incluir el <em>stub</em>). Esto es válido incluso para las bibliotecas; cada vez que un proceso cargue una biblioteca comprimida, se descomprimirá una copia nueva de su código.</p>
+				<h4>Algunos de los <em>EXE Packers</em> más conocidos</h4>
+				<ul>
+					<li><strong>UPX:</strong> dotado de licencia <abbr title="General Public License">GPL</abbr>, es el que más variedad de formatos soporta (recomendado). [<a href="http://upx.sourceforge.net" target="_blank" title="SourceForge &raquo; UPX">http://upx.sourceforge.net</a>]</li>
+					<li><strong>PEtite</strong>: para Win32, gratis para uso particular, comercial en otro caso. [<a href="http://www.un4seen.com/petite/" target="_blank" title="un4seen &raquo; PEtite">http://www.un4seen.com/petite</a>]</li>
+					<li><strong>.NETZ:</strong> Compresor GPL para la plataforma .NET. [<a href="http://madebits.com/netz/" target="_blank" title="Madebits &raquo; .NETZ">http://madebits.com/netz</a>]</li>
+					<li><strong>ASPack:</strong> Comercial. [<a href="http://www.aspack.com/" target="_blank" title="ASPack &raquo; Página Principal">http://www.aspack.com</a>]</li>
+				</ul>
+				<h3>Strip Relocations (quitar las reubicaciones)</h3>
+				<p>Esta técnica implica ya la modificación del ejecutable, además de estar sólo disponible para Windows. Estos programas tienen una sección (<kbd>.reloc</kbd>), una tabla mediante la cual el código puede ser reubicado internamente. Pero esto no es necesario, puesto que los programas nunca se reubican. Las bibliotecas sí pueden ser reubicadas, por lo que no se recomienda emplear esta técnica en ellas.</p>
+				<p>¿Cuánto se gana? Un programa en Delphi que estoy desarrollando tiene aproximadamente 1.3 Mb y su sección <kbd>.reloc</kbd> tiene 72,704 bytes (~5%), si le hacemos caso al <a href="http://www.heaventools.com/" target="_blank" title="Heaventools Software &raquo; PE Explorer">PE Explorer</a>. No es mucho, pero elimina todos los inconvenientes de los <em>EXE Packers</em>, además de que sigue siendo un ejecutable &quot;normal&quot;. Sin embargo, el funcionamiento de algunos programas depende del contenido de esta sección, por lo que si desaparece... ya saben. Por eso se recomienda para optimizar nuestros propios programas, que sabemos que no dependen de <kbd>.reloc</kbd>.</p>
+				<p>Sólo conozco una herramienta que haga esto, pero deben haber más, ya que no es muy difícil de implementar. Se trata de <a href="http://www.jrsoftware.org/striprlc.php" target="_blank" title="JRSoftware &raquo; StripReloc">StripReloc</a>, con licencia GPL.</p>
+				<h3>Conclusiones</h3>
+				<blockquote class="right" style="width:34%;">
+					<p>En la actualidad, la compresión de ejecutables puede ser útil donde haya poco ancho de banda de red o cuando tengamos que almacenar programas en un <em>floppy</em></p>
+				</blockquote>
+				<p>Actualmente, comprimir un simple ejecutable no tiene mucho sentido, puesto que tenemos disco duro de sobra (bueno, la mayoría), pero puede ser útil en situaciones donde el ancho de banda de red está limitado, o tenemos que <em>bootear</em> con un <em>floppy</em> y necesitamos herramientas específicas que puedan caber en él.</p>
+				<p>Podría pensarse que comprimir una aplicación sería una manera de protegerla contra desensambladores, pero esto no es así. Como dicen los autores de UPX, esto sólo da una falsa sensación de seguridad, porque por definición, todos los compresores/<em>packers</em> pueden ser descomprimidos y obtener la copia original del ejecutable. También dicen que no crean en ninguna publicidad sobre este tema -sólo tienen que buscar en Google el término <a href="http://www.google.com.cu/search?q=unpackers" target="_blank" title="Google &raquo; Resultados de &quot;unpackers&quot;">unpackers</a> y obtendrán más de 39,000 resultados.</p>
+				<p>No piensen que con esto se puede comprimir todo, como una persona que me preguntó si con UPX se podría comprimir un juego de 2 Gb. Estas herramientas sólo están pensadas para tratar ejecutables, mientras que el grueso de los 2 Gb del juego corresponderían a texturas, información sobre niveles y datos por el estilo.</p>
+
+				<!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Wikipedia &raquo; <a href="http://en.wikipedia.org/wiki/Executable_compression" target="_blank" title="Wikipedia &raquo; Executable compression"><em>Executable compression</em></a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>Mandx</strong></em>: (o Armando Pérez, como lo conocen otros) Estudiante de Ciencias de la Computación. Todavía usa Delphi y WinXP, pero tiene pensado instalar Ubuntu en cuanto organice la choricera que tiene en el <abbr title="Hard Disk Drive">HDD</abbr>.</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

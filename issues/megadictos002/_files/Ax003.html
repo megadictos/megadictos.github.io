@@ -1,0 +1,98 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Drag &amp; drop en Flash</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 002</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 30nov/2007</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Multimedios</p>
+				<h2 class="articles_title"><em>Drag</em> &amp; <em>drop</em> en Flash</h2>
+				<p class="articles_author">BlueXaber [<a href="mailto:bluexaber@gmail.com">bluexaber@gmail.com</a>]</p>
+				<div id="articles_right_container">
+					<p>Al igual que PostScript, <abbr title="Scalable Vector Graphics">SVG</abbr> y <abbr title="Portable Document Format">PDF</abbr>, los <abbr title="Shockwave Flash">SWF</abbr> emplean gráficos vectoriales. Esto se traduce en tamaños de archivo que consumen menos ancho de banda para ser transmitidos con respecto a las imágenes de mapas de bits.</p>
+				</div>
+				<p>En este artículo utilizaremos el procedimiento de &quot;arrastrar y liberar&quot; (<em>drag and drop</em>, en inglés) utilizando <a href="http://es.wikipedia.org/wiki/ActionScript" target="_blank" title="Wikipedia &raquo; ActionScript">ActionScript 2.0</a>. Este método nos puede ser útil, por ejemplo, si queremos hacer una multimedia donde se necesite arrastrar objetos o, simplemente, un rompecabezas, ya que cada pieza va en una única posición. Comencemos.</p>
+				<p>En un nuevo documento <a href="http://es.wikipedia.org/wiki/Adobe_Flash" target="_blank" title="Wikipedia &raquo; Adobe Flash">Flash</a> creamos dos capas; a una la denominaremos <em>scripts</em>, donde irá todo el código. En la otra -llamada <em>figuras</em>- colocaremos el objeto a arrastrar.</p>
+				<p>Seleccionamos esa última capa y crearemos un cuadrado. A este objeto lo convertimos en un MovieClip, denominado <em>cuadrado</em>. A la instancia la nombramos <em>figura1</em>.</p>
+				<p>Luego seleccionaremos la capa <em>scripts</em> e introducimos el siguiente código en el primer fotograma:</p>
+				<blockcode>
+				<l>figura1.onPress = function() {</l>
+				<l>&nbsp;&nbsp;xstart = this._x;</l>
+				<l>&nbsp;&nbsp;ystart = this._y;</l>
+				<l>&nbsp;&nbsp;this.startDrag(true);</l>
+				<l>};</l>
+				</blockcode>
+				<p>Cuando reproduzcamos el clip, podemos apreciar que al dejar el <em>mouse</em> presionado encima del objeto, éste comenzará a trasladarse según el movimiento del cursor.</p>
+				<p>Ahora agregamos estas líneas para que al liberar el <em>mouse</em>, el objeto se quede en la nueva posición.</p>				
+				<blockcode>
+				<l>figura1.onRelease = function() {</l>
+				<l>&nbsp;&nbsp;this.stopDrag();</l>
+				<l>};</l>
+				</blockcode>
+				<p>Es hora de comenzar a enriquecer un poco nuestro trabajo. Primeramente creamos otra capa llamada <em>targets</em> y dentro insertaremos un cuadrado con las mismas medidas que el anterior; lo convertimos en un MovieClip, nombramos a este símbolo como <em>cuadrado_target</em> y llamamos a esa instancia como <em>target1</em>. Queremos que, cuando liberemos al objeto <em>figura1</em> encima del área que abarca <em>target1</em>, dicho objeto se quede en esa posición. Si lo soltáramos fuera de esta área debe retornar a su ubicación original. Para ello, la función <code>onRelease</code> quedaría de la forma siguiente:</p>
+				<blockcode>
+				<l>figura1.onRelease = function() {</l>
+				<l>&nbsp;&nbsp;this.stopDrag();</l>
+				<l>&nbsp;&nbsp;</l>
+				<l>&nbsp;&nbsp;<span class="comment">//**Ahora chequeamos si el objeto fue liberado</span></l>
+				<l>&nbsp;&nbsp;<span class="comment">//* encima del área ocupada por target1</span></l>
+				<l>&nbsp;&nbsp;</l>
+				<l>&nbsp;&nbsp;if (eval(this._droptarget) == target1) {</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;this._x = target1._x; <span class="comment">//**La posición de figura1</span></l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;this._y = target1._y; <span class="comment">//* será la misma que target1</span></l>
+				<l>&nbsp;&nbsp;}</l>
+				<l>&nbsp;&nbsp;else {</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;this._x = xstart; <span class="comment">//**El objeto figura1 vuelve</span></l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;this._y = ystart; <span class="comment">//* a su posición original</span></l>
+				<l>&nbsp;&nbsp;}</l>
+				<l>};</l>
+				</blockcode>
+				<p>Vamos a ubicar varios objetos que tendrán un área independiente donde poder liberarse:</p>
+				<div class="img_right" style="width:38%;">
+					<object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" width="100%" title="drag_and_drop">
+						<param name="movie" value="../_xtras/drag_and_drop.swf">
+						<param name="quality" value="high">
+  	  	        	</object>
+					<p>[<a href="../_xtras/drag_and_drop.swf" target="_blank">Arrastre y suelte</a>]</p>
+		  		</div>
+				<p>Dentro de la capa <em>figuras</em> agregamos un círculo y un polígono, convertimos cada objeto en un MovieClip, nombramos los símbolos como <em>círculo</em> y <em>polígono</em> y designamos las instancias <em>figura2</em> y <em>figura3</em>, respectivamente. Además, creamos en la capa <em>targets</em> dos objetos con las mismas medidas que <em>figura2</em> y <em>figura3</em>; los convertimos en MovieClips, nombramos los símbolos como <em>círculo_target</em> y <em>polígono_target</em> y creamos finalmente las instancias <em>target2</em> y <em>target3</em>.</p>
+				<p>Lo que debemos hacer es crear copias de todo el código correspondiente a <em>figura1</em>, sustituyendo los nombres de cada MovieClip.</p>
+				<p>Para finalizar los exhorto a que, partiedo de este sencillo procedimiento, creen ustedes mismos sus proyectos en Flash y los envíen a <a href="mailto:yosbel04017@vcl.jovenclu.cu">yosbel04017@vcl.jovenclu.cu</a>. Para dar una idea: pueden crear rompecabezas, ejercicios donde arrastren resultados o lo que su imaginación desee. Los trabajos más originales serán publicados en próximos números de la revista.</p>
+				
+				<!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Adobe Flash &raquo; <a href="http://www.adobe.com/es/devnet/flash/">Centro de Desarrollo</a></li>
+							<li>Web Taller &raquo; <a href="http://www.webtaller.com/manual-flash/indice_manual_flash.php ">Manual de Flash</a></li>
+							<li>Flash Files Library &raquo; <a href="http://www.ffiles.com">Página Principal</a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>BlueXaber</strong></em>: amante de la metafísica, se perfecciona en las tecnologías web y el <em>software</em> libre. Le encantaría intercambiar conocimientos sobre <abbr title="PHP Hypertext Preprocesor">PHP</abbr> y <abbr title="Asynchronous JavaScript and XML">AJAX</abbr>.</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

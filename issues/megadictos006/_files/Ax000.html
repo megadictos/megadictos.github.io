@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Artículos</title>
+		
+		<!-- Insert tips & tricks -->
+		<script type="text/JavaScript">
+			function writeTip(_new_content){			
+				div_tips_tricks = document.getElementById("articles_index_tips_tricks");
+				div_tips_tricks.innerHTML = _new_content;
+			}
+		</script>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("article_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Los contenidos deben ser objetivos,  verídicos y relacionados con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 006</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 7feb/2008</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="articles_index_left_container">
+				<!-- 1st article -->
+				<p class="category">Redes / Internet</p>
+				<h2><a href="Ax001.html">El multiefecto YouTube</a></h2>
+				<div class="img_right" style="width:175px;">
+					<img src="../_imgs/0xyoutubev.jpg" title="YouTube" style="border:none;" />
+					<p>[<a href="Ax001.html">YouTube</a>]</p>
+			  	</div>
+				<p style="font-size:medium;">Desde hace algún tiempo, se ha popularizado para los usuarios con acceso a Internet, un sitio que recoge muchísimos videos y brinda excelente servicio. Actualmente es propiedad de Google y se debate con sus homólogos: &quot;Google Vídeo&quot; y &quot;MySpace Videos&quot;. Por su importancia y trascendencia en la Red de Redes, es que Megadictos decide publicar este artículo, fruto de una nueva alianza con <a href="http://www.maestrosdelweb.com/" target="_blank" title="Maestros del Web">Maestros del Web</a>.</p>
+				<!-- 2nd article -->
+				<p class="category">Programación</p>
+				<h2 class="title"><a href="Ax002.html">Constructores en C#</a></h2>
+				<p>Construir objetos es el pan de cada día para la POO. En este trabajo veremos algunos detalles y conceptos de esta operación en C#.</p>
+				
+				
+				<div id="articles_index_left_container_subleft">
+					<!-- 3rd article -->
+					<p class="category">Hardware</p>
+					<h3><a href="Ax003.html">Restaurar DVDs desconfigurados</a></h3>
+					<p>Conozca como restaurar el funcionamiento normal de DVDs desconfigurados.</p>
+				</div>
+				
+				<div id="articles_index_left_container_subright">
+					<!-- 4th article -->
+					<p class="category">Redes / Internet</p>
+					<h3><a href="Ax004.html">Yahoo! en venta</a></h3>
+					<p>Una de las principales compañías en el negocio de Internet se debate entre varios compradores.</p>
+				</div>
+			</div>
+			
+			<div id="articles_index_right_container">
+				<div class="request" id="article_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- Articulo -->
+				<p class="category">Software</p>
+				<h3><a href="Ax005.html">Ordenación n^2</a></h3>
+				<p>Respondiendo a algunas interrogantes sobre que <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">algoritmos</a> usar para ordenar. Este será el primero de una serie de dos o tres artículos sobre el arte de ordenar más rápido y mejor.</p>
+				
+				<!-- Articulo -->
+				<p class="category">Videojuegos</p>
+				<h3><a href="Ax006.html">Tetris</a></h3>
+				<p>Conozca las principales características de uno de los juegos de puzzles más famosos de la historia.</p>
+				
+				<!-- Articulo -->
+				<p class="category">Perfil Digital</p>
+				<h3><a href="Ax007.html">Sergey Brin</a></h3>
+				<p>Creador y desarrollador de Google, de un origen peculiar y una genialidad incuestionable.</p>
+				<!-- Tips & tricks -->
+				<div id="articles_index_tips_tricks_container">
+					<p class="category">Atajos</p>
+					<p>
+						<a href="#" onclick="writeTip('Si presionamos <kbd>CTRL+F4</kbd> cerramos el documento activo en programas que permiten tener abiertos varios documentos simultáneamente.')">1</a> | 
+						<a href="#" onclick="writeTip('Si presionamos <kbd>ALT+ESC</kbd> se recorren las ventanas que tenemos en el ordenador en el orden en que se han abierto')">2</a> | 
+						<a href="#" onclick="writeTip('Para hacer búsquedas de los ordenadores que se encuentren en red con nosotros, basta con apretar <kbd>CTRL+Logotipo de Windows+F</kbd> y se abre la ventana de búsqueda.')">3</a> | 
+						<a href="#" onclick="writeTip('Con la combinación de <kbd>BLOQ NUM+Signo asterisco (*)</kbd> se muestran todas las subcarpetas que hay bajo la carpeta seleccionada en el árbol.')">4</a> | 
+						<a href="#" onclick="writeTip('En Internet Explorer con las teclas <kbd>CTRL+I</kbd> logramos abrir la barra Favoritos.')">5</a>
+					</p>
+					<p id="articles_index_tips_tricks">Si presionamos <kbd>CTRL+F4</kbd> cerramos el documento activo en programas que permiten tener abiertos varios documentos simultáneamente.</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

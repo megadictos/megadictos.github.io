@@ -1,0 +1,71 @@
+DirectoryImage simula la jerarquía del sistema de ficheros usando XML. Para ello crea un XmlElement -padre de todos los subdirectorios. Cada uno es en particular otro XmlElement. Esta idea recursiva da lugar al algoritmo de creación de una imagen. Me auxilio de una clase Atributos, con propiedades como Atributos.Folder, para asignarle nombres a los XmlElement y a sus respectibos atributos. Por ejemplo, Atributos.Length retorna "S" para describir el tamaño del archivo o carpeta.
+
+La idea es la siguiente:
+
+public xmlImagen(string path) {
+            _fullpath = path;
+            _sname = System.IO.Path.GetFileName(path);
+            innerXML = new XmlDocument(); //Creo un nuevo documento en innerXml
+ 
+            root = innerXML.CreateElement(Atributos.Folder); //Creo la carpeta inicial de tipo Folder.
+ 
+            DirectoryInfo dirInfo = new DirectoryInfo(path); //Creo un directorio dado el path
+            root.SetAttribute(Atributos.Name, dirInfo.Name); //agrego el nombre
+            root.SetAttribute(Atributos.FullPath, path); //agrego el camino
+ 
+            long size = Rcsvo(root, dirInfo); //llamo el met recursivo.
+            if (_errores.Length != 0) {
+                MessageBox.Show("Ocurrieron los siguientes errores.\nInformación: " + _errores, "Error.");
+            }
+            root.SetAttribute(Atributos.Size, size.ToString()); //agrego el tamaño
+            root.SetAttribute(Atributos.FolderNum, _inum_folder.ToString());
+            root.SetAttribute(Atributos.FilesNum, _inum_files.ToString());
+            innerXML.AppendChild(root);
+        }
+ 
+	//este es el método recursivo.
+long Rcsvo(XmlElement xmlparent, DirectoryInfo directory) {
+            long totalSize = 0;
+            try {
+                foreach (DirectoryInfo dir in directory.GetDirectories()) {
+                    XmlElement xmlTemp = xmlparent.OwnerDocument.CreateElement(Atributos.Folder);
+                    //xmlTemp.SetAttribute("P", dir.FullName); //Add path
+                    xmlTemp.SetAttribute(Atributos.Name, dir.Name); //Add name
+                    xmlTemp.SetAttribute(Atributos.CreationTime, dir.CreationTime.ToString());
+ 
+                    long dirSize = Rcsvo(xmlTemp, dir); //Rcsvo in xmlTemp
+ 
+                    xmlTemp.SetAttribute(Atributos.Size, dirSize.ToString()); //Add size
+                    totalSize += dirSize;
+                    _inum_folder++;
+ 
+                    //Add node to xmlparent
+                    xmlparent.AppendChild(xmlTemp);
+                }
+                foreach (FileInfo file in directory.GetFiles()) {
+                    XmlElement xmlTemp = xmlparent.OwnerDocument.CreateElement(Atributos.File);
+                    //xmlTemp.SetAttribute("P", file.FullName); //Add path
+                    xmlTemp.SetAttribute(Atributos.Name, file.Name); //Add name
+                    xmlTemp.SetAttribute(Atributos.CreationTime, file.CreationTime.ToString());
+ 
+                    long filesize = file.Length;
+                    totalSize += filesize;
+                    xmlTemp.SetAttribute(Atributos.Size, filesize.ToString()); //Add size
+                    _inum_files++;
+ 
+                    //Add node to xmlparent
+                    xmlparent.AppendChild(xmlTemp);
+                }
+            }
+            catch (UnauthorizedAccessException UAE) {
+                _errores += "\n Error: "+UAE.Message+ ".";
+                return totalSize;
+            }
+            catch (Exception ex) {
+                MessageBox.Show("Un error no previsto ha ocurrido.\nInformación: "+ex.Message  ,"Error.");
+                return totalSize;
+            }
+            return totalSize;
+        }
+        
+Cualquier información adicional puede obtenerse contactando al autor: krlostoledo@gmail.com

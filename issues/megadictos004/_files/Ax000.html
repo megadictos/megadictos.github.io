@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Artículos</title>
+		
+		<!-- Insert tips & tricks -->
+		<script type="text/JavaScript">
+			function writeTip(_new_content){			
+				div_tips_tricks = document.getElementById("articles_index_tips_tricks");
+				div_tips_tricks.innerHTML = _new_content;
+			}
+		</script>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("article_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Los contenidos deben ser objetivos,  verídicos y relacionados con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 004</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 31dic/2007</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="articles_index_left_container">
+				<!-- 1st article -->
+				<p class="category">Hipervínculos</p>
+				<h2><a href="Ax001.html">Infomed 2.0</a></h2>
+				<div class="img_right" style="width:50%;">
+					<img src="../_imgs/initialInfomed20.jpg" title="Infomed 2.0" style="border:none;" />
+					<p>[<a href="Ax005.html">Infomed 2.0</a>]</p>
+			  	</div>
+				<p style="font-size:medium;">¿Qué es Infomed 2.0? ¿Qué servicios brinda? ¿Cómo utilizarlos? Interrogantes que este artículo responde sobre el nuevo proyecto de la red de salud de Cuba, accesible por sus usuarios temporalmente.</p>
+				<!-- 2nd article -->
+				<p class="category">Hardware</p>
+				<h2 class="title"><a href="Ax002.html"><span class="articles_title">Antes de elegir tu MP3</span></a></h2>
+				<p>En tiempos en los que los MP3 inundan el mercado, lo mejor a la hora de escoger uno es saber las opciones que existen y qué queremos.</p>
+				
+				<div id="articles_index_left_container_subleft">
+					<!-- 3rd article -->
+					<p class="category">Redes / Internet</p>
+					<h3><a href="Ax003.html">Google upgrade</a></h3>
+					<p>Buscar en Internet o Infomed es nuestro pan de cada día. Necesitamos de Google porque comerse un pan sólo es frustante... y con Google sabe muy bien.</p>
+				</div>
+				
+				<div id="articles_index_left_container_subright">
+					<!-- 4th article -->
+					<p class="category">Programación</p>
+					<h3><a href="Ax004.html"> Switch: Ejecución en Cascada </a></h3>
+					<p>Esta estructura de control puede convertirse en un dolor de cabeza. ¿Podemos aprovechar su particularidad? </p>
+				</div>
+			</div>
+			
+			<div id="articles_index_right_container">
+				<div class="request" id="article_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- Articulo -->
+				<p class="category">Software</p>
+				<h3><a href="Ax005.html">Conversión de sistemas numéricos</a></h3>
+				<p>Una tarea frecuente entre los especialistas de computación es convertir de un sistema numérico a otro. Traemos esta propuesta de implementación.</p>
+				
+				<!-- Articulo -->
+				<p class="category">Software</p>
+				<h3><a href="Ax006.html">Simuladores Hacker</a></h3>
+				<p>Los juegos son motivación para muchos jóvenes. Pero existen juegos instructivos que pueden fascinar a muchos informáticos no tan jóvenes. </p>
+				
+				<!-- Interview -->
+				<p class="category">Entrevistando a...</p>
+				<h3><a href="Ax007.html">Pedro Urra </a></h3>
+				<p>Tocó conocer un poco sobre alguien del patio. Veamos las palabras del director de Infomed.</p>
+				
+				<!-- Tips & tricks -->
+				<div id="articles_index_tips_tricks_container">
+					<p class="category">Atajos</p>
+					<p>
+						<a href="#" onclick="writeTip('Si presionamos <kbd>CTRL+MAYÚS</kbd> y arrastramos un elemento, con el click primario del mouse se crea un acceso directo al elemento seleccionado.')">1</a> | 
+						<a href="#" onclick="writeTip('Para apagar al perrito de búsqueda (doggie search). Abra Windows Explorer y haga clic en Search (Buscar).En la ventana de diálogo de Search, haga clic sobre el perrito y seleccione Apagar el carácter animado.')">2</a> | 
+						<a href="#" onclick="writeTip('Con los comandos GNU/Linux <kbd>lspci</kbd> y <kbd>lsusb</kbd> podemos listar todos los dispositivos conectados vía PCI y USB, respectivamente.')">3</a> | 
+						<a href="#" onclick="writeTip('El comando <kbd>cal</kbd> muestra el calendario del mes actual en la consola de GNU/Linux. Podemos listar todos los meses del próximo año 2008 tecleando <kbd>cal 2008</kbd>.')">4</a> | 
+						<a href="#" onclick="writeTip('En GNOME, para abrir el Nautilus con todos los privilegios, debemos ejecutar el comando <kbd>gksudo nautilus</kbd>.')">5</a>
+					</p>
+					<p id="articles_index_tips_tricks">Si presionamos <kbd>CTRL+MAYÚS</kbd> y arrastramos un elemento, con el click primario del mouse se crea un acceso directo al elemento seleccionado.</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

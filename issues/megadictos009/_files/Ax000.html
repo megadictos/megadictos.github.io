@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Artículos</title>
+		
+		<!-- Insert tips & tricks -->
+		<script type="text/JavaScript">
+			function writeTip(_new_content){			
+				div_tips_tricks = document.getElementById("articles_index_tips_tricks");
+				div_tips_tricks.innerHTML = _new_content;
+			}
+		</script>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("article_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Los contenidos deben ser objetivos,  verídicos y relacionados con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 009</p>
+				<p class="header_text" id="launch_date">23°N 83°W &middot; 17abril/2008</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="articles_index_left_container">
+				<!-- 1st article -->
+				<p class="category">Comunidad / Software</p>
+				<h2><a href="Ax001.html">La Liga EnBitArte</a></h2>
+				<h2><span class="title"><a><img src="../_imgs/comments.gif" alt="Comenta el Artículo" title="Comenta el Artículo" /></a> <a href="mailto:megadictos@rbol.org?subject=Artículo: La Liga de EnBitArte" style="font-size: 7pt;">Comenta el Artículo</a></span></h2>
+				<div class="img_right" style="width:55%;">
+					<img src="../_imgs/enbitarte.png" title="Logo de EnBitArte" style="border:none;" />
+					<p>[<a href="Ax001.html">Logo de EnBitArte</a>]</p>
+			  	</div>
+				<p style="font-size:medium;">Este artículo es el preludio de lo que será la Liga EnBitArte dentro de Megadictos y contiene el objetivo de la misma, así cómo sus reglas y antecedentes de este tipo de competencias. No hace falta decir que todos los programadores quedan invitados...</p>
+				<!-- 2nd article -->
+				<p class="category">Hardware</p>
+				<h2 class="title"><a href="Ax002.html">Know How agregar melodías a un celular de tonos monofónicos</a></h2>
+				<h2 class="title"><a><img src="../_imgs/comments.gif" alt="Comenta el Artículo" title="Comenta el Artículo" /></a> <a href="mailto:megadictos@rbol.org?subject=Artículo: Know How agregar melodías a un celular de tonos monofónicos" style="font-size: 7pt;">Comenta el Artículo</a></h2>
+				<p>Este artículo muestra como los miembros de nuestra comunidad podrán, a partir de ahora, obtener el servicio de tonos monofónicos que brindará nuestra revista en la sección Recortes, para que siempre tengan el celular con tonos nuevos. Estos tipos de celulares son los que comúnmente se reparten en las empresas nacionales.</p>
+				
+			   <div id="articles_index_left_container_subleft">
+					<!-- 3rd article -->
+					<p class="category">Hardware</p>
+					<h3><a href="Ax003.html">Fin de la Guerra de los Formatos</a></h3>
+					<h3><span class="title"><a><img src="../_imgs/comments.gif" alt="Comenta el Artículo" title="Comenta el Artículo" /></a> <a href="mailto:megadictos@rbol.org?subject=Artículo: Fin de la Guerra de los Formatos" style="font-size: 7pt;">Comenta el Artículo</a></span></h3>
+					<p>La guerra de los formatos de alta definición ha terminado. Conozca las características de los participantes en la contienda finalizada.</p>
+			  </div>
+				
+				<div id="articles_index_left_container_subright">
+					<!-- 4th article -->
+					<p class="category">Sección: MegaComunidad</p>
+					<h3><a href="Cx000.html">MegaComunidad</a></h3>
+					<h3><span class="title"><a><img src="../_imgs/comments.gif" alt="Comenta el Artículo" title="Comenta el Artículo" /></a> <a href="mailto:megadictos@rbol.org?subject=Artículo: MegaComunidad" style="font-size: 7pt;">Comenta el Artículo</a></span></h3>
+					<p>Aquí podrá encontrar todas las actividades de la Comunidad de Megadictos. Esta es la primera entrega de esta sección.</p>
+				</div>
+		  </div>
+			
+			<div id="articles_index_right_container">
+				<div class="request" id="article_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- Articulo -->
+				<p class="category">Sección: Videojuegos</p>
+				<h3><a href="Ax005.html">Desde Blizzard con amor...</a></h3>
+				<h3><span class="title"><a><img src="../_imgs/comments.gif" alt="Comenta el Artículo" title="Comenta el Artículo" /></a> <a href="mailto:megadictos@rbol.org?subject=Artículo: Desde Blizzard con amor..." style="font-size: 7pt;">Comenta el Artículo</a></span></h3>
+				<p>La sección de Videojuegos de hoy se ha dedicado a la compañía Blizzard.</p>
+				
+				<!-- Articulo -->
+				<p class="category">Sección: Cacharreando Windows</p>
+				<h3><a href="Ax006.html">Cacharreando Windows 2</a></h3>
+				<h3><span class="title"><a><img src="../_imgs/comments.gif" alt="Comenta el Artículo" title="Comenta el Artículo" /></a> <a href="mailto:megadictos@rbol.org?subject=Artículo: Cacharreando Windows 2" style="font-size: 7pt;">Comenta el Artículo</a></span></h3>
+				<p>Una nueva entrega de la sección dedicada a explorar el Sistema Operativo de Microsoft.</p>
+				
+				<!-- Articulo -->
+				<p class="category">Suplemento - thenonamemagazine</p>
+				<h3><a href="../_xtras/thenonamemagazine804.pdf" target="_blank">thenonamemagazine804</a></h3>
+				<h3><span class="title"><a><img src="../_imgs/comments.gif" alt="Comenta el Artículo" title="Comenta el Artículo" /></a> <a href="mailto:megadictos@rbol.org?subject=Artículo: The No Name Magazine 804" style="font-size: 7pt;">Comenta el Artículo</a></span></h3>
+				<p>Esta es una revista libre, o sea, completamente gratis. El propósito es poder sacarla algún día como una publicación independiente, pero eso está muy lejos aún. Por ahora me complazco en que salga junto con Megadictos. El tema de esta primera entrega es la nanotecnología - Dariel [ReDHaT] J. Vicedo.</p>
+				
+				<!-- Tips & tricks -->
+				<div id="articles_index_tips_tricks_container">
+					<p class="category">Atajos</p>
+					<p>
+						<a href="#" onclick="writeTip('En el navegador Opera, escribiendo: <kbd>opera:cache</kbd> en la Barra de Direcciones, podemos visitar las páginas que tenemos guardadas en nuestro Caché; es decir: navegar por los sitios que hemos visitado anteriormente sin estar conectados.')">1</a> | 
+						<a href="#" onclick="writeTip('En el navegador Opera, escribiendo: <kbd>opera:about</kbd> en la Barra de Direcciones, podemos obtener información sobre la versión de Opera que tenemos instalada.')">2</a> | 
+						<a href="#" onclick="writeTip('En el navegador Opera, escribiendo: <kbd>opera:config</kbd> en la Barra de Direcciones, podemos acceder al Editor de opciones del navegador.')">3</a> | 
+						<a href="#" onclick="writeTip('En el navegador Opera, escribiendo: <kbd>opera:history</kbd> en la Barra de Direcciones, podemos acceder al Historial de las páginas que hemos visitado recientemente.')">4</a> | 
+						<a href="#" onclick="writeTip('En el navegador Opera, escribiendo: <kbd>opera:plugins</kbd> en la Barra de Direcciones, podemos ver los plug-ins que tenemos instalados en el navegador.')">5</a>
+					</p>
+					<p id="articles_index_tips_tricks">En el navegador Opera, escribiendo: <kbd>opera:cache</kbd> en la Barra de Direcciones, podemos visitar las páginas que tenemos guardadas en nuestro Caché; es decir: navegar por los sitios que hemos visitado anteriormente sin estar conectados.</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

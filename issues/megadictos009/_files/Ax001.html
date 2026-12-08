@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; La Liga de EnBitArte</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 009</p>
+				<p class="header_text" id="launch_date">23°N 83°W &middot; 17abril/2008</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Comunidad / Software</p>
+				<h2 class="articles_title">La Liga EnBitArte</h2>
+				<p class="articles_author">EliuX [<a href="mailto:eliux.megadictos@gmail.com" target="_blank">eliux.megadictos@gmail.com</a>]</p>
+				<div class="img_left" style="width:70px; height:70px;">
+					<img src="../_imgs/avatar_eliux.JPG" />
+			  	</div>
+				
+				<p>Es posible abusar gramaticalmente de cualquier lenguaje de programación. La mayor parte de los buenos programadores pueden escribir programas de una forma tan intensa, que molesta a los ojos el tan solo mirarlos. Códigos que te enorgullecen al mostrarlos a tus compañeros más cercanos, y que te impulsan a retarlos a que te digan que es lo que hacen; códigos que pasado un tiempo de haberlos hecho ni uno mismo puede entender para que sirven.</p>
+				<p>Puedes escribir estos en cualquier lenguaje, pero parece que C es el preferido para estas tareas...</p>
+				<p>IOCCC es la "Competencia Internacional sobre Código C Confuso" (International Obfuscated C Code Contest) que se inició en 1984 en USENET, gracias a Landon Curt Noll y Larry Bassel. Comenzó la idea cuando Landon miró el código fuente del  conocido Bourne Shell y se dijo así mismo algo cómo: "¡Ño! Esto si que es estrafalario", y entonces empezó a cuestionarse cuanto se podría hacer si alguien conscientemente tratase de hacer un código C que pareciera confuso, en vez de que esto se entendiera como un simple efecto colateral.</p>
+				<p>La competencia se ha convertido en una tradición anual. Las entradas son aceptadas en la temporada de invierno, y las decisiones del jurado se toman en la primavera  y los ganadores son anunciados en la Conferencia Usenix de Verano. Generalmente hay acerca de 10 categorías de ganadores: "Abuso más insólito de las reglas", "diseño de código más creativo", "mejor código en una línea", entre otras. Resumiendo, el ganador de "Lo mejor mostrado" es sin embargo quién produzca el código más inentendible y extravagante en C (pero que funcione).</p>
+				<p>El IOCCC es sin duda un evento muy divertido, y puede extender tus conocimientos de muchas maneras: cuando entras a él o simplemente cuando analizas los códigos ganadores después de realizado el evento. Por ejemplo, en 1987, David Korn de los Laboratorios Bell escribió el siguiente código, con el cual ganó:</p>
+				<blockcode>
+				  <l>main() { printf(&unix["\021%six\012\0"],(unix)["have"]+"fun"-0x60);}</l>
+				</blockcode>
+				<p>¿Qué es lo que imprime? <cite>Hint: it's not "have fun"!</cite></p>
+				<p>Un premio de 1988 fue una versión deslumbrante del cdecl, presentada por el programador Gopi Reddy. Por si no lo saben, es necesario alrededor de 150 líneas para programar esta maravilla, pero sin embargo esta obra de arte de código enredado está compuesta por 17:</p>
+				<blockcode>
+				  <l>#include&lt;stdio.h&gt;</l>
+				  <l>#include&lt;ctype.h&gt;</l>
+				  <l>#define w printf</l>
+				  <l>#define p while</l>
+				  <l>#define t(s) (W=T(s))</l>
+				  <l>char*X,*B,*L,I[99];M,W,V;D(){W==9?(w("`%.*s' is</l>
+				  <l>",V,X),t(0)):W==40?</l>
+				  <l>(t(0),D(),t(41)):W==42?(t(0),D(),w("ptr to ")):0;p(W==40?(t(0),</l>
+				  <l>w("func returning "),t(41)):W==91?(t(0)==32?(w("array[0..%d]</l>
+				  <l>of ",</l>
+				  <l>atoi(X)-1),t(0)):w("array of "),t(93)):0);}main(){p(w("input:</l>
+				  <l>"),</l>
+				  <l>B=gets(I))if(t(0)==9)L=X,M=V,t(0),D(),w("%.*s.\n\n",M,L);}T(s)</l>
+				  <l>{if(!s||s==W)</l>
+				  <l>{p(*B==9||*B==32)B++;X=B;V=0;if(W=isalpha(*B)?9:isdigit(*B)?32</l>
+				  <l>:*B++)</l>
+				  <l>if(W&lt;33)p(isalnum(*B))B++,V++;}return W;}</l>
+				</blockcode>
+				<p>Este tipo de complicación gramatical, usando excesivamente “?” y  operadores “,”  está un poco obsoleto en la actualidad, cuando era algo novedoso en su época y la tolerancia del programa es verdaderamente atónita. El cómo trabaja es dejado a merced del lector, :-). Para que tengas por dónde empezar: hay 2 subrutinas: “T()”, quién analiza la cadena subsiguiente y dice si es un identificador, número, etc., y el procedimiento “D()”, el cuál hace el análisis gramatical. Trata de desentrañarlo corriéndolo e inspeccionándolo en el preprocesador y trata de darle forma al código. Entonces cambia los “?” de las instrucciones y repite el ciclo hasta que sea entendible.</p>
+				<p>Bueno y: ¿Qué es lo que quieren hacer los miembros del proyecto EnBitArte en Megadictos? Iniciar un evento análogo al IOCCC, donde los programadores prueben no sólo enredos de C, si no de otros lenguajes (PHP, C#, Perl, etc.), y también hacer otros del tipo de optimización dónde los competidores mejoren algoritmos. Dicha sección se llamará “Liga EnBitArte”, y el por qué: bueno, el nombre es bastante descriptivo, :-). Pero eso no implica que son los Teams de EnBitArte o Megadictos los que pondrán los enunciados. ¡No!, para nada: el team de EnBitArte sólo tomó la iniciativa, pero cualquiera puede  proponer una convocatoria en un lenguaje de programación X. Incluso pueden competir mediante grupos de programadores (BlackHat Team, Megadictos Team, EnBitArte Team, etc.). Cómo de C existen muchas generaciones de programadores y documentaciones sobre él, y porque es el usado en la IOCCC, el primer torneo será de C. El problema será mostrado en Megadictos y el procedimiento para competir será el siguiente:</p>				<p><em>"Desde que sale el problema en la revista, los participantes pueden enviar sus propuestas a la lista de correos de Megadictos (<a href="mailto:megadictos@rbol.org">megadictos@rbol.org</a>) o al e-mail oficial de la revista (<a href="mailto:megadictos@gmail.com">megadictos@gmail.com</a>) e irlas mejorando hasta el próximo número de la misma. En esa edición se colocan los códigos participantes. Estos tendrán una instrucción por línea (regla importante). Luego, durante el transcurso de ese número de la revista hasta el próximo, los programadores de los otros códigos tratarán de comentar cada bloque de los códigos oponentes y tratarán  de reconocer que es lo que hace. Si un programador adivina el código completo de otro competidor; entonces  se le resta un punto al código de ese programador. Esto permitirá que si un programador no quiere reconocer los códigos oponentes, su código tiene que ser lo suficientemente bueno cómo para que nadie lo reconozca y le reste puntos; si no se verá obligado a estudiar los otros códigos y desenmascararlos si quieren demostrar que el suyo era mejor, ;-). De dos códigos con la misma cantidad de puntos, gana el que menor cantidad de instrucciones tenga, :-D."</em></p>
+				<p>El enunciado del primer problema se encuentra en este <a href="LEx000.html">enlace</a>, al que podrán acceder desde la Sección MegaComunidad de cada número. Espero que después del primer torneo aparezcan otros y de otros lenguajes; también estos pueden tener reglas e indicadores diferentes, pero la esencia es la misma: encontrar al programador que domine un lenguaje de la forma más creativa.</p>
+				<p>Todos están invitados...</p>
+
+				<!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Wikipedia &raquo; <a href="http://en.wikipedia.org/wiki/International_Obfuscated_C_Code_Contest" target="_blank" title="Wikipedia &raquo; International Obfuscated C Code Contest">International Obfuscated C Code Contest</a></li>
+							<li>Wikipedia &raquo; <a href="http://en.wikipedia.org/wiki/C_(programming_language)" target="_blank" title="Wikipedia &raquo; C (programming language)">C (programming language)</a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>EliuX</strong></em>: Megadicto por naturaleza. La computadora es su sombra aunque asegura que es lo suficientemente fuerte de carácter cómo para vivir sin ella. Le gusta todo lo que demande inteligencia.</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

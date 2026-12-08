@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Artículos</title>
+		
+		<!-- Insert tips & tricks -->
+		<script type="text/JavaScript">
+			function writeTip(_new_content){			
+				div_tips_tricks = document.getElementById("articles_index_tips_tricks");
+				div_tips_tricks.innerHTML = _new_content;
+			}
+		</script>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("article_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Los contenidos deben ser objetivos,  verídicos y relacionados con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 007</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 13mar/2008</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="articles_index_left_container">
+				<!-- 1st article -->
+				<p class="category">Redes / Internet</p>
+				<h2><a href="Ax001.html">Alternativas a YouTube para diferentes necesidades</a></h2>
+				<div class="img_right" style="width:40%;">
+					<img src="../_imgs/0xvideos_d.jpg" title="YouTube" style="border:none;" />
+					<p>[<a href="Ax001.html">Dailymotion</a>]</p>
+			  	</div>
+				<p style="font-size:medium;">Después de conocer sobre las facilidades y prestaciones del conocido sitio <a href="http://es.wikipedia.org/wiki/YouTube" target="_blank" title="Wikipedia &raquo; YouTube">YouTube</a>, esta quincena les traemos alternativas a este servicio de acuerdo con sus necesidades. Estos son, los que podrían convertirse en el próximo <a href="http://es.wikipedia.org/wiki/YouTube" target="_blank" title="Wikipedia &raquo; YouTube">YouTube</a>. De esta forma damos conclusión al artículo de la edición anterior y abrimos la posibilidad de debate en la lista de discusión. Al igual que el artículo que le precede, éste es también de nuestros amigos de <a href="http://www.maestrosdelweb.com/" target="_blank" title="Maestros del Web">Maestros del Web</a>.</p>
+				<!-- 2nd article -->
+				<p class="category">Hipervínculos</p>
+				<h2 class="title"><a href="Ax002.html">Trasteando Wikipedia (1)</a></h2>
+				<p>Vea el primero de una serie de artículos que hablan sobre la edición en La Enciclopedia Libre. En este, verán los distintos enlaces que existen y cómo utilizarlos.</p>
+				
+				
+				<div id="articles_index_left_container_subleft">
+					<!-- 3rd article -->
+					<p class="category">Multimedios</p>
+					<h3><a href="Ax003.html">Operadores Aritméticos en PHP</a></h3>
+					<p>Veamos en este artículo como utilizar los operadores aritméticos de PHP, conjugarlos con formularios HTML, y utilizarlos en nuestro provecho.</p>
+				</div>
+				
+				<div id="articles_index_left_container_subright">
+					<!-- 4th article -->
+					<p class="category">Redes / Internet</p>
+					<h3><a href="Ax004.html">¡¡¡Yahoo! no se vende, coño!!!</a></h3>
+					<p>Al final la impactante noticia de Microsoft comprando a Yahoo! quedó en posible solamente. Por suerte para Google a los tipos de Yahoo! nos les convenció la oferta del enemigo.</p>
+				</div>
+			</div>
+			
+			<div id="articles_index_right_container">
+				<div class="request" id="article_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- Articulo -->
+				<p class="category">Software</p>
+				<h3><a href="Ax005.html">Ordenación n*log(n)</a></h3>
+				<p>Dándole continuidad al compromiso de la edición pasada, continuamos con los métodos de ordenación, en esta ocasión con otros menos costosos.</p>
+				
+				<!-- Articulo -->
+				<p class="category">Comunidad</p>
+				<h3><a href="Ax006.html">Manifiesto de Megadictos</a></h3>
+				<p>Vea en este artículo los principales objetivos y servicios del proyecto. Este será el documento que nos identificará y que servirá para dar a saber quiénes somos.</p>
+				
+				<!-- Articulo -->
+				<p class="category">Perfil Digital</p>
+				<h3><a href="Ax007.html">Grace Murray Hopper</a></h3>
+				<p>La única mujer almirante en la historia de EE.UU. y sin duda la primera fémina hacker en la historia del mundo.</p>
+				<!-- Tips & tricks -->
+				<div id="articles_index_tips_tricks_container">
+					<p class="category">Atajos</p>
+					<p>
+						<a href="#" onclick="writeTip('En el navegador Opera, presionando <kbd>Control + F</kbd>, puede hacer búsquedas de palabras dentro de la página. El nombre que recibe este método es: búsqueda incremental.')">1</a> | 
+						<a href="#" onclick="writeTip('En el Macromedia Dreamweaver puede sustituir código fuente, texto y etiquetas dentro de la página, presionando <kbd>Control + F</kbd>.')">2</a> | 
+						<a href="#" onclick="writeTip('En el navegador Opera, presionando el clic secundario al mismo tiempo que mueves la rueda del mouse, te podrás mover entre las pestañas abiertas y seleccionarlas.')">3</a> | 
+					</p>
+					<p id="articles_index_tips_tricks">En el navegador Opera, presionando <kbd>Control + F</kbd>, puede hacer búsquedas de palabras dentro de la página. El nombre que recibe este método es: búsqueda incremental.</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

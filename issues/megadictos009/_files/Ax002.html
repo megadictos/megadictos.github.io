@@ -1,0 +1,144 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Know How agregar melodías a un celular de tonos monofónicos</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 009</p>
+				<p class="header_text" id="launch_date">23°N 83°W &middot; 17abril/2008</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Hardware</p>
+				<h2 class="articles_title">Know How agregar melodías a un celular de tonos monofónicos</h2>
+				<p class="articles_author">EliuX [<a href="mailto:eliux.megadictos@gmail.com" target="_blank">eliux.megadictos@gmail.com</a>]</p>
+				<div class="img_left" style="width:70px; height:70px;">
+					<img src="../_imgs/avatar_eliux.JPG" />
+			  	</div>
+				
+				<p>Este es un artículo donde revelo el método y los recursos (melodías) para introducir tonos monofónicos a un celular. Esto no sirve para todos, si no para los de tonos monofónicos, que son los que regularmente tienen la pantalla en blanco y negro (escala de grises) y son los que se reparten hoy en la mayoría de las empresas cubanas (las que lo hacen) y además sé que hay muchas personas que los tienen porque son baratos y cumplen su función de celular, así que esto le servirá a no pocas personas. Yo y otros locos que conozco nos ganamos algunos kilitos ;) introduciéndoles estos tonos a celulares; así que espero que valoren lo que estoy haciendo para promover la comunidad,  y no lo digo porque sea un gran negocio pero si porque muchos desconocen cómo se hace. A partir de ahora, periódicamente, daré los distintos tonos   para que los prueben y los introduzcan en sus celulares. Primeramente los enviaré para modelos de Nokia, Ericsson y Siemens.</p>
+				<h3>¿Cómo reconocer cuando un celular es monofónico?</h3>
+				<p>Existen 2 tipos de tonos en los celulares: los monofónicos y los polifónicos; los primeros son los que se caracterizan por tener muy poca calidad de sonido, y suenan cómo los archivos de sonido en formato MIDI o cómo los “BIP” de la computadora.</p>
+				<h3>¿Cómo reconocer un celular que soporte tonos monofónicos?</h3>
+				<p>Bueno, la verdad es que estos celulares son cada vez menos comunes  por el gran desarrollo que tiene la telefonía móvil; pero rápidamente pueden reconocerlos porque son primeramente aquellos que no soportan el traspaso de música desde un archivo de sonido (MIDI o MP3); casi siempre tienen la pantalla en blanco y negro (escala de grises) y la característica más importante es que tienen para introducirles los tonos, una herramienta destinada para la edición de estos en el menú EXTRA. También existe una herramienta llamada Mobile DataBase que funciona cómo un catálogo de celulares y dentro de sus opciones, muestra si este es polifónico (si no es polifónico, es monofónico). Si usted tiene este programa, seleccione la marca de su celular y verá una lista extensa parecida a esta:</p>
+				<img src="../_imgs/tabla_phones.png"><br /><br />
+				<p>Esta contiene en el campo “Model”, el modelo del celular y en el campo <img src="../_imgs/celular1.png"> señala si es polifónico, por lo que nuestro celular podrá utilizar los códigos de tonos monofónicos si tiene marcado este campo con <img src="../_imgs/celular2.png">, cómo lo tiene el modelo 1100 de la imagen anterior.</p>
+				<h3>¿Qué son los códigos de tonos de celulares?</h3>
+				<p>Es una nomenclatura que utilizan los celulares de este tipo para reconocer que nota deben producir en una frecuencia determinada (medida en bpm,  que debe ser bit per minutes). Estas varían en dependencia de la marca del fabricante del celular, es por eso que en los próximos números de Megadictos trataremos de dar tonos para distintos tipos de celulares.</p>
+				<h3>¿Cómo los introducimos?</h3>
+				<p>Estos se introducen en una especie de editor de texto que tiene el celular presionando una combinación de teclas que en caso de no saberse, fácilmente pueden adivinarse probando. Cómo existen distintos códigos de tonos, no podemos mostrarlos todos; tampoco ese es mi objetivo; pero para que se lleven una idea, aquí les pongo un ejemplo del más común de estos celulares: el Nokia, que actualmente es el líder mundial en productos de telefonía móvil.</p>
+				<p>Bien, entrando en lo que nos interesa: si tienen un celular Nokia, en el menú Extras entren a la herramienta Compositor, o puede que tenga otro nombre, pero en esencia es la que se encarga del manejo de los tonos del celular. Cuando estén dentro, realicen los siguientes pasos:</p>
+				<ul>
+				  <li>Ir a Menú/Extras/Crear/</li>
+				  <li>Seleccione un espacio (vacío)</li>
+				</ul>
+				<p>Luego de esto ya nos toca introducir nuestros tonos de celulares. Estos se componen en  los celulares Nokia con el formato (p)(l)(s). Cada letra indica un grupo de datos diferentes, cuyos valores son cambiados con determinadas teclas. La siguiente tabla muestra esta distribución:</p>
+				
+
+				
+    <table width="75%" border="1">
+      <tr>
+        <td><strong>Botón:</strong></td>
+        <td><strong>Descripción de lo que hace:</strong></td>
+      </tr>
+      <tr>
+        <td>*+</td>
+        <td>Cambia el valor del s (1, 2, 3)</td>
+      </tr>
+      <tr>
+        <td>0</td>
+        <td>Crea un tono con código del tipo (p)-</td>
+      </tr>
+      <tr>
+        <td>#</td>
+        <td>Cambia el código activo de (p)(l)(s) a (p)#(l)(s)</td>
+      </tr>
+      <tr>
+        <td>Wxyz9</td>
+        <td>Cambia el símbolo (p) del código activo (32, 16, 8, 4, 2,1… etc)</td>
+      </tr>
+      <tr>
+        <td>8tuv</td>
+        <td>Lo mismo que el anterior pero ascendentemente</td>
+      </tr>
+      <tr>
+        <td>7pqrs</td>
+        <td>Crea un código del tipo (p)b(s) conservando el valor de (p) y (s) 
+          del código anterior</td>
+      </tr>
+      <tr>
+        <td>Mno6</td>
+        <td>Crea un código del tipo (p)a(s) conservando el valor de (p) y (s) 
+          del código anterior</td>
+      </tr>
+      <tr>
+        <td>5jkl</td>
+        <td>Crea un código del tipo (p)g(s) conservando el valor de (p) y (s) 
+          del código anterior</td>
+      </tr>
+      <tr>
+        <td>4ghi</td>
+        <td>Crea un código del tipo (p)f(s) conservando el valor de (p) y (s) 
+          del código anterior</td>
+      </tr>
+      <tr>
+        <td>Def3</td>
+        <td>Crea un código del tipo (p)e(s) conservando el valor de (p) y (s) 
+          del código anterior</td>
+      </tr>
+      <tr>
+        <td>2abc</td>
+        <td>Crea un código del tipo (p)d(s) conservando el valor de (p) y (s) 
+          del código anterior</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Crea un código del tipo (p)c(s) conservando el valor de (p) y (s) 
+          del código anterior</td>
+      </tr>
+    </table>
+	<p>Luego seleccionamos el tempo (tiempo) del tono, que aplica una frecuencia determinada para la melodía en bits por minutos. Las frecuencias disponibles pueden ser 40, 45, 50, 63, 70, 80, 90, 100, 112, 225 bpm, etc.</p>
+	<p>Luego, para comprobar el tono, vamos a:</p>
+	<ul>
+	  <li>Opciones/Reproducir</li>
+	</ul>
+	<p>Y se reproducirá la melodía correspondiente al código introducido para ver si está como nos gusta. Si se desea guardar el tono vamos a:</p>
+	<ul>
+	  <li>Opciones/Reproducir/[Escribir el nombre del tono]/OK</li>
+	</ul>
+	<p>Luego se le pedirá que "Seleccione ubicación para el tono", aparecerá  la lista de los tonos existentes y en donde lo seleccione lo creará. Utilice los espacios que dicen (vacío) para no tener que usar uno que ya tiene un tono puesto.</p>
+	<p>Luego, aparecerá algo cómo: ¿Reemplazar tono?  Y a continuación el nombre del slot donde se va a guardar. Ejemplo: (vacío), La ranita, champions, o cualquiera que sea el nombre del tono escogido.</p>
+	<p>Si ha seguido bien todos estos pasos, saldrá un cartel que dirá “Tono guardado”, indicando que ha terminado el proceso.</p>
+	<p>Existen otras opciones para enviar un tono a otro número de teléfono (y no se lleva mucho porque es monofónico y consume pocos datos). No vi la opción de borrar tono, pero está bien (es innecesario) porque cuando queremos borrar un tono para poner otro, sólo tenemos que sobreescribir su slot dentro de la lista de tonos disponibles.</p>
+	<p>Anímate, crea un tono y publícalo con tu Nick o un nombre creativo. No tiene que ser muy largo, si no ocurrente. El de "Día y Noche" está excelente, sobre todo para alguien que gusta de controlarte ;).</p>
+	
+    <!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Telefonía_móvil" target="_blank" title="Wikipedia &raquo; Telefonía móvil">Telefonía móvil</a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>EliuX</strong></em>: Megadicto por naturaleza. La computadora es su sombra aunque asegura que es lo suficientemente fuerte de carácter cómo para vivir sin ella. Le gusta todo lo que demande inteligencia.</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

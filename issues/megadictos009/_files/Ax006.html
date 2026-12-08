@@ -1,0 +1,197 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Cacharreando Windows</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 009</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 17abril/2008</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category"><strong>Sección</strong>: Cacharreando Windows</p>
+				<h2 class="articles_title">Cacharreando Windows 2</h2>
+				<p class="articles_author">Krlo [<a href="mailto:krlostoledo@gmail.com">krlostoledo@gmail.com</a>]</p>
+				<div class="img_left" style="width: 64px; height: 60px;">
+						<img src="../_imgs/0xavatar_krlo.png" title="Avatar de Krlo" />
+			  		</div>
+				<p>El registro es uno de los componentes fundamentales del sistema operativo Windows. Por un lado se considera pasivo, pues es solo una colección “enorme” de configuraciones en una zona del disco duro, sobre como se ven tus archivos en el Explorer, cómo se editan los documentos, se navega en Internet y demás. Pero es el registro el encargado de determinar la apariencia de Windows y su comportamiento. De ahí que saber configurarlo y modificarlo a nuestro antojo es un conocimiento muy útil para cualquier usuario de una computadora.</p>
+				<p>Figúrense que no hacemos nada en Windows XP, sin que el registro sea consultado. Cuando hacemos cualquier click, cada vez que ejecutamos un programa o un archivo, cuando la aplicación está corriendo, cuando instalamos algo, el sistema siempre consulta el registro. El registro es centro de atención en nuestra computadora.</p>
+				
+				<h3>Estructura del Registro</h3>
+				<p>El registro se separa en secciones lógicas o colmenas (hives). Los nombres de las colmenas comienzan con “HKEY”. En la siguiente tabla veremos cuales son las principales y sus abreviaturas:</p>
+				<table width="80%" border="1" align="center">
+					  <caption>
+						Principales Colmenas
+					  </caption>
+					  <tr>
+						<th width="29%" scope="col">Nombre</th>
+						<th width="14%" scope="col">Abreviatura</th>
+						<th width="57%" scope="col">Descripción</th>
+					  </tr>
+					  <tr>
+						<td>HKEY_CLASSES_ROOT</td>
+						<td>HKCR</td>
+						<td>Almacenará entre otras cuestiones información sobre las extensiones de archivos y sus asociaciones.</td>
+					  </tr>
+					  <tr>
+						<td>HKEY_CURRENT_USER</td>
+						<td>HKCU</td>
+						<td>Cuestiones relacionadas con el usuario actual.</td>
+					  </tr>
+					  <tr>
+						<td>HKEY_LOCAL_MACHINE</td>
+						<td>HKLM</td>
+						<td>Ubicación de drivers, carpeta de sistema, ubicación por defecto de las instalaciones y demás.</td>
+					  </tr>
+					  <tr>
+						<td>HKEY_USERS</td>
+						<td>HKU</td>
+						<td>Contiene subllaves correspondientes a las llaves de HKCU para cada usuario registrado en la máquina.</td>
+					  </tr>
+					  <tr>
+						<td>HKEY_CURRENT_CONFIG</td>
+						<td>HKCC</td>
+						<td>Contiene información obtenida en ejecución, los valores guardados en sus llaves no se guardan en disco permanentemente.</td>
+					  </tr>
+					  <tr>
+						<td>HKEY_PERFORMANCE_DATA</td>
+						<td>HKPD</td>
+						<td>Esta llave provee información en ejecución. Está oculta para el Editor de Registro pero es visible para las funciones del AP de Windows.</td>
+					  </tr>
+			  </table>
+					<br />
+			<p>El registro contiene dos tipos de elementos: llaves (keys) y valores (values). Las llaves del registro son similares a las carpetas, en el hecho de que una llave puede tener tanto valores cómo otras llaves. Los valores son una pareja de nombre/valor que se guarda dentro de una llave.</p>
+			
+			<h3>Ubicación en disco</h3>
+			<p>El registro se guarda en distintos archivos; en dependencia de la versión de Windows, habrá diferentes archivos y diferentes ubicaciones para ellos. Por ejemplo la colmena HKEY_Current_User se almacena en Ntuser.dat en el user profile en cuestión. En la siguiente tabla veremos cuales son algunos de los archivos del registro más importante, todos ubicados en <strong>SystemRoot\System32\Config\</strong></p>
+			
+			<blockquote class="right" style="width:29%;">
+					      
+      <p>El registro de Windows fue introducido para eliminar el exceso de archivos 
+        .ini que se usaban para guardar configuracines de los programas de Windows. 
+        Estos archivos tendían a diseminarse por todo el sistema dificultandose 
+        su búsqueda.</p>
+			  </blockquote>
+			
+			<table width="363" border="1" align="center">
+			  <caption>
+				Ubicacion del registro
+			  </caption>
+			  <tr>
+				<th width="85" scope="col">Archivo</th>
+				<th width="262" scope="col">Llave correspondiente </th>
+			  </tr>
+			  <tr>
+				<td>Sam</td>
+				<td>HKEY_LOCAL_MACHINE\SAM</td>
+			  </tr>
+			  <tr>
+				<td>Security</td>
+				<td>HKEY_LOCAL_MACHINE\SECURITY</td>
+			  </tr>
+			  <tr>
+				<td>Software</td>
+				<td>HKEY_LOCAL_MACHINE\SOFTWARE</td>
+			  </tr>
+			  <tr>
+				<td>System</td>
+				<td>HKEY_LOCAL_MACHINE\SYSTEM</td>
+			  </tr>
+			  <tr>
+				<td>Default</td>
+				<td>HKEY_USERS\.DEFAULT</td>
+			  </tr>
+			</table>
+			
+			<br />
+			<table width="90%" border="1" align="center" bordercolor="#FF0000">
+			  <tr>
+				<td height="70"><p>Esta sección contará con la información anterior fija y a continuación un número de trucos que utilicen o no el registro de Windows para personalizar nuestro Sistema Operativo. Todas sus propuestas serán bienvenidas.</p>
+				  </th>
+			  </td>
+			</table>
+			<br />
+			
+			<h3>Eliminar las flechitas de los accesos directos</h3>
+			<p class="articles_author">Krlo [<a href="mailto:krlostoledo@gmail.com">krlostoledo@gmail.com</a>]</p>
+			<p>Como saben, al crear un acceso directo de algún programa, siempre aparecen las flechitas en la parte inferior izquierda del icono. Quitarlas es un proceso sencillo, que no lleva mucho tiempo. Para ello sigue estos pasos:</p>
+			<ol>
+				<li><kbd>START [INICIO]</kbd> &raquo; <kbd>RUN...[EJECUTAR]</kbd> &raquo; <kbd>Escribir "regedit.exe"</kbd> y pulsar el botón Aceptar.</li>
+				<li>Una vez estés en el Registro debes desplazarte por la siguientes claves y borrar IsShortCut de las dos: HKEY_CLASSES_ROOT\lnkfile\IsShortCut primero y HKEY_CLASSES_ROOT\piffile\IsShortCut después.</li>
+			</ol>
+			<p>Cuando reinicies la máquina te darás cuenta que desaparecieron las flechitas. Si un día quieres volver a verlas, sólo hay que volver a incluir la entrada IsShortCut en las claves indicadas, reiniciar el equipo y listo.</p>
+					
+			
+			<h3>Login automático</h3>
+			<p class="articles_author">Krlo [<a href="mailto:krlostoledo@gmail.com">krlostoledo@gmail.com</a>]</p>
+			<p>¿Estás cansado de tener que decirle a tu XP que inicie la sesión con tu nombre de usuario cada vez que arranca el sistema?</p>
+			<p>Sigue estos pasos y te librarás de este proceso intermedio:</p>
+			<ol>
+				<li>Ve a <kbd>Inicio</kbd> &raquo; <kbd>Ejecutar</kbd> y escribe <kbd>control userpasswords2</kbd></li>
+				<li>Selecciona el usuario que quieres que haga login automático y desmarca la casilla "Los usuarios deben escribir su nombre y contraseña para usar el equipo"</li>
+				<li>Pulsa Aceptar</li>
+				<li>Te pedirá la clave del usuario: introdúcela</li>
+				<li>Pulsa Aceptar</li>				
+			</ol>
+			<p>Al siguiente reinicio hará el login automáticamente sin consultar.</p>
+			
+			<h3>Ver archivos y carpetas ocultos siempre</h3>
+			<p class="articles_author">charlie_mtp [<a href="mailto:charlie.mtp@gmail.com">charlie.mtp@gmail.com</a>]</p>
+			<strong>SÍNTOMAS</strong>
+			<p>Considere el siguiente escenario:</p>
+			<ol>
+				<li>El usuario hace clic en Herramientas, Opciones de carpeta.</li>
+				<li>Pulsa la pestaña Ver.</li>
+				<li>Elige la opción Mostrar todos los archivos o carpetas ocultos.</li>
+				<li>Pulsa Aceptar.</li>
+			</ol>
+			<p>Tras realizar este procedimiento puede ser que Windows no muestre los archivos ocultos (aquellos que tienen marcados el atributo Oculto en sus propiedades).</p>
+ 
+ 			<strong>CAUSA</strong>
+			<p>El problema se debe a algún valor incorrecto en el Registro de Windows. Algunos virus impiden que Windows muestre archivos ocultos.</p>
+			
+			<strong>SOLUCIÓN</strong>
+			<p>Analice el equipo con un antivirus actualizado. Una vez que se haya asegurado de que el sistema está limpio, siga estos pasos:</p>
+			<ol>
+				<li>Abra Inicio, Ejecutar, escriba regedit y pulse Aceptar.</li>
+				<li>Acceda a la clave <strong>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Folder\Hidden\NOHIDDEN.</strong>
+Verifique que los valores <strong>CheckedValue</strong> y <strong>DefaultValue</strong> de la parte derecha contengan sendos 2. Estos valores deben ser de tipo DWORD. Si fueran de tipo alfanumérico (REG_SZ), selecciónelos, haga clic sobre Edición, Eliminar, Sí y créelos de nuevo (Edición, Nuevo, Valor DWORD).</li>
+				<li>Acceda a la clave <strong>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Folder\Hidden\SHOWALL</strong>.</li>
+                <li>Verifique que el valor <strong>CheckedValue</strong> contenga un 1 y que <strong>DefaultValue</strong> contenga un 2. Modifíquelos si fuese necesario. Sus tipos deben ser también DWORD.</li>
+				<li>Haga clic sobre Archivo, Salir.</li>
+			</ol>
+			<p>Recuerde: HKLM representa HKEY_LOCAL_MACHINE.</p>		
+
+				<!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Registro_del_sistema" title="Wikipedia &raquo; Registro del sistema" target="_blank">Registro del sistema</a></li>
+							<li>Wikipedia &raquo; <a href="http://en.wikipedia.org/wiki/Windows_Registry" title="Wikipedia &raquo; Windows Registry" target="_blank">Windows Registry</a></li>							
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>Krlo</strong></em>: estudiante de Ciencias de la Computación. Trabaja en .NET y SQL Server, disfruta mucho C# y está tratando de dominar Phyton. Quiere lograr sentirse cómodo en Ubuntu 7.10, aunque sin migrar por completo...</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

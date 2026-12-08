@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Artículos</title>
+		
+		<!-- Insert tips & tricks -->
+		<script type="text/JavaScript">
+			function writeTip(_new_content){			
+				div_tips_tricks = document.getElementById("articles_index_tips_tricks");
+				div_tips_tricks.innerHTML = _new_content;
+			}
+		</script>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("article_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Los contenidos deben ser objetivos,  verídicos y relacionados con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 003</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 19dic/2007</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="articles_index_left_container">
+				<!-- 1st article -->
+				<p class="category">Hardware</p>
+				<h2><a href="Ax001.html">CDs (R/RW)</a></h2>
+				<div class="img_right" style="width:175px;">
+					<img src="../_imgs/compact_disc.png" title="Disco Compacto Digital" style="border:none;" />
+					<p>[<a href="Ax001.html">Disco Compacto Digital</a>]</p>
+			  	</div>
+				<p style="font-size:medium;">Cuando los DVDs y la tecnología Blu-ray consumen el mercado, muchos tienden a olvidar los viejos aliados. Hoy le rendimos tributo a nuestros aún inseparables discos compactos, pues ¿sabemos todo acerca de ellos?</p>
+				<!-- 2nd article -->
+				<p class="category">Software</p>
+				<h2 class="title"><a href="Ax002.html">Si el tamaño (de un EXE) importa...</a></h2>
+				<p>Muchos programadores no se preocupan del tamaño de sus ejecutables. El uso de dos técnicas que se explican en este artículo pueden ayudar a reducir considerablemente el peso de nuestras aplicaciones.</p>
+				
+				<div id="articles_index_left_container_subleft">
+					<!-- 3rd article -->
+					<p class="category">Software</p>
+					<h3><a href="Ax003.html">Visual Studio 2008</a></h3>
+					<p>Un buen programador requiere de un buen entorno de desarrollo. <abbr title="Visual Studio">VS</abbr> 2008 es una buena opción si de aplicaciones para Windows se trata.</p>
+				</div>
+				
+				<div id="articles_index_left_container_subright">
+					<!-- 4th article -->
+					<p class="category">Videojuegos</p>
+					<h3><a href="Ax004.html">La Final de la <abbr title="Liga de StarCraft de La Habana">HSL</abbr></a></h3>
+					<p>Comentarios sobre el desarrollo de los partidos finales del torneo de la Liga de StarCraft de La Habana.</p>
+				</div>
+			</div>
+			
+			<div id="articles_index_right_container">
+				<div class="request" id="article_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- Hyperlink -->
+				<p class="category">Hipervínculos</p>
+				<h3><a href="Ax005.html">HTML 5: hacia la Web semántica</a></h3>
+				<p>El próximo estándar del <abbr title="World Wide Web Consortium">W3C</abbr> para páginas <abbr title="Hypertext Mark-up Language">HTML</abbr> busca aproximarse más a las nuevas tendencias de la Web empleando nuevos conceptos.</p>
+				
+				<!-- Digital Dossier -->
+				<p class="category">Perfil Digital</p>
+				<h3><a href="Ax006.html">Anders Hejlsberg</a></h3>
+				<p>Sobre el creador del popular lenguaje C# y su paso por las empresas Borland y Microsoft.</p>
+				
+				<!-- Interview -->
+				<p class="category">Entrevistando a...</p>
+				<h3><a href="Ax007.html">Richard Stallman</a></h3>
+				<p>Un diálogo bastante esclarecedor con uno de los líderes del movimiento del <em>software</em> libre.</p>
+				<!-- Jack Sparrow -->
+				<p class="category">Confesiones de un pirata</p>
+				<h3><a href="Ax008.html">Los Causby de la era digital</a></h3>
+				<p>Un par de historias que sirven como preámbulo a la torpe lucha contra la libertad de las redes <abbr title="Peer to Peer">P2P</abbr>.</p>
+				
+				<!-- Tips & tricks -->
+				<div id="articles_index_tips_tricks_container">
+					<p class="category">Atajos</p>
+					<p>
+						<a href="#" onclick="writeTip('Podemos evitar que alguien acceda a nuestro sistema mientras estamos ausentes si bloqueamos el equipo presionando <kbd>Win+L</kbd> [en Windows] o <kbd>Ctrl+Alt+L</kbd> [en Ubuntu].')">1</a> | 
+						<a href="#" onclick="writeTip('Podemos aumentar el número de escritorios de <abbr title=&quot;GNU Network Object Model Environment&quot;>GNOME</abbr> y <abbr title=&quot;K Desktop Environment&quot;>KDE</abbr> en GNU/Linux a través de la opción correspondiente en el menú contextual del selector de escritorios')">2</a> | 
+						<a href="#" onclick="writeTip('Para proteger con contraseña un documento de Microsoft Office, haga clic en el botón de Office y, a continuación, en Guardar como... &raquo; Herramientas &raquo; Opciones generales.')">3</a> | 
+						<a href="#" onclick="writeTip('Si presionamos <kbd>Shift</kbd> mientras se carga un dispositivo en Windows, se deshabilita temporalmente su reproducción automática. De esta forma no se autoejecuta el <em>autorun.inf</em>.')">4</a> | 
+						<a href="#" onclick="writeTip('Desde la consola, podemos apagar o reiniciar la PC cambiando el nivel de ejecución del kernel de Linux con <code>init 0</code> o <code>init 6</code>, respectivamente.')">5</a>
+					</p>
+					<p id="articles_index_tips_tricks">Podemos evitar que alguien acceda a nuestro sistema mientras estamos ausentes si bloqueamos el equipo presionando <kbd>Win+L</kbd> [en Windows] o <kbd>Ctrl+Alt+L</kbd> [en Ubuntu].</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

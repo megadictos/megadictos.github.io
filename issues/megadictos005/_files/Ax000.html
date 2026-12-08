@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Artículos</title>
+		
+		<!-- Insert tips & tricks -->
+		<script type="text/JavaScript">
+			function writeTip(_new_content){			
+				div_tips_tricks = document.getElementById("articles_index_tips_tricks");
+				div_tips_tricks.innerHTML = _new_content;
+			}
+		</script>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("article_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Los contenidos deben ser objetivos,  verídicos y relacionados con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 005</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 18ene/2008</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="articles_index_left_container">
+				<!-- 1st article -->
+				<p class="category">Software</p>
+				<h2><a href="Ax001.html">La Guerra de los Navegadores</a></h2>
+				<div class="img_right" style="width:175px;">
+					<img src="../_imgs/0x web_browsers.jpg" title="Internet Explorer, Safari, Firefox y Opera" style="border:none;" />
+					<p>[<a href="Ax001.html">Internet Explorer, Safari, Firefox y Opera</a>]</p>
+			  	</div>
+				<p style="font-size:medium;">Desde los comienzos de Megadictos se habló de la necesidad de un artículo donde se compararan los distintos navegadores de Internet que existen. El propósito: elegir la mejor opción. Entérese de las ventajas y desventajas de los cuatro más usados y de su guerra constante por dominar el mercado.</p>
+				<!-- 2nd article -->
+				<p class="category">Hacking</p>
+				<h2 class="title"><a href="Ax002.html">Manifestaciones del Hacking</a></h2>
+				<p>Desde pequeños los que manifestamos algún signo de estar atraídos por la informática y la tecnología decimos que cuando crezcamos seremos hackers. ¿Sabemos en realidad que queremos decir con eso? ¿Conocemos que manifestaciones existen dentro del hacking?</p>
+				
+				<div id="articles_index_left_container_subleft">
+					<!-- 3rd article -->
+					<p class="category">Seguridad / Internet</p>
+					<h3><a href="Ax003.html">Apuntes para una mejor Seguridad</a></h3>
+					<p>¿Sabe si su PC está segura o desprotegida? ¿Conoce que puede hacer para conservar sus archivos lejos de 
+individuos externos? Lea esto y entérese de eso y más.</p>
+				</div>
+				
+				<div id="articles_index_left_container_subright">
+					<!-- 4th article -->
+					<p class="category">Software</p>
+					<h3><a href="Ax004.html">Próximo Windows: Vienna o 7</a></h3>
+					<p>Muy poco se ha dicho de la próxima versión del Sistema Operativo Windows. Todavía está caliente el Vista y ya Microsoft habla de su nuevo proyecto.</p>
+				</div>
+			</div>
+			
+			<div id="articles_index_right_container">
+				<div class="request" id="article_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- Articulo -->
+				<p class="category">Seguridad Informática</p>
+				<h3><a href="Ax005.html">Morris y el famoso gusano de Internet</a></h3>
+				<p>Esta es una curiosa historia del famoso gusano que azotó las redes en 1988 y terminó para su autor en una condena de... </p>
+				
+				<!-- Articulo -->
+				<p class="category">Perfil Digital</p>
+				<h3><a href="Ax006.html">Rasmus Lerdorf</a></h3>
+				<p>¿Conoce quién es el creador de <abbr title="PHP Hypertext Pre-processor">PHP</abbr>? ¿Sabe como surgió este popular lenguaje de programación para plataformas web? Lea este artículo y lo sabrá.</p>
+				
+				<!-- Interview -->
+				<p class="category">Entrevistando a...</p>
+				<h3><a href="Ax007.html">Campeones de StarCraft.</a></h3>
+				<p>Korea posee la mejor liga de StarCraft del mundo. Uno de sus torneos más prestigiosos culminó recientemente y les traemos entrevistas de sus triunfadores.</p>
+				
+				<!-- Tips & tricks -->
+				<div id="articles_index_tips_tricks_container">
+					<p class="category">Atajos</p>
+					<p>
+						<a href="#" onclick="writeTip('El Visual Studio brinda una forma práctica de actualizar los índices de tabulación en View >> Tab Order.')">1</a> | 
+						<a href="#" onclick="writeTip('Deshabilitar los informes de errores. Panel de Control > Sistema > Avanzado > Informe de Errores > Deshabilitar.')">2</a> | 
+						<a href="#" onclick="writeTip('Configure el explorador de Windows para mostrar archivos y carpetas ocultas. Estarás más protegido de programas malignos.')">3</a> 
+						<!--
+						| 
+						<a href="#" onclick="writeTip('')">4</a> | 
+						<a href="#" onclick="writeTip('')">5</a> -->
+						
+					</p>
+					<p id="articles_index_tips_tricks">El Visual Studio brinda una forma práctica de actualizar los índices de tabulación en View >> Tab Order.</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

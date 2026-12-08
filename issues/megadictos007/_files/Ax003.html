@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Operadores Aritméticos en PHP</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 007</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 13mar/2008</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Multimedios</p>
+				<h2 class="articles_title">Operadores Aritméticos en PHP</h2>
+				<p class="articles_author">Josh [<a href="mailto:josh.megadictos@gmail.com">josh.megadictos@gmail.com</a>]</p>
+				<p>El objetivo de este artículo es, además de hablar sobre los Operadores de Aritmética en <abbr title="PHP: Hypertext Preprocessor">PHP</abbr>, el de explicar el funcionamiento de uno de los elementos que se encuentran en la sección Depósitos de esta edición. Estoy haciendo referencia al Mathematics OnLine versión 1.0, un sencillo <abbr title="Content Management System">CMS</abbr> programado en PHP: Hypertext Preprocessor, que realiza algunas de las operaciones matemáticas más sencillas y usadas. Estas son la adición, sustracción, multiplicación, división y redondeo.</p>
+                <p>El objetivo de ese sistema no es el de ser una potente calculadora ni nada por el estilo. Está desarrollado con el objetivo de explicar este tipo de Operadores. A continuación, les mostraré como usarlos.</p>
+				<p>Primeramente digamos cuáles son:</p>
+				<p><strong>Negación</strong>: -$a sería el opuesto de $a.</p>
+				<p><strong>Adición</strong>: $a + $b sería la suma de $a y $b.</p>
+				<p><strong>Sustracción</strong>: $a - $b sería la diferencia entre $a y $b.</p>
+				<p><strong>Multiplicación</strong>: $a * $b es el producto de $a y $b.</p>
+				<p><strong>División</strong>: $a / $b es el cociente de $a y $b.</p>
+				<p><strong>Módulo</strong>: $a % $b es el resto de $a dividido por $b.</p>
+				<p>Yo he utilizado los operadores 2do, 3ro, 4to y 5to. ¿Se imaginan lo que se puede hacer con un formulario en <abbr title="HyperText Markup Language">HTML</abbr>, un método <strong>POST</strong> y una sentencia <strong>echo()</strong>?</p>
+				<p>Pues primero construimos un formulario normal. En el elemento <strong>&lt;form&gt;</strong> podemos poner propiedades con sus valores. Una de estas es <strong>method</strong>. El valor que le daremos será <strong>post</strong>. También definimos el documento al que se llevará al enviar el formulario. Como el resultado lo pondremos en el mismo documento, será la sintaxis <strong>action="fastadd.php"</strong>.</p>
+				<p>Nos quedaría así:</p>
+				<blockcode>
+				<l>&lt;form method="post" action="fastadd.php"&gt;</l>
+				<l>&lt;/form&gt;</l>
+				</blockcode>
+				<p>Lo siguiente es crear dentro de este formulario dos cajas de texto para escribir los sumandos y un botón para enviarlos.</p>
+				<p>Todo quedaría de la siguiente manera:</p>
+				<blockcode>
+				<l>&lt;form method="post" action="fastadd.php"&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Primer sumando:&lt;/p&gt; &lt;input type="text" name="number1"&gt;&lt;br /&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Segundo sumando:&lt;/p&gt; &lt;input type="text" name="number2"&gt;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&lt;input type="submit" value="Calcular"&gt;</l>
+				<l>&lt;/form&gt;</l>
+				</blockcode>
+				<p>Es importante definir la propiedad <strong>name</strong>, ya que esta será fundamental para el código en <abbr title="PHP: Hypertext Preprocessor">PHP</abbr>.</p>
+				<p>Y esto es precisamente lo que viene ahora. Entramos en <abbr title="PHP: Hypertext Preprocessor">PHP</abbr> con <strong>&lt;?php</strong> y salimos con <strong>?&gt;</strong>. Dentro de estas etiquetas ponemos primero la sentencia <strong>echo()</strong>, que imprime en pantalla lo que deseemos. Después iría la variable predefinida del método <strong>POST</strong>. Esta sería <strong>$_POST['']</strong> y dentro de las comillas ponemos el nombre asignado al primer cajón de texto, es decir: el valor de la propiedad <strong>name</strong>. Sería <strong>$_POST['number1']</strong>. Luego escribimos el Operador de Aritmética <strong>+</strong>, seguido del otro método <strong>POST</strong>.</p>
+				<p>¿Cómo quedaría el <abbr title="PHP: Hypertext Preprocessor">PHP</abbr>?</p>
+				<blockcode>
+				<l>&lt;p&gt;Resultado:&lt;/p&gt;</l>
+				<l>&lt;?php echo $_POST['number1'] + $_POST['number2']; ?&gt;</l>
+				</blockcode>
+				<p>¿Qué hemos hecho? Mediante un formulario <abbr title="HyperText Markup Language">HTML</abbr>, hemos definido dos variables a través del método <strong>POST</strong> en dos cajas de texto. Luego, en la misma página, con código <abbr title="PHP: Hypertext Preprocessor">PHP</abbr> embebido, imprimimos el resultado de la suma de estos dos valores. En caso de que sean números, hemos creado una sencilla calculadora capaz de sumar.</p>
+				<p>El código fuente completo de cada caso pueden verlo, abriendo los archivos <strong>.php</strong> con cualquier editor de texto plano (Bloc de Notas) o un editor específico para esto (Macromedia Dreamweaver).</p>
+				<p>Cambiando los operadores de aritmética, podemos realizar diversas operaciones. ¿Ven que fácil? ¿Qué vendría ahora? El redondeo. Pues les digo que esta operación se realiza con una función matemática de <abbr title="PHP: Hypertext Preprocessor">PHP</abbr>, no con un operador de aritmética.
+</p>
+                <p>En el próximo artículo estaremos hablando sobre esto y mucho más. Los espero...</p>
+
+				<!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>php.net &raquo; <a href="http://www.php.net/manual/es/language.operators.arithmetic.php" target="_blank" title="php.net &raquo; Operadores de Aritmética">Operadores de Aritmética</a></li>
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/PHP" target="_blank" title="Wikipedia &raquo; PHP">PHP</a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>Josh</strong></em>: con sólo 13 años no se despega del módem. Le gusta la Web y a ella se dedica. Busca ayuda con <abbr title="PHP: Hypertext Preprocessor">PHP</abbr> y el software libre.</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

@@ -1,0 +1,17 @@
+Nuevas características del FantasM@il:
+
+* Guarda un .log oculto donde mantiene una lista de los mensajes enviados en el "To" "From" "Email (de cualquier campo)" "servidores" "puerto" y "ReplyTo".
+* Se puede mandar correos por el "CC" y "BCC", pero éstos no se quedan en el .log.
+* Es obligatorio escribir al menos una dirección en el campo "To" y "From". Si no se escribe ninguna en el campo "ReplyTo" se asume que se desea que respondan a "From".
+* Las direcciones de los campos "BCC" y "CC" pueden estar separadas por ; (punto y coma) y/ó " " (espacio en blanco).
+* Si no está habilitado el SpamBomber -aunque el campo esté escrito un número mayor de 1- sólo enviará un único correo.
+* Por defecto, los mensajes se envían en texto plano y no admiten imágenes en el cuerpo del mensaje.
+* Se puede adjuntar y borrar adjuntos.
+* Cuando se envía un mensaje, aparece un "Notify Icon" informando sobre el envío y los posibles problemas.
+* Desaparecen los mensajes emergentes. En su lugar hay una pestaña que muestra los problemas durante el envío (para saber si ha habido problemas está el "Notify Icon").
+* Aparece la opción de habilitar SSL (hay conecciones a Internet que requieren de esta capa).
+* Se puede autenticar con un servidor cualquiera siempre que el mismo lo requiera.
+* Se puede cambiar la prioridad del mensaje.
+
+Para más información, contacte al autor...
+charlie_mtp [charlie.mtp@gmail.com]

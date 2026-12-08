@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Recientes</title>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("news_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nueva noticia" class="request">Enviar una noticia</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Las noticias deben ser actuales, objetivas y relacionadas con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nueva noticia" class="request">Enviar una noticia</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+				<p class="header_text" id="edition_number">edición 005</p>
+				<p class="header_text" id="launch_date">23°N 83°W &middot; 18ene/2008</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="news_index_left_container">
+				<!-- 1st piece of news -->
+				<p class="category">Redes / Internet</p>
+				<h2>787 de Boeing podría ser controlado por pasajeros hackers</h2>
+				<p class="news_index_author"><strong>Microsiervos</strong> [<a href="http://www.microsiervos.com/" target="_blank">www.microsiervos.com</a>]</p>
+				<div class="img_right" style="width:50%;">
+					<img src="../_imgs/boeing.jpg" width="100%" title="Boeing 787" /> 
+					<p>[<a href="../_imgs/boeing.jpg" target="_blank">Boeing 787</a>]</p>
+				</div>
+				<p>El fallo está relacionado con la red informática de la cabina de pasajeros, la que proporciona el acceso a <a href="http://es.wikipedia.org/wiki/Internet" target="_blank" title="Wikipedia &raquo; Internet">Internet</a> a quienes vuelan en el <a href="http://es.wikipedia.org/wiki/Boeing_787_Dreamliner" target="_blank" title="Wikipedia &raquo; Boeing 787 Dreamliner">787 Dreamliner</a>. Al estar conectada a la red principal del avión (Sistemas de control, navegación y comunicaciones), podría hacer a esta vulnerable a un ataque malicioso por parte de algún pasajero, según la <abbr title="Federal Aviation Agency">FAA</abbr>. No está claro que tipo de cosas podría llegar a hacer alguien con eso, pero que se pudiera de algún modo manipular ciertos controles no parece la mejor de las ideas. El 787 todavía está en fase de producción.</p>
+				
+				<!-- 2nd piece of news -->
+    			<p class="category">Software</p>
+    			<h2>KDE 4.0 está listo.</h2>
+				<p class="news_index_author"><strong>Microsiervos</strong> [<a href="http://www.microsiervos.com/" target="_blank">www.microsiervos.com</a>]</p>
+				<div class="img_right" style="width:200px;">
+					<img src="../_imgs/0x KDE 4.0.jpg" width="95%" height="147" title="Entorno KDE" /> 
+      				<p>[<a href="../_imgs/0x KDE 4.0.jpg" target="_blank">Entorno KDE</a>]</p>
+		  		</div>
+				<p>El 11 de enero pasado salió oficialmente la <a href="http://es.wikipedia.org/wiki/KDE_4" target="_blank" title="Wikipedia &raquo; KDE 4.0">versión 4.0</a> del popular entorno de escritorio para Linux: <abbr title="K Desktop Environment">KDE</abbr>. El lanzamiento ha sido el hito más importante en la historia de la compañía, ya que implica una completa reescritura del código, y una reingeniería de las librerías que le permiten a este entorno de escritorio interactuar con el hardware de tu <abbr title="Personal Computer">PC</abbr> y contigo. Se espera que utilice menos memoria y sea notablemente más rápido que el 3 (40% mejor). Debido a que está disponible bajo la licencia <abbr title="General Public Licence">GPL</abbr> para <abbr title="Macintosh">Mac</abbr> OS X y Windows, permitirá que pueda ser ejecutado en esas plataformas.</p>
+			</div>
+			
+			<div id="news_index_right_container">
+				<div class="request" id="news_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nueva noticia" class="request">Enviar una noticia</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- fast piece of news -->
+				<div class="fast_piece_of_news">
+				    <div class="img_right" style="width:50%">
+					    <img src="../_imgs/jurasic_park.jpg" width="100%" height="80" title="Restless Planet"/>
+						<p>[<a href="../_imgs/jurasic_park.jpg" target="_blank">Restless Planet</a>]</p>
+				    </div>
+     				<p>La nueva excentricidad de <a href="http://es.wikipedia.org/wiki/Dubai" target="_blank" title="Wikipedia &raquo; Dubai">Dubai</a> es la construcción de un Parque Jurásico Robótico. El <em>Restless Planet</em> contará con 109 dinosaurios animatronics de alrededor de 40 especies distintas en un espacio de 46.000 m<sup>2</sup>. El parque; de contenido educativo; está siendo creado por expertos en la materia. El costo rondará los mil millones de dólares.</p>
+				</div>
+				<!-- fast piece of news -->
+				<div class="fast_piece_of_news">
+					<div class="img_right" style="width:60%;">
+						<img src="../_imgs/olpc-intel.jpg"  height="50" title="Intel vs. OLPC" />
+						<p>[<a href="../_imgs/olpc-intel.jpg" target="_blank">Intel vs. OLPC</a>]</p>
+			  		</div>
+				<p><a href="http://es.wikipedia.org/wiki/Intel_Corporation" target="_blank" title="Wikipedia &raquo; Intel Corporation">Intel</a> anunció que no va a seguir apoyando el proyecto <abbr title="One Laptop per Child">OLPC</abbr>. Según Chuck Malloy, portavoz de la empresa: <cite>"El consejo del programa ha pedido a <a href="http://es.wikipedia.org/wiki/Intel_Corporation" target="_blank" title="Wikipedia &raquo; Intel Corporation">Intel</a> que acabe su apoyo a plataformas que no forman parte de <abbr title="One Laptop per Child">OLPC</abbr> como <a href="http://en.wikipedia.org/wiki/Classmate_PC" target="_blank" title="Wikipedia &raquo; Classmate PC">Classmate</a> <abbr title="Personal Computer">PC</abbr> y otros sistemas. Querían que centráramos nuestro apoyo exclusivamente en <abbr title="One Laptop per Child">OLPC</abbr>."</cite></p>
+				</div>
+				<!-- fast piece of news -->
+				<div class="fast_piece_of_news">
+					<div class="img_right" style="width:45%;">
+						<img src="../_imgs/mysql.jpg" width="150"  title="MySQL Logo" />        				
+        				<p>[<a href="../_imgs/mysql.jpg" target="_blank">MySQL Logo</a>]</p>
+			  		</div>
+      				<p><a href="http://es.wikipedia.org/wiki/Sun_Microsystems" target="_blank" title="Wikipedia &raquo; Sun Microsystems">Sun Microsystems</a> ha cerrado la compra de <a href="http://es.wikipedia.org/wiki/MySQL_AB" target="_blank" title="Wikipedia &raquo; MySQL AB">MySQL AB</a>, empresa desarrolladora de la <a href="http://es.wikipedia.org/wiki/MySQL" target="_blank" title="Wikipedia &raquo; MySQL">base de datos</a> del mismo nombre, por 1.000 millones de dólares. Con esta operación, la compañía detrás de la plataforma <a href="http://es.wikipedia.org/wiki/Lenguaje_de_programación_Java" target="_blank" title="Wikipedia &raquo; Lenguaje de programación Java">Java</a> refuerza su posición en el campo de las tecnologías de la información dirigidas a empresas y profesionales haciéndose con la Base de Datos más utilizada del momento, que es descargada a diario por más de 50.000 personas.</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

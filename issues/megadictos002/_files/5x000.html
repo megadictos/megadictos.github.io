@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Recientes</title>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("news_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nueva noticia" class="request">Enviar una noticia</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Las noticias deben ser actuales, objetivas y relacionadas con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nueva noticia" class="request">Enviar una noticia</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+				<p class="header_text" id="edition_number">edición 002</p>
+				<p class="header_text" id="launch_date">23°N 83°W &middot; 30nov/2007</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="news_index_left_container">
+				<!-- 1st piece of news -->
+				<p class="category">Software</p>
+				<h2>Service Pack 3 de XP</h2>
+				<p class="news_index_author"><strong>Exo-Blog</strong> [<a href="http://exo-blog.blogspot.com" target="_blank">exo-blog.blogspot.com</a>]</p>
+				<div class="img_right" style="width:33%;">
+					<img src="../_imgs/windowsxpsp3.jpg" title="Windows XP Service Pack 3" /> 
+					<p>[<a href="../_imgs/windowsxpsp3.jpg" target="_blank">Windows XP Service Pack 3</a>]</p>
+				</div>
+				<p>Después del retraso, se espera que durante la primera mitad del 2008 sea distribuido finalmente <a href="http://es.wikipedia.org/wiki/Windows_XP#Service_Pack_3" target="_blank" title="Wikipedia &raquo; Windows XP Service Pack 3">Windows XP SP3</a>. Aparte de tener correcciones e errores, consolidación de parches y un mejor soporte de redes, lo que no se esperaba era que trajera mejoras de rendimiento. Según informan quienes han podido probarlo fuera de Redmond, XP SP3 entrega mejoras de hasta un 10% en desempeño con el mismo <em>hardware</em>, una muy buena noticia para los que todavía utilizan Windows.</p>
+				<!-- 2nd piece of news -->
+    			<p class="category">Redes / Internet</p>
+    			<h2>El disco duro de Google a punto</h2>
+				<p class="news_index_author"><strong>HispaMP3</strong> [<a href="http://www.hispamp3.com" target="_blank">www.hispamp3.com</a>]</p>
+				
+				<div class="img_right" style="width:33%;">
+					<img src="../_imgs/gdisk_logo.jpg" title="Google Drive" /> 
+      				<p>[<a href="../_imgs/gdisk_logo.jpg" target="_blank">GDrive</a>]</p>
+		  		</div>
+				<p>Según <a href="http://es.wikipedia.org/wiki/The_Wall_Street_Journal" target="_blank" title="Wikipedia &raquo; The Wall Street Journal">The Wall Street Journal</a>, Google está ultimando los detalles finales de un nuevo servicio, que permitirá almacenar <em>on-line</em> todo tipo de documentos y archivos. Dentro de un par de meses podríamos tenerlo junto a nosotros, brindándonos un espacio gratuito aún sin determinar. El disco duro virtual será accesible desde cualquier computadora con conexión a Internet y, según parece, la intención de Google es la de incluirlo dentro de <a href="http://es.wikipedia.org/wiki/Google_Documents" target="_blank" title="Wikipedia &raquo; Google_Documents">Google Docs</a>, y permitir su acceso desde dispositivos móviles. Incluso, se plantea la posibilidad de permitir la transferencia directa de contenidos con otros usuarios. Esperemos que no cunda el pánico entre los detractores del <abbr title="Peer to Peer">P2P</abbr>.</p>
+			</div>
+			
+			<div id="news_index_right_container">
+				<div class="request" id="news_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nueva noticia" class="request">Enviar una noticia</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- fast piece of news -->
+				<div class="fast_piece_of_news">
+					<div class="img_right" style="width:35%;">
+						<img src="../_imgs/ubuntu_love.jpg" title="¿Deseas usar Ubuntu?" />
+						<p>[<a href="../_imgs/ubuntu_love.jpg" target="_blank">¿Deseas Ubuntu?</a>]</p>
+			  		</div>
+     			<p> El nuevo servicio Launchpad <abbr title="Personal Package Archive">PPA</abbr>, de la empresa Canonical Ltd., permite a los desarrolladores invididuales publicar sus propias versiones del <em>software</em> de Ubuntu. <q>El servicio PPA le permite a cualquiera publicar un paquete sin necesidad de pedir permiso ni unirse al proyecto Ubuntu</q>, afirmó Christian Robottom Reis, líder de PPA.</p>
+				</div>
+				<!-- fast piece of news -->
+				<div class="fast_piece_of_news">
+					<div class="img_right" style="width:35%;">
+						<img src="../_imgs/plastic_fiber_optic.jpg" title="Fibra óptica plástica" />
+						<p>[<a href="../_imgs/plastic_fiber_optic.jpg" target="_blank">Fibra óptica plástica</a>]</p>
+			  		</div>
+				<p>Puede que no sea tan rápida como la fibra óptica tradicional, pero sus 2.5 Gbps ofrecen un salto cualitativo extraordinario con respecto al par trenzado de cobre con el que muchos hogares del resto del mundo se conectan a Internet.</p>
+				</div>
+				<!-- fast piece of news -->
+				<div class="fast_piece_of_news">
+					<div class="img_right" style="width:35%;">
+						<img src="../_imgs/firefox_logo.png" title="Firefox 2.0.0.10" style="border:none;" />
+        				<p>[<a href="../_imgs/firefox_logo.png" target="_blank">Firefox 2.0.0.10</a>]</p>
+			  		</div>
+				<p><a href="http://es.wikipedia.org/wiki/Fundación_Mozilla" target="_blank" title="Wikipedia &raquo; Fundación Mozilla">Mozilla</a> ha publicado una nueva versión de Firefox que corrige al menos tres vulnerabilidades, todas ellas clasificadas con un nivel de impacto &quot;alto&quot;. Estas tienen que ver con el protocolo JAR, tres errores de corrupción de memoria en el programa y la falsificación de la información utilizada en ataques de falsificación o <em>phishing</em>.</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

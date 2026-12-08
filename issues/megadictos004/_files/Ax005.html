@@ -1,0 +1,157 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Conversión de sistemas numéricos</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 004</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 31dic/2007</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Software</p>
+				<h2 class="articles_title">Conversión de sistemas numéricos</h2>
+				<p class="articles_author">charlie_mtp [<a href="mailto:charlie.mtp@gmail.com">charlie.mtp@gmail.com</a>]</p>
+				<div id="articles_right_container">
+					<p>El sistema hexadecimal actual fue introducido en el ámbito de la computación por primera vez por IBM en 1963. Una representación anterior, con 0–9 y u–z, fue usada en 1956 por la computadora Bendix G-15.</p>
+				</div>
+				<blockquote class="right" style="width:29%;">
+					<p>El antiguo matemático hindú Pingala presentó la primera descripción que se conoce de un sistema de numeración binario en el siglo tercero antes de nuestra era, lo cual coincidió con su descubrimiento del concepto del número cero.</p>
+				</blockquote>
+				<p>Hace unos días, trabajando con un desensamblador tuve la necesidad de convertir un número <em>hexadecimal</em> en <em>decimal</em> y <em>binario</em>, pero no disponía del programa y mi falta de conocimiento sobre la herramienta con la que trabajaba me impidió ver que tenía esta utilidad, así que me di a la tarea de convertir de uno de estos 3 sistemas numéricos a los otros 2, y quise compartir esto con ustedes, ya que cualquiera puede necesitarlo (realmente no es muy útil, pero ya lo tienen). Como programo en <em>C#</em> en Visual Studio 2005; es en éste lenguaje que se los brindo, podríamos hacerlo en cualquiera, así que abro la invitación a hacerlo en C++, java, etc.</p>
+				<h4>Imagen de la aplicación</h4>
+				<div class="img_left" style="width:28%;">
+					<img src="../_imgs/Megadictos_converter.png" title="Converter" />
+					<p>[<a href="../_imgs/Megadictos_converter.png" target="_blank">Converter</a>]</p>
+			  	</div>
+				<p>Sería muy interesante que alguien lo hiciera en Phyton. Por el momento ya podemos convertir los precios de los regalos de fin de año a <em>hexadecimal</em> y <em>binario</em>.</p>
+				<p>Espero que no sean muy exigentes en cuanto a la aplicación ya que fue el resultado de 5 minutos de trabajo.</p>
+				<p>Supongamos sin perder generalidad que la información nos la están entrando a través de una ventana en la cual tenemos los campos:</p>
+				<ul>
+					<li><code>TextBox textBoxDec;</code></li>
+					<li><code>TextBox textBoxBin;</code></li>
+					<li><code>TextBox textBoxHex;</code></li>
+				</ul>
+				<p>Vamos a convertir cualquier entrada en las otras 2. Debemos tener en cuenta que los <em>TextBox</em> se van a actualizar automáticamente, con solo cambiar el texto de uno de ellos, el resto se modificará (actualizará). Por lo que el código para convertir de uno a otro estará dentro del evento: <code>TextChanged</code>.</p>  
+				<p>Este es el ejemplo del <code>TextBox textBoxDec</code>.</p>
+				<blockcode>
+				<l>if(textBoxDec.Text.Length <= 0)</l>
+				<l>{</l>
+				<l>&nbsp;&nbsp;textBoxBin.Text = "";</l>
+				<l>&nbsp;&nbsp;textBoxHex.Text = "";</l>
+				<l>}</l>
+				<l>else</l>
+				<l>{</l>
+				<l>&nbsp;&nbsp;//--> Esto es para saber si el texto fue cambiado</l>
+				<l>&nbsp;&nbsp;// por nosotros o por el usuario</l>
+				<l>&nbsp;&nbsp;if (textBoxDec.Focused == false)</l>
+				<l>&nbsp;&nbsp;{</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;return;</l>
+				<l>&nbsp;&nbsp;}</l>
+				<l>&nbsp;&nbsp;//--> Para guardar el entero sin signo</l>
+				<l>&nbsp;&nbsp;uint dec = 0;</l>
+				<l>&nbsp;&nbsp;//--> Utilizamos un try</l>
+				<l>&nbsp;&nbsp;// por si lo entrado por el usuario no es valido</l>
+				<l>&nbsp;&nbsp;try</l>
+				<l>&nbsp;&nbsp;{</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;//--> Convierte el texto del textBoxDec a uint</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;dec = (uint)System.Convert.ToUInt32(textBoxDec.Text);</l>
+				<l>&nbsp;&nbsp;}</l>
+				<l>&nbsp;&nbsp;catch</l>
+				<l>&nbsp;&nbsp;{</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;//-->Podriamos mostrar un mensaje</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;// pero en lo personal considero</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;// los mensajes un tanto invasivo para los usuarios</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;textBoxBin.Text = "Error";</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;textBoxHex.Text = "Error";</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;return;</l>
+				<l>&nbsp;&nbsp;}</l>
+				<l>&nbsp;&nbsp;//--> De esta forma lo muestro como hexadecimal</l>
+				<l>&nbsp;&nbsp;textBoxHex.Text = String.Format("{0:x2}", dec);</l>
+				<l>&nbsp;&nbsp;//--> Aquí llamo al método recursivo</l>
+				<l>&nbsp;&nbsp;textBoxBin.Text = ConvertToBin((int)dec, 0, "") ;</l>
+				<l>}</l>
+				</blockcode>
+				<p>Para convertir a <em>binario</em> utilicé un pequeño método recursivo que muestro a continuación.</p>
+				<blockcode>
+				<l>private string ConvertToBin(int dec, int div, string result)</l>
+				<l>{</l>
+				<l>&nbsp;&nbsp;if(dec == 0)</l>
+				<l>&nbsp;&nbsp;{</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;//--> Esto es para el caso</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;// en el que el numero entrado sea cero</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;// y lo utilizo como condicion de parada</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;// de mi algoritmo recursivo</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;if (result == "") result = result.Insert(0, "0");</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;return result;</l>
+				<l>&nbsp;&nbsp;}</l>
+				<l>&nbsp;&nbsp;div = dec % 2;</l>
+				<l>&nbsp;&nbsp;dec /= 2;</l>
+				<l>&nbsp;&nbsp;result = result.Insert(0, div.ToString());</l>
+				<l>&nbsp;&nbsp;return ConvertToBin(dec, div, result);</l>
+				<l>}</l>
+				</blockcode>
+				<p>Que puede también ser implementado sin recursividad, aquí les muestro como.</p>
+				<blockcode>
+				<l>private string ConvertToBin(int dec)</l>
+				<l>{</l>
+				<l>&nbsp;&nbsp;int div;</l>
+				<l>&nbsp;&nbsp;string temp = "";</l>
+				<l>&nbsp;&nbsp;while (dec != 0)</l>
+				<l>&nbsp;&nbsp;{</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;div = dec % 2;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;dec /= 2;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;temp = temp.Insert(0, div.ToString());</l>
+				<l>&nbsp;&nbsp;}</l>
+				<l>&nbsp;&nbsp;if (temp == "") temp = temp.Insert(0, "0");</l>
+				<l>&nbsp;&nbsp;return temp;</l>
+				<l>}</l>
+				</blockcode>
+				<p>Para convertir de <em>binario</em> a <em>decimal</em> solo hace falta un for, échenle un vistazo. Recuerden que estamos cogiendo el valor de un TextBox y por eso hay que parsearlo a int</p>
+				<blockcode>
+				<l>double dec = 0;</l>
+				<l>int count = 0;</l>
+				<l>for (int i = temp.Length - 1; i >= 0; i--)</l>
+				<l>{</l>
+				<l>&nbsp;&nbsp;dec += (Math.Pow(2,count))*int.Parse(temp[i].ToString());</l>
+				<l>&nbsp;&nbsp;count++;</l>
+				<l>}</l>
+				</blockcode>
+				<p>Solo nos falta por ver como llevar de hexadecimal a decimal y es solo una línea de código.</p>
+				<blockcode>
+				<l>//--> Donde la variable hex es un entero y es el numero decimal.</l>
+				<l>hex = System.Convert.ToUInt32(textBoxHex.Text, 16);</l>
+				</blockcode>
+				<p>Entonces como ya sabemos transformar de <em>decimal</em> a <em>binario</em>, de <em>decimal</em> a <em>hexadecimal</em>, de <em>hexadecimal</em> a <em>decimal</em>, de <em>binario</em> a <em>decimal</em>, ya tenemos todas las conversiones necesarias y solo falta implementar la interfaz gráfica y otra cosa que quieran agregarle.</p>
+				<!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Hexadecimal" target="_blank" title="Wikipedia &raquo; Hexadecimal">Hexadecimal</a></li>
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Binario" target="_blank" title="Wikipedia &raquo; Binario">Binario</a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>charlie_mtp</strong></em>: sin espacio para instalar el repositorio de Ubuntu, busca chica que no use Internet Explorer. Estudia Cibernética y ama el <em>software</em> libre.</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

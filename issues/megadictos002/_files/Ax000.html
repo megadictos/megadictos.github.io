@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Artículos</title>
+		
+		<!-- Insert tips & tricks -->
+		<script type="text/JavaScript">
+			function writeTip(_new_content){			
+				div_tips_tricks = document.getElementById("articles_index_tips_tricks");
+				div_tips_tricks.innerHTML = _new_content;
+			}
+		</script>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("article_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Los contenidos deben ser objetivos,  verídicos y relacionados con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 002</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 30nov/2007</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="articles_index_left_container">
+				<!-- 1st article -->
+				<p class="category">Software</p>
+				<h2><a href="Ax001.html">¿Qué es Linux?</a></h2>
+				<div class="img_right" style="width:60%;">
+					<img src="../_imgs/linux_sistine.jpg" title="...y se hizo el kernel de Linux!" />
+					<p>[<a href="Ax001.html">...y se hizo el <em>kernel</em> de Linux!</a>]</p>
+			  	</div>
+				<p style="font-size:medium;">Un amigo argentino, promotor del <em>software</em> libre, nos responde algunas de las clásicas preguntas que le realizan en las conferencias que ofrece a lo largo de su país. Nos deja un texto de libre distribución que puede interesar a quienes se inician en el mundo de GNU/Linux.</p>
+				<!-- 2nd article -->
+				<p class="category">Redes / Internet</p>
+				<h2 class="title"><a href="Ax002.html">CMS: una simple solución</a></h2>
+				<p>¿Alguna vez se ha preguntado de dónde salieron muchos de los foros y portales que ve a diario en la red? Los <abbr title="Content Management System">CMS</abbr> -que están detrás de todo eso- son una excelente manera de montar un sitio web de acuerdo a nuestras necesidades sin exigirnos mucho esfuerzo.</p>
+				
+				<div id="articles_index_left_container_subleft">
+					<!-- 3rd article -->
+					<p class="category">Multimedios</p>
+					<h3><a href="Ax003.html"><em>Drag</em> &amp; <em>drop</em> en Flash</a></h3>
+					<p>Un buen ejemplo de arrastrar y soltar elementos para iniciarse en el lenguaje ActionScript 2.0.</p>
+				</div>
+				
+				<div id="articles_index_left_container_subright">
+					<!-- 4th article -->
+					<p class="category">Videojuegos</p>
+					<h3><a href="Ax004.html">¿Lo mejor del PS2?</a></h3>
+					<p>Una de las consolas más exitosas de la historia de los videojuegos...</p>
+				</div>
+			</div>
+			
+			<div id="articles_index_right_container">
+				<div class="request" id="article_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nuevo artículo" class="request">Enviar un artículo</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- Hyperlink -->
+				<!--<p class="category">Hipervínculos</p> for the 003 number
+				<h3><a href="Ax005.html">Las primeras webs</a></h3>
+				<p>Mucho antes de la comercialización de Internet, ya estaban compitiendo los espacios virtuales.</p>-->
+				
+				<!-- Digital Dossier -->
+				<p class="category">Perfil Digital</p>
+				<h3><a href="Ax006.html">Jimmy Wales</a></h3>
+				<p>¿Qué le debemos al creador de Wikipedia?: la más vasta enciclopedia de la historia y la evolución de la Web hacia un sistema colectivo.</p>
+				
+				<!-- Interview -->
+				<p class="category">Entrevistando a...</p>
+				<h3><a href="Ax007.html">Linus Torvalds</a></h3>
+				<p>Un reciente diálogo con el creador de Linux acerca del desarrollo del <em>kernel</em> en el próximo año 2008.</p>
+				<!-- Jack Sparrow -->
+				<p class="category">Confesiones de un pirata</p>
+				<h3><a href="Ax008.html">Los 10 mandamientos de la ética informática</a></h3>
+				<p>Comentarios sobre una lista de reglamentos que supuestamente estamos obligados a cumplir.</p>
+				
+				<!-- Tips & tricks -->
+				<div id="articles_index_tips_tricks_container">
+					<p class="category">Atajos</p>
+					<p>
+						<a href="#" onclick="writeTip('En Ubuntu Linux podemos guardar el estado de los programas abiertos al abandonar el sistema activando la opción &quot;Recordar automáticamente las aplicaciones en ejecución al salir de la sesión&quot;, en Sistema &raquo; Preferencias &raquo; Sesiones &raquo; Opciones de Sesión. De este modo, cuando volvamos a entrar, aparecerá nuestro entorno de trabajo como mismo lo habíamos dejado.')">1</a> | 
+						<a href="#" onclick="writeTip('En equipos de bajo rendimiento, cuando modificamos un documento de Microsoft Word puede ser que el sistema tarde mucho en procesar y se bloquee por unos segundos. Para evitar esto deshabilitamos la opción &quot;Revisar gramática mientras escribe&quot; en Herramientas &raquo; Opciones &raquo; Ortografía y gramática.')">2</a> | 
+						<a href="#" onclick="writeTip('Podemos escribir vocales con acentos y eñes a través de un teclado en inglés en GNU/Linux, ejecutando el comando <code>setxkbmap us_intl</code> o mediante un programa de configuración con interfaz gráfica, seleccionando la distribución <em>U.S. English Alternative international</em>.')">3</a> | 
+						<a href="#" onclick="writeTip('En Microsoft Office 2007, para proteger un documento con contraseña, haga clic en Office &raquo; Guardar como &raquo; Herramientas &raquo; Opciones generales. De todos modos, no es una opción muy confiable, ya que la encriptación de estos formatos puede ser vulnerada fácilmente.')">4</a> | 
+						<a href="#" onclick="writeTip('Para activar el control de Windows 2000/XP sobre el <abbr title=&quot;Master Boot Record&quot;>MBR</abbr> de un disco duro con diferentes sistemas operativos instalados, accedemos a la Consola de Recuperación a través de su disco de instalación, escribimos los comandos <code>fixmbr</code> y <code>fixboot</code> y reiniciamos el equipo.')">5</a>
+					</p>
+					<p id="articles_index_tips_tricks">En Ubuntu Linux podemos guardar el estado de los programas abiertos al abandonar el sistema activando la opción &quot;Recordar automáticamente las aplicaciones en ejecución al salir de la sesión&quot;, en Sistema &raquo; Preferencias &raquo; Sesiones &raquo; Opciones de Sesión. De este modo, cuando volvamos a entrar, aparecerá nuestro entorno de trabajo como mismo lo habíamos dejado.</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

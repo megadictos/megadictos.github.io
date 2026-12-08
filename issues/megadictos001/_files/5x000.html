@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Recientes</title>
+		
+		<!-- Show / Hide request conditions -->
+		<script type="text/JavaScript">
+			function showhideRequest(_trigger){			
+				div_request = document.getElementById("news_request");
+				if(_trigger){
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nueva noticia" class="request">Enviar una noticia</a> [<a href="#" class="request" onclick="showhideRequest(0)" onmouseout="showhideRequest(0)">condiciones</a>]</p><p class="request_text">Las noticias deben ser actuales, objetivas y relacionadas con la informática y las nuevas tecnologías. Cualquier imagen anexa debe enviarse en formato PNG o JPEG con calidad máxima.</p>';
+				} else {
+					div_request.innerHTML = '<p class="request"><a href="mailto:megadictos@gmail.com?subject=nueva noticia" class="request">Enviar una noticia</a> [<a href="#" class="request" onclick="showhideRequest(1)" onmouseover="showhideRequest(1)">condiciones</a>]</p>';
+				}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+				<p class="header_text" id="edition_number">edición = 001</p>
+				<p class="header_text" id="launch_date">23°N 83°W | 16nov/2007</p>
+		</div>
+		
+		<div class="content_container">
+			<h1 id="hidden_title">Megadictos</h1>
+			<div id="news_index_left_container">
+				<!-- 1st piece of news -->
+				<p class="category">Seguridad Informática</p>
+				<h2>Microsoft (al fin) soluciona un fallo</h2>
+				<p class="news_index_author"><strong>Heise Security</strong> [<a href="http://www.heise-security.co.uk">http://www.heise-security.co.uk</a>]</p>
+				<div class="img_right" style="width:30%;">
+					<img src="../_imgs/windows_unsecurity.jpg" title="¿Seguridad en Windows?" />
+					<p>[<a href="../_imgs/windows_unsecurity.jpg" target="_blank">¿Seguridad en Windows?</a>]</p>
+		  		</div>
+				<p>Hace más de un mes, diversos sitios y <em>blogs</em> de Internet han hecho eco a una vulnerabilidad que afecta a Windows mediante documentos <abbr title="Uniform Resource Identifier">PDF</abbr> y algunos programas de Microsoft -como el Outlook Express. Se trata de aprovechar el deficiente método con que el <em>shell</em> de Windows analiza los <abbr title="Uniform Resource Identifier">URI</abbr>s, dando lugar a que cualquier atacante pueda lanzar un programa sin autorización del usuario. Los de Redmond, tras ser criticados fuertemente por el tiempo que ha pasado sin anunciar una solución, al fin lanzaron esta semana un <a href="http://blogs.technet.com/msrc/archive/2007/11/13/november-2007-monthly-release.aspx" target="_blank">parche</a> que corrige dicho problema.</p>
+				
+				<!-- 2nd piece of news -->
+				<p class="category">Sistemas Operativos</p>
+				<h2>Instalando 145 sistemas en una PC</h2>
+				<p class="news_index_author"><strong>ZorphDark</strong> [<a href="mailto:zorphdark@gmail.com?Subject=para ZorphDark">zorphdark@gmail.com</a>]</p>
+				<p>¿Quién deja de instalar Linux y Windows en la misma computadora por miedo a problemas? Pues analicen el comportamiento de este individuo, que explica <a href="http://www.justlinux.com/forum/showthread.php?threadid=147959">cómo instalar</a> 3 MS-DOS, 5 Windows y 137 Linux en la misma <abbr title="Personal Computer">PC</abbr>. ¿Les parece poco? Bueno; pues también había instalado la mayoría de los BSD, Solaris y Darwin x86, pero tuvo que llevárselos a otra máquina, porque no eran del todo compatibles con los 145 restantes. Un ejemplo más a seguir por aquellos que temen enfrentarse al proceso de migración hacia otros sistemas operativos.</p>
+			</div>
+			
+			<div id="news_index_right_container">
+				<div class="request" id="news_request">
+					<p class="request"><a href="mailto:megadictos@gmail.com?subject=nueva noticia" class="request">Enviar una noticia</a> [<a href="#" class="request" onclick="showhideRequest(1)">condiciones</a>]</p>
+				</div>
+				<!-- fast piece of news -->
+				<div class="fast_piece_of_news">
+					<div class="img_right" style="width:35%;">
+						<img src="../_imgs/ubuntu_discs.jpg" title="LiveCDs de Ubuntu" />
+						<p>[<a href="../_imgs/ubuntu_discs.jpg" target="_blank">LiveCDs de Ubuntu</a>]</p>
+			  		</div>
+					<p>Aunque <a href="http://es.wikipedia.org/wiki/Dell" target="_blank">Dell</a> ya se encuentra distribuyendo Ubuntu en sus PC, a partir del próximo año comenzará a vender servidores con <a href="http://es.wikipedia.org/wiki/Ubuntu_(distribución_Linux)" target="_blank">Gutsy Gibbon</a> (Ubuntu 7.10) pre-instalado. Otro motivo de preocupación para Microsoft, respecto a las decisiones que están tomando las grandes distribuidoras.</p>
+				</div>
+				<!-- fast piece of news -->
+				<div class="fast_piece_of_news">
+					<div class="img_right" style="width:35%;">
+						<img src="../_imgs/gold_handcontrol.jpg" title="Gold RC1" />
+						<p>[<a href="../_imgs/gold_handcontrol.jpg" target="_blank">Gold RC1</a>]</p>
+			  		</div>
+					<p>Una <a href="http://www.lantic-yachting.com/" target="_blank">empresa danesa</a> ha lanzado al mercado este control remoto para video, audio, TV, alarmas y otros equipos. Fabricado en oro, está a un precio de $55,000 USD.</p>
+				</div>
+				<!-- fast piece of news -->
+				<div class="fast_piece_of_news">
+					<div class="img_right" style="width:35%;">
+						<img src="../_imgs/firefox_paradiso.jpg" title="Gold RC1" />
+						<p>[<a href="../_imgs/firefox_paradiso.jpg" target="_blank">Firefox 3</a>]</p>
+			  		</div>
+					<p>Firefox 3 podría salir con un 80% de los <em>bugs</em> detectados en su versión <em>beta</em> sin corregir. Así se pronunciaron los de Mozilla respecto a los más de 700 problemas que aún quedan por resolver antes del esperado lanzamiento de principios del próximo año.</p>
+				</div>
+			</div>
+			<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

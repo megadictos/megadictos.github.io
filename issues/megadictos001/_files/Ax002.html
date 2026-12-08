@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Compresión de audio</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición = 001</p>
+			<p class="header_text" id="launch_date">23°N 83°W | 16nov/2007</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Multimedios</p>
+				<h2 class="articles_title">Compresión de audio</h2>
+				<p class="articles_author">charlie_mtp [<a href="mailto:neyquesada@infomed.sld.cu">neyquesada@infomed.sld.cu</a>]</p>
+				<div id="articles_right_container">
+					<p>En los últimos 10 años, la mayoría de las principales compañías de la industria del audio han desarrollado sistemas SBC. A finales de los años '80, un grupo de estandarización del ISO llamado (<abbr title="Moving Picture Experts Group">MPEG</abbr>) comenzó a desarrollar los estándares para la codificación, tanto de audio como de vídeo.</p>
+					<p>El formato MP3 deriva de MPEG layer 3, formato profesional de audio y video que utiliza la denominada codificación sub-banda (SBC) que limita el ancho de banda del archivo, recortando las frecuencias que están situadas por arriba y por debajo del espectro de audición del oído humano.</p>
+				</div>
+				<p>Durante mucho tiempo me ha preocupado el asunto de la compresión de audio. He oído hablar acerca de la compresión con pérdida y sin pérdida; de esas dos creo que la compresión con pérdida me resulta bastante más llamativa. Por citar algunos ejemplos, encontramos que hay compresión con pérdida en imágenes, audio y video. Por el momento me limito a hablar un poco sobre la compresión de audio en algo que tengo la esperanza se convierta en el principio de una serie de artículos que cubran todo este campo, no sólo escritos por mí, sino que el resto de los colaboradores se animen. Pero antes de empezar con el tema, debemos trazar una panorámica del asunto.</p>
+				<p>Resulta que las ondas sonoras poseen las características propias y estudiables de las ondas en general, tales como reflexión, refracción y difracción. En nuestros días la mayoría de las operaciones realizadas sobre señales de sonido son digitales, pues tanto el almacenamiento como el procesado y transmisión de la señal en forma digital ofrece ventajas muy significativas sobre los métodos analógicos. La tecnología digital es más avanzada y ofrece mayores posibilidades, menor sensibilidad al ruido en la transmisión y capacidad de incluir códigos de protección frente a errores, así como encriptación. Concretamente, para obtener sonido de alta calidad se utilizan frecuencias de 44'1 kHz, en el caso del <abbr title="Compact Disc">CD</abbr>, y hasta 48 kHz, en el caso del <abbr title="Digital Audio Tape">DAT</abbr>. Tengan en cuenta que el margen dinámico de la audición humana es de unos 100 dB.</p>
+				<p>El proceso completo se denomina habitualmente <abbr title="Pulse Code Modulation">PCM</abbr> y a continuación lo abordaremos de una manera bastante simple.</p>
+				<p>Para comprender mejor por qué la compresión no siempre afecta de forma significativa la calidad del sonido y la razón por la cual podemos desechar una cierta cantidad de información que proporciona el PCM, debemos remitirnos a la percepción auditiva del ser humano. La cuestión está en un fenómeno conocido como enmascaramiento.</p>
+				<p>El oído humano percibe un rango de frecuencias entre 20 Hz y 20 kHz La sensibilidad es mayor en la zona alrededor de los 2-4 kHz, de forma que el sonido resulta difícilmente audible mientras más cerca se encuentre de los extremos de la escala. Cuando a cierta frecuencia de una señal su componente tiene una energía elevada, el oído no puede percibir componentes de menor energía en frecuencias cercanas, tanto inferiores como superiores. Ahora bien si nos encontramos situados a una cierta distancia de la frecuencia enmascaradora, el efecto se reduce tanto que resulta despreciable. El rango de frecuencias en las que se produce el fenómeno se denomina banda crítica (<em>critical band</em>). Las componentes que pertenecen a la misma banda crítica se influyen mutuamente y no afectan ni se ven afectadas por las que aparecen fuera de ella. Todos estos datos son recolectados por experimentos psicoacústicos que se realizan con expertos entrenados en percepción sonora. De esta forma se da origen, con sus impresiones, a los modelos psicoacústicos.</p>
+				<div class="article_quotation_right" style="width:34%;">
+					<p class="article_quotation">toda digitalización añade ruido a la señal</p>
+				</div>
+				<p>Hasta ahora no hemos hecho más que describir el enmascaramiento simultáneo o en frecuencia. Como es de suponer existe otro enmascaramiento denominado &quot;no simultáneo&quot; -o &quot;en el tiempo&quot;-, entre otros fenómenos de la audición (debo reconocer que no conozco ningún otro, por lo que gustaría saber si algún otro colaborador conoce alguno y me lo hace llegar).</p>
+				<p>La forma de digitalizar la señal mediante PCM es la forma más simple de codificación de la señal, y se utiliza en CD y sistemas DAT.</p>
+				<p>Como hemos dicho -y vamos sacando algunas conclusiones-, cuanto menos bits se utilicen en el muestreo y la cuantización, mayor será el ruido. Pero  todos esperamos un buen archivo de audio, así que el ruido no debe alcanzar un nivel excesivo. Por tal razón hay que utilizar un gran número de bits, de manera que si tenemos un sonido de alta calidad (a 44'1 Khz) y utilizando 16 bits para cuantizar la señal uno de los dos canales de un CD, produce más de 700 kbps. Gran parte de esta información es innecesaria y ocupa un ancho de banda que podría liberarse aumentando la complejidad del sistema codificador e incurriendo en la pérdida de calidad. He aquí un dilema que siempre encontraremos en cualquier algoritmo de compresión con pérdida: ancho de banda-complejidad-calidad es uno de los triángulos por los que tenemos que atravesar y decidir cuál es el que queremos y el que a su vez produce los diferentes estándares del mercado. </p>
+				<p>Si queremos codificar la señal de un modo mejor, entonces debemos hacer uso del PCM no-lineal o cuantización logarítmica, que consiste en dividir el eje de la amplitud de manera que los escalones sean mayor cuanta más energía tiene la señal. De esta forma se logra una relación señal-ruido igual o mejor con menos bits. Así logramos descender de los más de 700 kbps a 350 kbps. Aunque puede reducirse mucho más, debemos considerar que es una gran mejora. Otros sistemas similares nos llevan a la cuantización adaptativa (<abbr title="Adaptive Pulse Code Modulation">APCM</abbr>), diferencial (<abbr title="Differential Pulse Code Modulation">DPCM</abbr>) y la mezcla de ambas: <abbr title="Adaptive Differential Pulse Code Modulation">ADPCM</abbr>.</p>
+				<h3>Codificación sub-banda (<abbr title= "Sub-Band Coding">SBC</abbr>)</h3>
+				<p>Creo ya es hora de hacerle frente con los conocimientos que tenemos a un método que puede codificar cualquier señal (de audio) sin importar su origen; estamos hablando de voz, música... en fin, de una gama variada de tipos de sonidos. La codificación sub-banda es un método potente y flexible para codificar señales de audio eficientemente.</p>
+				<p>Su principio básico es limitar el ancho de banda descartando información de frecuencias enmascaradas. Debemos aclarar que como todo algoritmo de compresión con pérdida, el resultado no va a ser igual al original, pero si el proceso se realiza correctamente no podremos percibir la diferencia.</p>
+				<div class="article_quotation_left" style="width:34%;">
+					<p class="article_quotation">la mayoría de los codificadores SBC utilizan el mismo esquema</p>
+				</div>
+				<p>Lo primero es descomponer la señal de entrada en varias sub-bandas a través de un filtro (o un banco de ellos) -o cualquier otro mecanismo. Después se aplica un modelo psicoacústico que analiza tanto las bandas como la señal y determina los niveles de enmascaramiento utilizando los datos psicoacústicos de que dispone. A partir de los niveles de enmascaramiento se cuantizan y codifican las muestras de cada banda (como ya habíamos visto, si en una frecuencia dentro de la banda hay una componente por debajo de dicho nivel, se desecha, debido a que es imposible percibir ese sonido). Después se calculan los bits necesarios para cuantizarla y se codifica. Para finalizar, agrupamos los datos -según el estándar que estemos utilizando en el codificador y decodificador- de manera que se pueda descifrar los bits que le llegan de aquél y recomponer la señal.</p>
+				<p>Para decodificar es mucho más sencillo, ya que no hay modelos psicoacústicos. Sólo se analizan los datos y se recomponen las bandas y sus muestras correspondientes.</p>
+				
+				<!-- More Info -->
+				<h2 class="more_info">Para saber más...</h2>
+				<ul class="more_info">
+					<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Compresión_de_datos" target="_blank"><em>Compresión de datos</em></a></li>
+				</ul>
+				
+				<!-- Author Info -->
+				<h2 class="author_info">Sobre el autor...</h2>
+				<p class="author_info"><em><strong>charlie_mtp</strong></em>: sin espacio para instalar el repositorio de Ubuntu, busca chica que no use Internet Explorer. Estudia Cibernética y ama el <em>software</em> libre.</p>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

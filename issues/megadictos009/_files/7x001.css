@@ -1,0 +1,145 @@
+/* Styles for Megadictos e-zine */
+/* use it if you need it */
+/* contact us: megadictos@gmail.com */
+
+/*****************/
+/* leftMenu style */
+/*****************/
+	div#menu{}
+	div#menu_logo_container{width:130px; height:105px; background-color:#000000; text-align:center;}
+		#menu0{position:absolute; left:0px; top:0px;}
+		#menu_imago{margin-top:19px; margin-left:10px;}
+		#triangleC{top:105px; left:0px; float:right; position:fixed;}
+		#triangleD{top:16px; left:0px; float:right; position:fixed;}
+	#menu_item_container{width:130px; height:150px; margin-top:16px;}
+		a.menu_item{float:right; margin-bottom:7px;}
+	#menu_license_container{position:absolute; top:95%; left:25px;}
+
+/*****************/
+/* Header style */
+/*****************/
+	div#header_container{width:99%; height:105px;}
+		#header{width:100%; height:73px; top:16px; position:fixed; background-color:#000000;}
+			#hidden_title{display:none;}
+			#logo{margin-top:15px;}
+			p.header_text{color:#FFFFFF; margin:0px; font-family:Arial, Helvetica, sans-serif; font-weight:normal; font-size:smaller;}
+				#edition_number{margin-left:16px; float:left;}
+				#launch_date{margin-right:2px; float:right;}
+		#header_topline{width:100%; height:16px; background-color:#000000; position:fixed; top:0px;}
+		#header_bottomline{width:100%; height:16px; background-color:#000000; top:89px; position:fixed;}
+
+/* Information's container of mainFrame pages */
+div.content_container{
+	width:100%;
+	margin-top: 0px;
+}
+
+/*******************/
+/* Main page style */
+/*******************/
+	div#main_left_container{width:73%; float:left; padding-left:3%; padding-right:1%; margin-top:5px; background:#1F1A17 url(../_imgs/_background.png) repeat-y center;}
+		#main_left_container_subleft{width:49%; float:left;}
+		#main_left_container_subright{width:49%; float:right;}
+	div#main_right_container{width:19%; float:right; padding-right:2%; padding-left:1%; margin-top:5px; background:#1F1A17 url(../_imgs/_background_right.png) repeat-y left;}
+	#main_right_container h2{font-size:medium;}
+		#main_editorial{text-align:left;}
+		#main_puppet{text-align:right;}
+			#main_puppet img{margin-top:1em;}
+		#main_index{}
+		#main_tendencies{clear:both;}
+		#main_suscribe{margin-left:-5.5%;}
+		#main_quote{margin-top:1em;}
+			#main_quote_of_edition_author{text-align:right; font-variant:small-caps;}
+		#main_recommendation{}
+			#main_recommendation > ul{margin-left:1em;}
+		#main_proposal{}
+
+/**************************/
+/* Articles [index] style */
+/**************************/
+	div#articles_index_left_container{
+	width:55%;
+	padding-left:3%;
+	float:left;
+	padding-right:1%;
+	background:#1F1A17 url(../_imgs/_background.png) repeat-y center;
+	padding-top: 15px;
+}
+		#articles_index_left_container_subleft{width:49%; float:left;}
+		#articles_index_left_container_subright{width:49%; float:right;}
+	div#articles_index_right_container{width:37%; padding-left:1%; padding-right:2%; float:right; background:#1F1A17 url(../_imgs/_background_right.png) repeat-y left;}
+	#articles_index_tips_tricks{}
+
+/****************************/
+/* Articles [content] style */
+/****************************/
+	div#articles_container{
+	padding-left:3%;
+	padding-right:2%;
+	background:#1F1A17 url(../_imgs/_background_article.png) repeat-y right;
+	padding-top: 15px;
+}
+	div#articles_right_container{width:19%; float:right; text-indent:0em; margin-left:1%; padding-left:1%;}
+		#articles_container p{text-align:justify;}
+			p.interview{text-indent:2em; font-style:italic;}
+			#articles_container div.img_left p{text-align:center;}
+			#articles_container div.img_right p{text-align:center;}
+		p.articles_author{font-weight:bold;}
+		#articles_right_container > p{background-color:#000000; text-align:left; font-size:smaller; padding:0.5em;}
+			
+/**********************/
+/* News [index] style */
+/**********************/
+	div#news_index_left_container{
+	width:55%;
+	padding-left:3%;
+	float:left;
+	padding-right:1%;
+	background:#1F1A17 url(../_imgs/_background.png) repeat-y center;
+	padding-top: 15px;
+}
+	div#news_index_right_container{width:37%; padding-left:1%; padding-right:2%; float:right; text-indent:0em; background:#1F1A17 url(../_imgs/_background_right.png) repeat-y left;}
+	div.fast_piece_of_news{clear:both;}
+		p.news_index_author{margin:0px; font-size:smaller; font-weight:normal; margin-top:-1ex; margin-bottom:1em;}
+	
+/****************************/
+/* Repository [index] style */
+/****************************/
+	#repository_index_left_container{
+	width:55%;
+	padding-left:3%;
+	float:left;
+	padding-right:1%;
+	background:#1F1A17 url(../_imgs/_background.png) repeat-y center;
+	padding-top: 15px;
+}
+	#repository_index_right_container{width:37%; padding-left:1%; padding-right:2%; float:right; text-indent:0em; background:#1F1A17 url(../_imgs/_background_right.png) repeat-y left;}
+		p.repository_index_author{margin:0px; font-size:smaller; font-weight:normal; margin-top:-1ex; margin-bottom:1em; margin-top:-1.3em;}
+		p.repository_index_link{margin-top:-1em;}
+		
+/****************************/
+/* Cuttings [index] style */
+/****************************/
+	#cuttings_index_left_container{width:55%; padding-left:3%; float:left; padding-right:1%; background:#1F1A17 url(../_imgs/_background.png) repeat-y center;}
+	#cuttings_index_right_container{width:37%; padding-left:1%; padding-right:2%; float:right; text-indent:0em; background:#1F1A17 url(../_imgs/_background_right.png) repeat-y left;}
+		
+/***************/
+/* About style */
+/***************/
+	#about_index_left_container{
+	width:55%;
+	padding-left:3%;
+	float:left;
+	padding-right:1%;
+	background:#1F1A17 url(../_imgs/_background.png) repeat-y center;
+	padding-top: 15px;
+}
+	#about_index_right_container{
+	width:37%;
+	padding-left:1%;
+	padding-right:2%;
+	float:right;
+	text-indent:0em;
+	background:#1F1A17 url(../_imgs/_background_right.png) repeat-y left;
+	padding-top: 15px;
+}

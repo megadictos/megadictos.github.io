@@ -1,0 +1,152 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Switch</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 004</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 31dic/2007</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Software</p>
+				<h2 class="articles_title">Switch y su ejecución en cascada: Peligroso beneficio.</h2>
+				<p class="articles_author">Krlo [<a href="mailto:krlostoledo@gmail.com">krlostoledo@gmail.com</a>]</p>
+				
+				<!--<div id="articles_right_container">
+					<p>El tamaño estándar de las unidades de lectura/escritura de CDs es de 149 mm x 42 mm x 196.5 mm, permitiendo conectarlas en bahías de 5,25 pulgadas. Su diámetro es de 120 mm y su grosor es de 1,2 mm. La densidad de pistas por pulgadas es de 16,000 <abbr title="Tracks per inch">tpi</abbr>.</p>
+					<p><em>Multiread</em> significa que el dispositivo tiene más de 1 frecuencia que el láser puede operar. Así puede leer formatos CD-ROM, CD-R y CD-RW. La diferencia fundamental entre los láseres de los CD-ROM, CD-R y CD-RW es que en estos últimos debe ser capaz de cambiar la frecuencia de emisión de grabación.</p>
+				</div> -->
+				
+				<blockquote class="right" style="width:29%;">
+					<p>Las Bifurcaciones son estructuras muy importantes ya que son las encargadas de
+controlar el flujo de ejecución de un programa. Existen dos bifurcaciones diferentes: if y switch</p>
+				</blockquote>
+				<p>La conocida estructura de control switch tiene un funcionamiento resbaladizo que podemos aprovechar. Veremos porque es considerada la antiestructura de control y cómo el lenguaje <a href="http://en.wikipedia.org/wiki/Microsoft_Visual_C_Sharp" title="Wikipedia &raquo; C#" target="_blank">C#</a> la perfecciona para resolver este problema.</p>
+				<h3>Cuando el if no alcanza.</h3>
+				<p>Controlar el flujo de un programa es una de las primeras materias a dominar por cualquier programador. El lenguaje ensamblador nos brinda el satanizado goto donde corremos el riesgo de escribir un código espagueti, inexpresivo y difícil de interpretar. Es entonces donde los lenguajes de más alto nivel introducen las sentencias if, else if y else(if-then/elif-then/else fi en Bash, if/elif/else en <a href="http://es.wikipedia.org/wiki/Python" title="Wikipedia &raquo; Python" target="_blank">Python</a>…). Pero si las opciones a tener en cuenta son demasiadas, digamos el color de cierto control:</p>
+				<blockcode>
+				<l>If(micontrol.Color == Color. Red){…}</l>
+				<l>Else if(micontrol.Color == Color.Green){…}</l>
+				<l>Else if(micontrol.Color == Color. Blue){…}</l>
+				<l>...</l>
+				<l>Else{…}</l>
+				</blockcode>
+				<p>¿Cómo podemos ahorrarnos esa escribidera?</p>
+				
+				<h3>Switch: “!!Pre-gúntame, Pre-gúntame!!”</h3>
+				<p>Utilizamos la sentencia switch y el código anterior quedaría así:</p>
+				
+				<blockcode>
+				<l>switch (micontrol.Color) {</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case Color. Red: statements1; break;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case Color.Green: statements2; break;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case Color. Blue: statements3; break;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;...</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;[default: statementsN;]</l>
+				<l>}</l>
+				</blockcode>
+				
+				<h3>Características Principales del switch</h3>
+				<p>Entre las principales características de la estructura de control switch tenemos:</p>
+				<ol>
+					<li>Cada sentencia case se corresponde con un único valor de la expresión encerrada en paréntesis junto a la palabra clave switch. No se pueden establecer rangos o condiciones sino que se debe comparar con valores concretos.</li>
+					<li>Los valores no comprendidos en ninguna sentencia case se pueden gestionar en default, que es opcional.</li>
+					<li>En ausencia de break, cuando se ejecuta una sentencia case se ejecutan también todas las que van a continuación, hasta que se llega a un break o hasta que se termina el switch.</li>
+				</ol>
+				<p>Esta tercera característica es un peligro potencial, en caso de olvido a la ausencia del break corremos el riesgo de ejecutar todo el código hasta en casos donde no se cumpla la expresión del case. En el siguiente ejemplo podemos aprovechar esta cualidad. </p>
+				
+				<p>En <a href="http://en.wikipedia.org/wiki/Java_(programming_language)" title="Wikipedia &raquo; Java" target="_blank">Java</a>:</p>
+				<blockcode>
+				<l>char c = (char)(Math.random()*26+'a'); // Generación aleatoria de letras minúsculas</l>
+				<l>System.out.println("La letra " + c );</l>
+				<l>switch (c) {</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 'a': // Se compara con la letra a</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 'e': // Se compara con la letra e</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 'i': // Se compara con la letra i</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 'o': // Se compara con la letra o</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 'u': // Se compara con la letra u</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(" Es una vocal "); break;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;default:</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(" Es una consonante ");</l>
+				<l>}</l>
+				</blockcode>
+				<p>Esta característica del switch está presente en C++ y <a href="http://en.wikipedia.org/wiki/Java_(programming_language)" title="Wikipedia &raquo; Java" target="_blank">Java</a>. Imaginen un ejemplo como el anterior, donde se ejecutaran líneas de códigos en todos los case y ninguno tuviera break, return o goto. Si se cumpliera el caso <strong>case 'a':</strong> ejecutaríamos todas las líneas hasta default.</p>
+				
+				<h3>En C# nos quitaron esta preocupación.</h3>
+				<p>El lenguaje <a href="http://en.wikipedia.org/wiki/Microsoft_Visual_C_Sharp" title="Wikipedia &raquo; C#" target="_blank">C#</a>(pronunciado ci-sharp), está diseñado para evitar olvidos de este tipo pero enredándonos el código cuando queremos que se ejecuten varios case secuencialmente. La solución es obligar a todo bloque de instrucciones dentro de un case a terminar su ejecución con  break, return o goto. Es decir, excepto en los casos en que dichos case no tengan instrucciones, tenemos que especificar para donde se irá el flujo de ejecución del programa cuando se cumpla el mismo.</p>
+				<p>De esta forma impide que cometamos olvidos y exige que en caso de querer simular una ejecución en cascada lo digamos de forma explícita. Dejo a consideración de ustedes si C# tomó una buena decisión o no, yo personalmente lo prefiero así. Veamos un ejemplo en C# de la única forma en que permite ejecución en cascada.</p>
+				<p>En C#:</p>
+				<blockcode>
+				<l>Console.Write("La letra " + c );</l>
+				<l>switch (c) {</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 'a': // Se compara con la letra a</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 'e': // Se compara con la letra e</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 'i': // Se compara con la letra i</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 'o': // Se compara con la letra o</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 'u': // Se compara con la letra u</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(" es una vocal "); </l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;break;</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;default:</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(" es una consonante ");</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;break;</l>
+				<l>}</l>
+				</blockcode>
+				
+				<p>Si queremos imitar la cascada para un ejemplo útil como el que veremos a continuación, tenemos que demostrarlo de forma explícita.</p>
+				<p>En C#:</p>
+				<blockcode>
+				<l>Console.WriteLine("En el año: "  + year);</l>
+				<l>switch (year) {</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 2000:</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine("Existía Internet.");</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;goto case 1950;</l>
+				
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 1950:</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine("Existía la radio.");</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;goto case 1900;</l>
+				
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;case 1900:</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine("Existía la locomotora.");</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;</l>
+				
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;default:</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine("No es un año estudiado.");</l>
+				<l>&nbsp;&nbsp;&nbsp;&nbsp;break;</l>
+				<l>}</l>
+				</blockcode>	
+				<p>Habrán notado que los ejemplos no son muy sugerentes pero sin duda esclarecen lo que estamos hablando. Antes de terminar quisiera dejar una pregunta para los programadores de <a href="http://es.wikipedia.org/wiki/Python" title="Wikipedia &raquo; Python" target="_blank">Python</a>: ¿Por qué un lenguaje de alto nivel como <a href="http://es.wikipedia.org/wiki/Python" title="Wikipedia &raquo; Python" target="_blank">Python</a> no posee una estructura de control como el Switch?¿Existe una forma de simularla qué no sea con los if...else?</p>
+				<p></p>		
+
+				<!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Switch_Case" target="_blank" title="Wikipedia &raquo; Switch">Switch</a></li>
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Estructuras_de_control" target="_blank" title="Wikipedia &raquo; Estructuras de Control">Estructuras de Control</a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>Krlo</strong></em>: estudiante de Ciencias de la Computación. Trabaja en .NET y SQL Server, disfruta mucho C# y está tratando de dominar Phyton. Quiere lograr sentirse cómodo en Ubuntu 7.10, aunque sin migrar por completo...</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

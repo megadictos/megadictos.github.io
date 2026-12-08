@@ -1,0 +1,169 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="../_files/7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Portada</title>
+		
+		<!-- Menu Effects -->
+		<script type="text/JavaScript">
+			function MM_swapImgRestore(_iszero) {
+				var i,x,a=document.MM_sr;
+				for(i=0; a&&i<a.length&&(x=a[i])&&x.oSrc; i++) {
+					x.src=x.oSrc;
+				}
+			}
+		
+			function MM_preloadImages() {
+				var d=document;
+				if(d.images) {
+					if(!d.MM_p) {
+						d.MM_p=new Array();
+					}
+					var i,j=d.MM_p.length,a=MM_preloadImages.arguments;
+					for(i=0; i<a.length; i++) {
+						if (a[i].indexOf("#")!=0) {
+							d.MM_p[j]=new Image;
+							d.MM_p[j++].src=a[i];
+						}
+					}
+				}
+			}
+		
+			function MM_findObj(n, d) {
+				var p,i,x;
+				if(!d) {
+					d=document;
+				}
+				if((p=n.indexOf("?"))>0&&parent.frames.length) {
+					d=parent.frames[n.substring(p+1)].document;
+					n=n.substring(0,p);
+				}
+				if(!(x=d[n])&&d.all) {
+					x=d.all[n];
+				}
+				for (i=0;!x&&i<d.forms.length;i++) {
+					x=d.forms[i][n];
+				}
+				for(i=0;!x&&d.layers&&i<d.layers.length;i++) {
+					x=MM_findObj(n,d.layers[i].document);
+				}
+				if(!x && d.getElementById) {
+					x=d.getElementById(n);
+				}
+				return x;
+			}
+		
+			function MM_swapImage() {
+				var i,j=0,x,a=MM_swapImage.arguments;
+				document.MM_sr=new Array;
+				for(i=0;i<(a.length-2);i+=3) {
+					if ((x=MM_findObj(a[i]))!=null) {
+						document.MM_sr[j++]=x;
+					}
+					if(!x.oSrc) {
+						x.oSrc=x.src;
+					}
+					var found_substring = x.src.search('active');
+					if(found_substring == -1){
+						x.src=a[i+2];
+					}
+				}
+			}
+	
+			function MM_activeMenu(thisMenu) {
+				var total = 6;
+				if(thisMenu){var this_index = thisMenu.charAt(4);}
+				for (var index = 6; index < total; index++) {
+					document.getElementById('menu' + index).src = "../_imgs/_button" + index + ".png";
+				}
+				if(thisMenu){document.getElementById(thisMenu).src = "../_imgs/_button" + this_index + "_active.png";}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_container">
+
+			<div id="header_topline">
+				<p class="header_text" id="edition_number">edición 006</p>
+				<p class="header_text" id="launch_date">23°N 83°W &middot; 7feb/2008</p>
+			</div>
+			
+			<div id="header">
+				<h1 id="hidden_title">Megadictos</h1>
+				<img id="logo" src="../_imgs/_logo.png"  height="60" width="460" alt="Megadictos" />
+			</div>
+			
+			<div id="header_bottomline">
+				<!-- bottom line content -->
+			</div>
+		</div>
+		
+		<div class="content_container">
+			<div id="main_left_container">
+				<div id="main_left_container_subleft">
+					<!-- Editorial -->
+					<div id="main_editorial">
+						<h2>Inicializando...</h2>
+						<p>Aquí estamos nuevamente, tuvimos muchos problemas en salir fruto de los estudios y responsabilidades en el mundo real. De ahora en adelante, en nuestra revista saldrá casi siempre un artículo del sitio <strong><a href="http://www.maestrosdelweb.com/" target="_blank" title="Maestros del Web &raquo; Inicio">Maestros del Web</a></strong>, que amigablemente se nos ha brindado como fuente de información, y en aras de no copiar lo que allí se publica,  mostraremos bajo sus derechos de autor, materiales que considerémos de interés para todos. Saludos a nuestros amigos latinos y nos vemos en 336 horas...</p>
+					</div>
+					<!-- Tendencies -->
+					<div id="main_tendencies">
+						<h2>Tendencias binarias:</h2>
+						<ul>
+							<li>Existen <strong><a href="http://es.wikipedia.org/wiki/Computadora_portátil" target="_blank" title="Wikipedia &raquo; Computadora portátil">laptops</a></strong> tan delgadas, que ya caben en un sobre de manila. Este es el caso de la <strong><a href="http://es.wikipedia.org/wiki/MacBook_Air" target="_blank" title="Wikipedia &raquo; MacBook Air">MacBook Air</a></strong>.</li>
+							<li>¿Se agudizarán este año las luchas entre el <strong><a href="http://es.wikipedia.org/wiki/HD-DVD" target="_blank" title="Wikipedia &raquo; HD-DVD">HD-DVD</a></strong> y el <strong><a href="http://es.wikipedia.org/wiki/Blu-ray" target="_blank" title="Wikipedia &raquo; Blu-ray">Blu Ray</a></strong>?</li>
+							<li>Ejecutivos de <strong><a href="http://es.wikipedia.org/wiki/Netscape_Communications_Corporation" target="_blank" title="Wikipedia &raquo; Netscape Communications Corporation">Netscape</a></strong> recomiendan pasarse a <strong><a href="http://es.wikipedia.org/wiki/Mozilla_Firefox" target="_blank" title="Wikipedia &raquo; Mozilla Firefox">Firefox</a></strong>.</li>
+						</ul>
+					</div>
+				</div>
+				<div id="main_left_container_subright">
+					<!-- Index -->
+					<div id="main_index">
+						<h2>Para leer:</h2>
+						<ul>
+						    <li><a href="../_files/Ax004.html">Yahoo! en Venta</a></li>
+							<li><a href="../_files/Ax001.html">El multiefecto YouTube</a></li>
+							<li><a href="../_files/Ax003.html">Restaurar DVDs desconfigurados</a></li>
+							<li><a href="../_files/Dx000.html">FantasM@il</a></li>
+							<li><a href="../_files/Ax007.html">Sergey Brin</a></li>
+						</ul>
+						<!-- The Master of Puppets --> 
+						<div id="main_puppet" align="center">
+							<img src="../_imgs/0xPortada.jpg" align="center" width="241" height="345"/>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="main_right_container">
+				<!-- Suscribe -->
+				<div id="main_suscribe">
+					<a href="mailto:megadictos@gmail.com?subject=deseo suscribirme" title="Solicitud a megadictos@gmail.com"><img id="menu6" src="../_imgs/_button6.png" alt="Suscríbete" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('menu6','','../_imgs/_button6_hover.png',1)" onclick="MM_activeMenu('menu6')" /></a>
+				</div>
+				
+				<!-- Quote -->
+				<div id="main_quote">
+					<q>El ordenador ha sido hasta ahora el producto más genial de la vagancia humana</q>
+					<p id="main_quote_of_edition_author">Slogan de <acronym title="International Business Machines">IBM</acronym></p>
+				</div>
+				<!-- Recommendation -->
+				<div id="main_recommendation">
+					<h2>Sugerimos:</h2>
+					<ul>
+						<li>Bajar e instalar la <strong><a href="http://www.infomed20.myblogtoolbar.com/" target="_blank" title="Infomed Tool Bar">barra de Infomed 2.0</a></strong>.</li>
+						<li>Instalarse el <strong><a href="http://qttabbar.wikidot.com/" target="_blank" title="QuizoApps - QTTabBar">QTTabBar</a></strong> versión 1.2.1.3 para <strong><a href="http://es.wikipedia.org/wiki/Windows_XP" target="_blank" title="Wikipedia &raquo; Windows XP">Windows XP</a></strong>.</li>
+						<li>Explorar las opciones del comando <kbd>gpedit.msc</kbd>.</li>
+					</ul>
+				</div>
+				<!-- Colaborating -->
+				<div id="main_proposal">
+					<h2>Propuesta:</h2>
+						<p>Sea parte activa del <a href="Ex000.html" title="Megadictos &raquo; Inicio">equipo</a> de creación de la revista megadictos. No le pedimos más de lo que pueda dar.</p>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
+

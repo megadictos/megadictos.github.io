@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Portada</title>
+		
+		<!-- Menu Effects -->
+		<script type="text/JavaScript">
+			function MM_swapImgRestore(_iszero) {
+				var i,x,a=document.MM_sr;
+				for(i=0; a&&i<a.length&&(x=a[i])&&x.oSrc; i++) {
+					x.src=x.oSrc;
+				}
+			}
+		
+			function MM_preloadImages() {
+				var d=document;
+				if(d.images) {
+					if(!d.MM_p) {
+						d.MM_p=new Array();
+					}
+					var i,j=d.MM_p.length,a=MM_preloadImages.arguments;
+					for(i=0; i<a.length; i++) {
+						if (a[i].indexOf("#")!=0) {
+							d.MM_p[j]=new Image;
+							d.MM_p[j++].src=a[i];
+						}
+					}
+				}
+			}
+		
+			function MM_findObj(n, d) {
+				var p,i,x;
+				if(!d) {
+					d=document;
+				}
+				if((p=n.indexOf("?"))>0&&parent.frames.length) {
+					d=parent.frames[n.substring(p+1)].document;
+					n=n.substring(0,p);
+				}
+				if(!(x=d[n])&&d.all) {
+					x=d.all[n];
+				}
+				for (i=0;!x&&i<d.forms.length;i++) {
+					x=d.forms[i][n];
+				}
+				for(i=0;!x&&d.layers&&i<d.layers.length;i++) {
+					x=MM_findObj(n,d.layers[i].document);
+				}
+				if(!x && d.getElementById) {
+					x=d.getElementById(n);
+				}
+				return x;
+			}
+		
+			function MM_swapImage() {
+				var i,j=0,x,a=MM_swapImage.arguments;
+				document.MM_sr=new Array;
+				for(i=0;i<(a.length-2);i+=3) {
+					if ((x=MM_findObj(a[i]))!=null) {
+						document.MM_sr[j++]=x;
+					}
+					if(!x.oSrc) {
+						x.oSrc=x.src;
+					}
+					var found_substring = x.src.search('active');
+					if(found_substring == -1){
+						x.src=a[i+2];
+					}
+				}
+			}
+	
+			function MM_activeMenu(thisMenu) {
+				var total = 6;
+				if(thisMenu){var this_index = thisMenu.charAt(4);}
+				for (var index = 6; index < total; index++) {
+					document.getElementById('menu' + index).src = "../_imgs/_button" + index + ".png";
+				}
+				if(thisMenu){document.getElementById(thisMenu).src = "../_imgs/_button" + this_index + "_active.png";}
+			}
+		</script>
+	</head>
+	
+	<body>
+		<div id="header_container">
+
+			<div id="header_topline">
+				<p class="header_text" id="edition_number">edición 004</p>
+				<p class="header_text" id="launch_date">23°N 83°W &middot; 31dic/2007</p>
+			</div>
+			
+			<div id="header">
+				<h1 id="hidden_title">Megadictos</h1>
+				<img id="logo" src="../_imgs/_logo.png" alt="Megadictos" />
+			</div>
+			
+			<div id="header_bottomline">
+				<!-- bottom line content -->
+			</div>
+		</div>
+		
+		<div class="content_container">
+			<div id="main_left_container">
+				<div id="main_left_container_subleft">
+					<!-- Editorial -->
+					<div id="main_editorial">
+						<h2>Inicializando...</h2>
+						<p>Felicidades a todos los megadictos en este nuevo año. Deseamos extender la felicitación a los trabajadores de Infomed, que han puesto a disposición de sus usuarios <a href="http://infomed20.sld.cu" target="_blank" title="Infomed &raquo; Infomed 2.0">nuevos servicios</a>, enfocados hacia las tendencias actuales de la Web. Que los próximos 12 meses les traigan más Gb de alegría a todos. Estamos seguros de que el ciberespacio nos sorprenderá en el 2008 con nuevos avances y tecnologías. Nos vemos dentro de 336 horas...</p>
+					</div>
+					<!-- Tendencies -->
+					<div id="main_tendencies">
+						<h2>Tendencias binarias:</h2>
+						<ul>
+							<li>El lanzamiento de <a href="http://es.wikipedia.org/wiki/Mozilla_Firefox#Versi.C3.B3n_3.0" target="_blank" title="Wikipedia &raquo Firefox">Firefox 3</a>, <a href="http://es.wikipedia.org/wiki/Internet_Explorer#Versi.C3.B3n_8" target="_blank" title="Wikipedia &raquo Internet Explorer">Internet Explorer 8</a> y la muerte de <a href="http://es.wikipedia.org/wiki/Netscape_Navigator" target="_blank" title="Wikipedia &raquo Netscape Navigator">Netscape</a> iniciarán las primeras controversias del próximo año.</li>
+							<li>El sistema <a href="http://www.fayerwayer.com/2007/12/smartnav3-controlando-tu-computador-con-la-cabeza/" target="_blank">SmartNAV3</a> permite mover el cursor con sólo mover la cabeza a unos cm de la pantalla.</li>
+							<li>La tecnología está transformando las relaciones y la sexualidad humana, según estudios de <a href="http://www.clubofamsterdam.com/event.asp?contentid=720" target="_blank" title="Club of Amsterdam &raquo; The future of sexuality">expertos holandeses</a>.</li>
+						</ul>
+					</div>
+				</div>
+				<div id="main_left_container_subright">
+					<!-- Index -->
+					<div id="main_index">
+						<h2>Para leer:</h2>
+						<ul>
+							<li><a href="Ax005.html">Infomed 2.0</a></li>
+							<li><a href="Ax003.html">Google upgrade</a></li>
+							<li><a href="Ax004.html">Antes de elegir tu MP3</a></li>
+							<li><a href="Ax002.html">Switch y su ejecución en cascada</a></li>
+							<li><a href="Ax001.html">Conversión de sistemas numéricos</a></li>
+						</ul>
+						<!-- The Master of Puppets --> 
+						<div id="main_puppet">
+							<img src="../_imgs/puppet.png"  width="300"/>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="main_right_container">
+				<!-- Suscribe -->
+				<div id="main_suscribe">
+					<a href="mailto:megadictos@gmail.com?subject=deseo suscribirme" title="Solicitud a megadictos@gmail.com"><img id="menu6" src="../_imgs/_button6.png" alt="Suscríbete" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('menu6','','../_imgs/_button6_hover.png',1)" onclick="MM_activeMenu('menu6')" /></a>
+				</div>
+				
+				<!-- Quote -->
+				<div id="main_quote">
+					<q>Uno de los secretos del éxito de Google es Linux</q>
+					<p id="main_quote_of_edition_author"><acronym title="Co-fundador de Google Inc.">Sergey Brin</acronym></p>
+				</div>
+				<!-- Recommendation -->
+				<div id="main_recommendation">
+					<h2>Sugerimos:</h2>
+					<ul>
+						<li>Probar los servicios de <a href="http://infomed20.sld.cu" target="_blank" title="Infomed &raquo; Infomed 2.0"><strong>Infomed 2.0</strong></a></li>
+						<li>Crear una página de usuario en <a href="http://es.wikipedia.org/wiki/Wikipedia" target="_blank" title="Wikipedia &raquo; Wikipedia"><strong>Wikipedia</strong></a></li>
+						<li>Utilizar el servicio <a href="http://es.wikipedia.org/wiki/Jabber" target="_blank" title="Wikipedia &raquo; Jabber"><strong>Jabber</strong></a> de Infomed</li>
+					</ul>
+				</div>
+				<!-- Colaborating -->
+				<div id="main_proposal">
+					<h2>Propuesta:</h2>
+						<p>Uno de los puntos débiles de GNU/Linux gira en torno a la escasez de videojuegos. <a href="http://www.petitiononline.com/ibpfl/petition.html" target="_blank" title="PetitionOnline &raquo; Linux Installers for Blizzard Products">Súmate</a> a las 13,800 personas que solicitan que StarCraft II y otros títulos de Blizzard sean compatibles con dichos sistemas.</p>
+				</div>
+			</div>
+			<img id="triangleC" src="../_imgs/_triangleC.png" />
+		</div>
+	</body>
+</html>
+

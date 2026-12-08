@@ -1,0 +1,107 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos &raquo; Constructores en C#</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 006</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 7feb/2008</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Programación</p>
+				<h2 class="articles_title">Constructores en C#</h2>
+				<p class="articles_author">Krlo [<a href="mailto:krlostoledo@gmail.com">krlostoledo@gmail.com</a>]</p>
+				<p>En la <a href="http://es.wikipedia.org/wiki/Categoría:Programación_orientada_a_objetos" target="_blank">Programación Orientada a Objetos</a> (POO), una de las tareas más comunes y necesarias es crear los objetos. La inicialización, que es como se llama esta etapa en la ejecución de la aplicación, necesita de una rutina especial que debemos incluir en la declaración de la clase y que llamamos constructor.</p>
+				<p>Diferentes lenguajes tienen formas diferentes de definir y trabajar con los constructores. En <a href="http://es.wikipedia.org/wiki/Eiffel" target="_blank">Eiffel</a>, por ejemplo, cualquier función puede encargarse de construir instancias, mientras esté incluida dentro de la cláusula <code>create</code>. Por su parte, <a href="http://es.wikipedia.org/wiki/C%2B%2B" target="_blank">C++</a> y <a href="http://en.wikipedia.org/wiki/Microsoft_Visual_C_Sharp" title="Wikipedia &raquo; C#" target="_blank">C#</a> (material de estudio de este artículo), precisan que el constructor se llame igual que la clase y no tenga un valor de retorno.</p>
+				<p>El objetivo de este trabajo no es introducir este recurso, si no estudiar algunas funcionalidades que brinda y son menos conocidas pero útiles a la vez.</p>
+				
+				<h3>Particularidades de estos constructores</h3>
+				<p>C# es un lenguaje que produce código compatible con la tecnología <a href="http://es.wikipedia.org/wiki/.NET" target="_blank">.NET</a>. Los lenguajes compatibles con .NET tienen que cumplir ciertas normas para lograr la interoperabilidad entre lenguajes y demás características de esta tecnología. El <a href="http://en.wikipedia.org/wiki/Common_Language_Infrastructure" target="_blank">Common Language Specification</a> (CLS), es un grupo de reglas que deben cumplir los lenguajes de programación (y ser revisados por su respectivo compilador), para poder ser incluido dentro de esta plataforma. La siguiente regla establece la relación entre los constructores y la herencia.</p>
+				<p><strong>CLS Regla 21</strong>: Un constructor de objeto debe llamar a algún constructor de su clase base antes de que cualquier acceso a sus datos de instancia ocurra.</p>
+				<p>Esta es una regla muy importante para comprender todo lo que vamos a ver a continuación. Significa que antes de ejecutarse las operaciones del constructor, debe haberse llamado al constructor de la clase base. Este a su vez tendrá que llamar a su propio padre, y así recursivamente hasta llegar al constructor de la clase <code>object</code>, raíz de toda la jerarquía. La forma de llamar al constructor de una clase padre es la siguiente:</p>
+				<blockcode>
+					<p><img src="../_imgs/0xExample.png" alt="Example 1"  align="baseline"/></p>
+				</blockcode>
+				<p>Como conocen, cualquier clase que implementemos si no heredamos explícitamente de otra, el compilador asume que lo hacemos de object. La siguiente regla del CLS lo especif'íca claramente:</p>
+				<p><strong>CLS Rule 23</strong>: System.Object es una clase compatible con el CLS. Cualquier otra clase para ser compatible con el CLS deberá heredar de una clase ya compatible.</p>
+				<p>Para salir de dudas prueben el siguiente ejemplo, donde el constructor de una clase que explícitamente no hereda de nadie, puede usar la palabra clave base en su sintaxis y el Intellisense nos esclarecerá a cual constructor base estamos llamando.</p>
+				<blockcode>
+					<p><img src="../_imgs/0xExample1.png" alt="Example 2"  align="baseline"/></p>
+				</blockcode>
+				
+				<p>Conociendo un poco de lo básico, vamos a ejemplos más interesantes.</p>
+				
+				<h3>Constuctores Privados</h3>
+				<p>¿Parece una locura, verdad? Un constructor que no puede ser utilizado desde fuera de la clase. ¿Qué utilidad podría tener algo cómo esto? Imagínense una clase con todos sus constructores privados. ¿Se les ocurre alguna ventaja?:</p>
+				<ol>
+					<li>Impiden la herencia, pues ningún constructor de la clase base podrá cumplir con la regla 21 del CLS.</li>
+					<li>Sólo podrán ser construidos los objetos desde dentro de la clase, es decir, desde algún método de la clase que no sea de instancia: métodos estáticos.</li>
+				</ol>
+				<p>Vamos a ver cómo en el siguiente ejemplo, un reconocido patrón de diseño encuentra solución explotando este recurso de los constructores.</p>
+				
+				<h3>El patrón Singleton</h3>
+				<p>El patrón <a href="http://es.wikipedia.org/wiki/Singleton" target="_blank">Singleton</a> nos describe una situación muy peculiar: queremos una clase que durante toda la ejecución solo exista una instancia de ella. La solución sería la siguiente:</p>
+				<blockcode>
+					<p><img src="../_imgs/0xExample2.png" alt="Example 3"  align="baseline"/></p>
+				</blockcode>
+				<p>Tenemos un constructor privado para evitar que nadie fuera de la clase cree objetos Singleton y un método público y estático para administrar el uso del constructor anterior. La limitante de esta solución es cuando queremos heredar de Singleton y el constructor privado nos lo imprime. Para ello podemos usar el modificador protected.</p>
+				
+				<h3>No queremos más de n instancias de los herederos</h3>
+				<p>Cuando estamos creando un objeto heredero de la clase Padre, por ejemplo, y llamamos al constructor de esta que ya tendría que ser protected o público, podemos preguntar al <a href="http://es.wikipedia.org/wiki/Common_Language_Runtime" target="_blank">CLR</a> que tipo de heredero se está construyendo. En el siguiente ejemplo veremos cómo conocer el tipo de objeto que estamos construyendo cuando llamamos al constructor de la clase Padre.</p>
+				
+				<blockcode>
+					<p><img src="../_imgs/0xExample3.png" alt="Example 4"  align="baseline"/></p>
+				</blockcode>
+				<p>Tenemos en tipo.Name el nombre del heredero. Podemos lanzar una excepción si no queremos que herederos de ese tipo se construyan en tales condiciones, o tener un <strong>System.Collections.Generic.SortedDictionary </strong>&lt;string, int&gt; privado y estático, donde guardemos para cada tipo de objeto un int con la cantidad de instancias creadas y poder limitarlo con la excepción mencionada.</p>
+				<p>¿Por qué es necesario lanzar excepciones dentro del constructor, si no queremos que se cree un objeto? La cuestión es que cuando se ejecuta el código del mismo, ya el objeto existe en memoria. Sólo podemos evitar esta operación con una excepción. Debido a que el constructor no devuelve ningún valor, dígase un bool, no nos queda otra alternativa que esta.</p>
+				
+				<h3>Constructores Estáticos</h3>
+				<p>Los constructores estáticos son usados  para inicializar cualquier dato estático, o para ejecutar alguna acción en particular que se realizará una sola vez. Este constructor es llamado automáticamente antes de ser creada la primera instancia o cualquier miembro estático de la clase sea referenciado.</p>
+				<p>Algunas propiedades son:</p>
+				<ol>
+					<li>No tienen modificadores de acceso ni argumentos. Como son llamados automáticamente por el CLR no necesitan ninguno de los dos.</li>
+					<li>El usuario no tiene control de cuando será llamado el constructor estático en la ejecución del programa.</li>
+					<li>Una utilidad típica de este recurso es cuando la clase usa un archivo a forma de registro y necesitamos escribir alguna información en él, antes de inicializarse por primera vez el objeto.</li>
+					<li>También cuando necesitamos cargar alguna librería imprescindible para nuestras instancias, ya que es necesaria para la creación de nuestro objeto.</li>
+				</ol>
+				<blockcode>
+					<p><img src="../_imgs/0xExample4.png" alt="Example 5"  align="baseline"/></p>
+				</blockcode>
+				<p>Este tipo de constructor no nos parecerá muy útil, pero conocerlo es una buena apuesta por el futuro. Espero que hayan encontrado algo nuevo en este trabajo.</p>
+				<h3>Antes de terminar…</h3>
+				<p>En la Megadictos 005, dejé una pregunta al aire sobre por qué un lenguaje de alto nivel como <a href="http://es.wikipedia.org/wiki/Python" target="_blank">Phyton</a> no tiene una estructura de control como el switch. Un amigo de la revista que llamaremos Sandor, me contestó lo siguiente:</p>
+				<p>“<em>Vi tu escrito sobre el switch y la pregunta sobre Python. Mi humilde opinión es que el switch en la vida real, no es más que una comodidad sintáctica (como lo pueden ser las lambdas), y pienso que el principal diseñador de Python, Guido van Rossum, pensó que eliminándolo se evitaría incluir una estructura más de control al lenguaje y esto ayudaría a mantenerlo simple. Además, creo que para un lenguaje interpretado como Python, el soporte del switch puede ser un poquito complicado (quiero decir, a la hora de hacer el intérprete; de implementaciones de intérpretes no sé mucho) y no resuelve mucho más que un if, elif, else... Yo tuve que hacer un sistema de gestión de contabilidad para redes IP con Python de tamaño mediano, que actualmente corre en la CUJAE, la universidad de Cienfuegos, etc; sobre Linux y no me hizo falta para nada el switch al que estaba acostumbrado en C: me auxilié del polimorfismo y los “elif”. Si descubres algo más y más técnico, házmelo saber por favor.</em>”</p>
+				<p>¿Quién se suma para que continúe la polémica? ¿Quién me ayuda con esta otra duda?:</p>
+				<p>En <a href="http://en.wikipedia.org/wiki/Java_(programming_language)" target="_blank">Java</a>, el llamado a un constructor de la clase padre se debe hacer en la primera línea de código del constructor del descendiente. ¿Qué ventaja presupone esto, con respecto a la variante de C# de incluirlo antes de las llaves ( {} )?</p>	
+				<!-- More Info -->
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Constructor_(informática)" title="Wikipedia &raquo; Constructores" target="_blank">Constructores</a></li>
+							<li>Wikipedia &raquo; <a href="http://en.wikipedia.org/wiki/Microsoft_Visual_C_Sharp" title="Wikipedia &raquo; C#" target="_blank">C#</a></li>							
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>Krlo</strong></em>: estudiante de Ciencias de la Computación. Trabaja en .NET y SQL Server, disfruta mucho C# y está tratando de dominar Phyton. Quiere lograr sentirse cómodo en Ubuntu 7.10, aunque sin migrar por completo...</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>

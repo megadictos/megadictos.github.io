@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+		<link href="7x000.css" rel="stylesheet" type="text/css" title="megadictos.styles" />
+		<title>Megadictos » Ordenación n^2</title>
+	</head>
+	
+	<body>
+		<div id="header_topline">
+			<p class="header_text" id="edition_number">edición 006</p>
+			<p class="header_text" id="launch_date">23°N 83°W &middot; 7feb/2008</p>
+		</div>
+		
+		<div class="content_container">
+		 	<div id="articles_container">
+				<p class="category">Software</p>
+				<h2 class="articles_title">Ordenación n^2</h2>
+				<p class="articles_author">charlie_mtp [<a href="mailto:charlie.mtp@gmail.com">charlie.mtp@gmail.com</a>]</p>				
+				<div id="articles_container">
+					<p>Hace poco que terminé las pruebas finales y extraordinarios y aprovecho los conocimientos que adquirí para transmitirles los que pueda y considere interesantes. Muchos de nosotros cuando programamos un <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenación">algoritmo de ordenación</a>, generalmente lo hacemos en orden <em>n^2</em>.</p>
+					<p>Antes de entrar en contenido, debemos tener en consideración de que esta explicación está sobre la base de <a href="http://es.wikipedia.org/wiki/C_Sharp" target="_blank" title="Wikipedia &raquo; C#">C#</a>. Para los que no estén familiarizados con este lenguaje, lo que deben saber para entender este sencillo artículo, es que los arreglos en <a href="http://es.wikipedia.org/wiki/C_Sharp" target="_blank" title="Wikipedia &raquo; C#">C#</a> están indexados desde la posición cero hasta su longitud menos uno, o sea, comienzan en la posición cero. Sin perder generalidad podemos suponer que son arreglos de enteros, puesto que para ordenar un arreglo, debe contener objetos IComparables.</p>
+					<blockquote class="right" style="width:30%;">
+				    <p>Todo <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; algoritmo de ordenación">Algoritmo de ordenación</a> que realice solo intercambios de elementos adyacentes es <em>O(n2)</em>.</p>
+					</blockquote>
+					<p>Algunos de los elementos que debemos tener en cuenta cuando programamos un <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenación">algoritmo de ordenación</a> o usamos uno ya hecho son: si es estable, el costo, cuál es el mejor según la cantidad de elementos a ordenar y su distribución. Cuando hablamos de estabilidad, nos referimos a que los elementos que estén repetidos conserven su orden original tras ser ordenados. Ejemplo:</p>
+					<p>Antes de ordenar: 7, 1, 45, 98, 2(1), 74, 2(2)</p>
+					<p>Tras ordenar: 1, 2(1), 2(2), 45, 74, 98</p>
+					<p>Notemos que lo que está dentro del paréntesis es el orden en que están los elementos repetidos. No puede pasar esto: 1, 2(2), 2(1), 45, 74, 98. Este arreglo es verdad que está ordenado, pero no es estable.</p>
+					<p>Es por esto que en los 2 <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenación">algoritmos de ordenación</a> que planeo mostrar, vamos a hacer una análisis de estas consideraciones.</p>
+					<h3>Mínimos Sucesivos</h3>
+					<p>El primero de todos y que sugiere un poco lo que llamamos fuerza bruta, consiste en la primera pasada en comenzar a recorrer el arreglo por la posición cero hasta encontrar el menor de todos los elementos y ubicarlo en la posición por donde comencé. En la segunda pasada comienzo a recorrer el arreglo en la posición uno hasta encontrar el mínimo y ubicarlo en esta posición, y así hasta completar el recorrido.</p>
+					<p>Aquí tenemos el código:</p>
+					<blockcode>
+					<l>void MINIMOS_SUCESIVOS(int[] A)</l>
+					<l>{</l>
+					<l>&nbsp;&nbsp;for (int i = 0; i &lt; A.Length - 1; i ++) </l>
+					<l>&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;int minIndex = i;</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;for (int j = i + 1; j &lt; A.Length; j ++) </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (A[j] &lt; A[minIndex])</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;minIndex = j; </l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (minIndex != i)</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Swap(A, i, minIndex);</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;}</l>
+					<l>}</l>
+					</blockcode>
+					<p>Este <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; algoritmos">algoritmo</a> no es estable, siempre es orden <em>n^2</em> y  no tiene en consideración la distribución de los elementos sobre el arreglo.</p>
+					<p>El siguiente <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; algoritmos">algoritmo</a> hace lo mismo que una burbuja en el agua, por eso lo denominaremos Burbuja.</p>
+					<h3>Burbuja</h3>
+					<blockquote class="right" style="width:30%;">
+				    
+      <p>Todo <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; algoritmo de ordenación">algoritmo 
+        de ordenación</a> que realice solo intercambios de elementos adyacentes 
+        es estable.</p>
+					</blockquote>					
+					<p>La idea de este <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; algoritmos">algoritmo</a> es imaginar un arreglo vertical (¿no es difícil verdad?) y que los elementos que contiene irán subiendo a la "superficie", o sea, a las primeras posiciones, según los que menos "pesen", es decir, los menores. Para lograrlo iremos recorriendo el arreglo de atrás hacia adelante comparando objetos adyacentes, si el elemento que estamos indexando es menor que el anterior lo intercambiamos, de esta forma tras la primera pasada el menor de los objetos quedará en la posición cero, en la segunda el segundo menor quedará en la posición uno, y así sucesivamente.</p>
+					<p>Aquí tienen la implementación:</p>
+					<blockcode>
+					<l>for (int i = 0; i &lt; a.Length - 1; i ++)</l>
+					<l>{</l>
+					<l>&nbsp;&nbsp;for (int j = a.Length - 1; j &gt; i; j --)</l>
+					<l>&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;if(a[j] &lt; a[j-1])</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;{</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Intercambia(a, j, j - 1);</l>
+					<l>&nbsp;&nbsp;&nbsp;&nbsp;}</l>
+					<l>&nbsp;&nbsp;}</l>
+					<l>}</l>
+					</blockcode>
+					<p>Este <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; algoritmos">algoritmo</a> es estable, siempre es orden <em>n^2</em> y  no tiene en consideración la distribución de los elementos sobre el arreglo. Hay que tener en cuenta que se le puede hacer una mejora, para cuando los elementos del arreglo estén ordenados sólo haga una pasada y su orden sería n.</p>
+					<p>Tras haber visto estos métodos, nos cabe preguntarnos: <em>¿Se puede hacer un <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">algoritmo</a> de ordenación con menor costo?</em>. Para responder a esa interrogante, en la siguiente edición veremos un artículo que trata sobre los <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenación">algoritmos de ordenación</a> nlogn, y entre esos el <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenación">algoritmo de ordenación</a> más rápido de todos: el <a href="http://es.wikipedia.org/wiki/QuickSort" target="_blank" title="Wikipedia &raquo; QuickSort">"<em>QuickSort</em>"</a>.</p>
+				
+				<table class="more_info" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						
+						<td class="more_info_left"><h2 class="more_info">Para saber más...</h2></td>
+						<td class="more_info_right"><h2 class="more_info">Sobre el autor...</h2></td>
+					</tr>
+					<tr>
+						<td class="more_info_left">
+						<!-- Links -->
+						<ul class="more_info">
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Algoritmo_de_ordenación" target="_blank" title="Wikipedia &raquo; Algoritmo de ordenación">Algoritmo de ordenación</a></li>
+							<li>Wikipedia &raquo; <a href="http://es.wikipedia.org/wiki/Algoritmo" target="_blank" title="Wikipedia &raquo; Algoritmo">Algoritmo</a></li>
+						</ul>
+						</td>
+						<td class="more_info_right">
+						<!-- Author -->
+						<p><em><strong>charlie_mtp</strong></em>: sin espacio para instalar el repositorio de Ubuntu, busca chica que no use Internet Explorer. Estudia Cibernética y ama el <em>software</em> libre.</p>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		<img id="triangleD" src="../_imgs/_triangleD.png" />
+		</div>
+	</body>
+</html>
