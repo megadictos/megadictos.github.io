@@ -50,6 +50,7 @@
     font-weight: 700;
     line-height: 1.25;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   h2 {
@@ -619,14 +620,21 @@
   }
 
   @media (max-width: 520px) {
-    .site-nav {
-      inline-size: 100%;
-    }
-
     .site-nav ul {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, max-content);
+      justify-content: start;
       gap: 0.45rem;
+    }
+  }
+
+  @media (max-width: 300px) {
+    .site-nav a {
+      padding: 0.2rem 0.45rem 0.25rem 1.05rem;
+    }
+
+    .nav-wordmark {
+      block-size: 0.85rem;
     }
   }
 
